@@ -1,0 +1,19 @@
+# Whitelist: only the theme source, deploy templates and docs go to GitHub.
+/*
+!/.gitignore
+!/README.md
+!/theme/
+!/deploy/
+!/docs/
+/deploy/*
+!/deploy/installer.tpl.php
+!/deploy/render.js
+!/deploy/README.md
+# never commit
+*.zip
+*.part*
+secrets.json
+wp-config.php
+*.sqlite
+*.log
+.DS_Store

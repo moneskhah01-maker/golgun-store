@@ -1,0 +1,118 @@
+<?php
+/**
+ * Small helpers shared by every template (see theme/CONVENTIONS.md).
+ */
+defined( 'ABSPATH' ) || exit;
+
+/** Page slugs created by the setup script. */
+function gg_page_slugs() {
+	return array(
+		'categories' => 'categories',
+		'journal'    => 'journal',
+		'about'      => 'about',
+		'contact'    => 'contact',
+		'faq'        => 'faq',
+	);
+}
+
+/** URL of a named place in the store, optionally with query args. */
+function gg_url( $key = 'home', $args = array() ) {
+	$wc = function_exists( 'wc_get_page_permalink' );
+	switch ( $key ) {
+		case 'home':
+			$url = home_url( '/' );
+			break;
+		case 'shop':
+			$url = $wc ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
+			break;
+		case 'cart':
+			$url = $wc ? wc_get_page_permalink( 'cart' ) : home_url( '/cart/' );
+			break;
+		case 'checkout':
+			$url = $wc ? wc_get_page_permalink( 'checkout' ) : home_url( '/checkout/' );
+			break;
+		case 'account':
+			$url = $wc ? wc_get_page_permalink( 'myaccount' ) : home_url( '/my-account/' );
+			break;
+		case 'journal':
+			$pid = (int) get_option( 'page_for_posts' );
+			$url = $pid ? get_permalink( $pid ) : home_url( '/journal/' );
+			break;
+		default:
+			$slugs = gg_page_slugs();
+			if ( isset( $slugs[ $key ] ) ) {
+				$page = get_page_by_path( $slugs[ $key ] );
+				$url  = $page ? get_permalink( $page ) : home_url( '/' . $slugs[ $key ] . '/' );
+			} else {
+				$url = home_url( '/' );
+			}
+	}
+	return $args ? add_query_arg( $args, $url ) : $url;
+}
+
+/** Product permalink by its slug (falls back to the shop). */
+function gg_product_url( $slug ) {
+	static $cache = array();
+	if ( ! isset( $cache[ $slug ] ) ) {
+		$post           = get_page_by_path( $slug, OBJECT, 'product' );
+		$cache[ $slug ] = $post ? get_permalink( $post ) : gg_url( 'shop' );
+	}
+	return $cache[ $slug ];
+}
+
+/** URL of a bundled design image. */
+function gg_img( $file ) {
+	return get_theme_file_uri( 'assets/img/' . ltrim( $file, '/' ) );
+}
+
+/** Inline SVG icons from the design. */
+function gg_icon( $name ) {
+	$icons = array(
+		'arrow'  => '<svg class="a" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg>',
+		'plus'   => '<svg class="a" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>',
+		'check'  => '<svg class="a" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3L13 4.5"/></svg>',
+		'user'   => '<svg class="a" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.5" r="2.8"/><path d="M2.5 14c.8-2.8 3-4 5.5-4s4.7 1.2 5.5 4"/></svg>',
+		'menu'   => '<svg class="a" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12"/></svg>',
+		'swap'   => '<svg class="a" viewBox="0 0 16 16" aria-hidden="true"><path d="M12 8H4M7 5 4 8l3 3"/></svg>',
+		'search' => '<svg class="a" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>',
+		'info'   => '<svg class="a" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5v3.5M8 11v.01"/></svg>',
+	);
+	return isset( $icons[ $name ] ) ? $icons[ $name ] : '';
+}
+
+/** Price as the design writes it: €38, €46.90. */
+function gg_money( $n ) {
+	$n = round( (float) $n, 2 );
+	$s = ( floor( $n ) == $n ) ? (string) (int) $n : number_format( $n, 2, '.', '' );
+	return '€' . $s;
+}
+
+/** Persian digits for numbers printed in plain text. */
+function gg_fa_digits( $s ) {
+	return strtr( (string) $s, array( '0' => '۰', '1' => '۱', '2' => '۲', '3' => '۳', '4' => '۴', '5' => '۵', '6' => '۶', '7' => '۷', '8' => '۸', '9' => '۹' ) );
+}
+
+/** Which nav item is current: shop|categories|journal|about|faq|'' */
+function gg_current_key() {
+	if ( function_exists( 'is_woocommerce' ) && ( is_shop() || is_product_taxonomy() || is_product() ) ) {
+		return 'shop';
+	}
+	if ( is_home() || is_singular( 'post' ) || is_category() ) {
+		return 'journal';
+	}
+	foreach ( array( 'categories', 'about', 'faq' ) as $k ) {
+		if ( is_page( gg_page_slugs()[ $k ] ) ) {
+			return $k;
+		}
+	}
+	return '';
+}
+
+/** Breadcrumb line in the design's mono style. $trail = [ [label, url|null], ... ] */
+function gg_crumbs( $trail ) {
+	$out = array();
+	foreach ( $trail as $c ) {
+		$out[] = empty( $c[1] ) ? '<span>' . esc_html( $c[0] ) . '</span>' : '<a href="' . esc_url( $c[1] ) . '">' . esc_html( $c[0] ) . '</a>';
+	}
+	echo '<p class="crumbs mono">' . implode( ' / ', $out ) . '</p>';
+}

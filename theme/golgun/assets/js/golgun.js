@@ -1,0 +1,157 @@
+/* Golgun — avoid list (per visitor, cookie), shop filters, add-to-bag via WooCommerce AJAX. */
+(function () {
+  'use strict';
+  var KEY = 'golgun_avoid';
+  var DEFAULTS = (window.GG && GG.defaults) || [];
+  function read() {
+    var m = document.cookie.match(new RegExp('(?:^|; )' + KEY + '=([^;]*)'));
+    try { var v = m ? JSON.parse(decodeURIComponent(m[1])) : null; return Array.isArray(v) ? v : DEFAULTS.slice(); }
+    catch (e) { return DEFAULTS.slice(); }
+  }
+  function write(list) {
+    var clean = list.map(function (s) { return String(s).trim().toLowerCase(); }).filter(Boolean);
+    clean = clean.filter(function (v, i) { return clean.indexOf(v) === i; });
+    document.cookie = KEY + '=' + encodeURIComponent(JSON.stringify(clean)) + '; path=/; max-age=31536000; SameSite=Lax';
+    return clean;
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  var FA = '۰۱۲۳۴۵۶۷۸۹';
+  function fa(n) { return String(n).replace(/\d/g, function (d) { return FA[+d]; }); }
+
+  function paintAvoid() {
+    var list = read();
+    document.querySelectorAll('[data-avoid-count]').forEach(function (el) { el.textContent = fa(list.length); });
+    document.querySelectorAll('[data-avoid-chips]').forEach(function (box) {
+      box.innerHTML = list.map(function (a) {
+        return '<button type="button" class="chip on" data-a="' + esc(a) + '">' + esc(a) + ' <span class="x">✕</span></button>';
+      }).join('') + '<form class="add-avoid" data-add-avoid><input placeholder="یک ماده اضافه کنید" aria-label="افزودن ماده"><button type="submit" class="chip">+ افزودن</button></form>';
+    });
+    filterShop();
+  }
+
+  document.addEventListener('click', function (e) {
+    var chip = e.target.closest('[data-a]');
+    if (chip && chip.closest('[data-avoid-chips]')) {
+      write(read().filter(function (x) { return x !== chip.dataset.a; })); paintAvoid(); return;
+    }
+    var add = e.target.closest('.card .add[data-add]');
+    if (add) {
+      e.preventDefault();
+      var fd = new FormData(); fd.append('product_id', add.dataset.add); fd.append('quantity', 1);
+      fetch((window.wc_add_to_cart_params ? wc_add_to_cart_params.wc_ajax_url.replace('%%endpoint%%', 'add_to_cart') : '/?wc-ajax=add_to_cart'), { method: 'POST', body: fd, credentials: 'same-origin' })
+        .then(function () { refreshBag(); });
+    }
+  });
+  document.addEventListener('submit', function (e) {
+    if (e.target.matches('[data-add-avoid]')) {
+      e.preventDefault();
+      var v = e.target.querySelector('input').value.trim();
+      if (v) write(read().concat([v])); paintAvoid(); e.target.reset();
+    }
+    if (e.target.matches('[data-sub]')) { e.preventDefault(); alert('ممنون، ماهی یک بار ایمیل می‌فرستیم.'); e.target.reset(); }
+  });
+
+  function refreshBag() {
+    if (!window.wc_cart_fragments_params) return;
+    document.body.dispatchEvent(new Event('wc_fragment_refresh'));
+  }
+
+  // shop filters: concern, category (already server-side), hide, sort
+  var state = { concern: '', hide: false, sort: 'fit' };
+  function filterShop() {
+    var grid = document.getElementById('grid'); if (!grid) return;
+    var avoid = read();
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+    cards.forEach(function (c) {
+      var fits = c.dataset.fits === '1';
+      var hidden = state.hide && !fits;
+      c.hidden = hidden;
+    });
+    var visible = cards.filter(function (c) { return !c.hidden; });
+    var keyFn = {
+      fit: function (c) { return c.dataset.fits === '1' ? 0 : 1; },
+      low: function (c) { return +c.dataset.price || 0; },
+      high: function (c) { return -(+c.dataset.price || 0); },
+      short: function (c) { return +c.dataset.inci || 0; }
+    }[state.sort];
+    visible.sort(function (a, b) { return keyFn(a) - keyFn(b); }).forEach(function (c) { grid.appendChild(c); });
+    var count = document.getElementById('count');
+    if (count) count.textContent = fa(visible.length) + ' فرمول · ' + fa(visible.filter(function (c) { return c.dataset.fits === '1'; }).length) + ' مناسب فهرست شما';
+  }
+  document.addEventListener('change', function (e) {
+    if (e.target.id === 'hide') { state.hide = e.target.checked; filterShop(); }
+    if (e.target.id === 'sort') { state.sort = e.target.value; filterShop(); }
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-concern]'); if (!b) return;
+    var on = b.getAttribute('aria-pressed') === 'true';
+    document.querySelectorAll('[data-concern]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+    b.setAttribute('aria-pressed', on ? 'false' : 'true');
+  });
+
+  // product page quantity stepper
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.qty [data-d]'); if (!b) return;
+    var inp = b.parentNode.querySelector('input');
+    inp.value = Math.max(1, (+inp.value || 1) + (b.dataset.d === '+' ? 1 : -1));
+  });
+
+  // header menu toggle
+  var mb = document.querySelector('.menu-btn');
+  if (mb) mb.addEventListener('click', function () {
+    var h = document.getElementById('site-header'); var open = h.classList.toggle('open');
+    mb.setAttribute('aria-expanded', open);
+  });
+
+  // home filter counter
+  var fitCount = document.querySelector('[data-fit-count]');
+  if (fitCount) {
+    var total = document.querySelectorAll('#filter .card').length;
+    var fit = document.querySelectorAll('#filter .card[data-fits="1"]').length;
+    fitCount.textContent = fa(fit) + '/' + fa(total);
+  }
+  paintAvoid();
+})();
+
+/* Home: formula tabs, hide toggle, discovery builder list, Enter-to-add in the finder; reload cards after avoid-list edits. */
+(function () {
+  'use strict';
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-formula]'); if (!t) return;
+    document.querySelectorAll('[data-formula]').forEach(function (b) { b.setAttribute('aria-selected', b === t ? 'true' : 'false'); });
+    document.querySelectorAll('[data-formula-panel]').forEach(function (p) { p.hidden = p.dataset.formulaPanel !== t.dataset.formula; });
+  });
+  document.addEventListener('change', function (e) {
+    if (!e.target.matches('[data-home-hide]')) return;
+    var on = e.target.checked;
+    e.target.closest('.toggle').classList.toggle('on', on);
+    document.querySelectorAll('#filter .card').forEach(function (c) { c.hidden = on && c.dataset.fits !== '1'; });
+  });
+  var inp = document.querySelector('[data-avoid-input]');
+  if (inp) inp.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return; e.preventDefault();
+    var v = inp.value.trim(); if (!v) return;
+    var box = document.querySelector('[data-avoid-chips] [data-add-avoid] input');
+    if (box) { box.value = v; box.form.requestSubmit(); } inp.value = '';
+  });
+  var b = document.querySelector('[data-builder-avoid]');
+  function paintBuilder() {
+    if (!b) return;
+    var m = document.cookie.match(/(?:^|; )golgun_avoid=([^;]*)/), list;
+    try { list = m ? JSON.parse(decodeURIComponent(m[1])) : (window.GG && GG.defaults) || []; } catch (x) { list = []; }
+    b.innerHTML = list.map(function (a) { return '<span class="chip on" style="height:26px;font-size:12px">' + String(a).replace(/[<>&"]/g, '') + '</span>'; }).join(' ');
+  }
+  paintBuilder();
+  // cards are rendered on the server from the avoid cookie: refresh them after a change
+  var t;
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-avoid-chips] [data-a]')) schedule(); });
+  document.addEventListener('submit', function (e) { if (e.target.matches('[data-add-avoid]')) schedule(); });
+  function schedule() { if (!document.querySelector('.card')) { paintBuilder(); return; } clearTimeout(t); t = setTimeout(function () { location.reload(); }, 350); }
+})();
+
+/* Account: sign-in / create-account tabs */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('.auth-tabs [data-tab]'); if (!b) return;
+  document.querySelectorAll('.auth-tabs [data-tab]').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+  document.querySelectorAll('[data-auth]').forEach(function (f) { f.hidden = f.dataset.auth !== b.dataset.tab; });
+});
