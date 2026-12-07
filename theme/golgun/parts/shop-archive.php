@@ -86,7 +86,7 @@ $gg_form  = $gg_conc || array_filter( $gg_list, function ( $p ) { return (bool) 
 						<a href="<?php echo esc_url( $gg_k === $gg_conc ? $gg_base : add_query_arg( 'concern', $gg_k, $gg_base ) ); ?>" rel="nofollow" aria-pressed="<?php echo $gg_k === $gg_conc ? 'true' : 'false'; ?>"><?php echo esc_html( $gg_l ); ?></a>
 					<?php endforeach; ?>
 				</div></div>
-			<div class="fblock"><h4>در هر بطری</h4><ul class="mini-list"><li>ده ماده یا کمتر</li><li>درصد هر ماده روی برچسب</li><li>ارسال رایگان از &#8294;€60&#8297;</li><li>بازگشت ۳۰ روزه، حتی باز شده</li></ul></div>
+			<div class="fblock"><h4>خرید از گلگون</h4><ul class="mini-list"><li>درصد هر ماده روی برچسب</li><li>ارسال رایگان از &#8294;€60&#8297; به بالا</li><li>۳۰ روز مهلت بازگشت</li><li>کارت‌به‌کارت یا پرداخت در محل</li></ul></div>
 		</aside>
 		<?php endif; ?>
 		<div>

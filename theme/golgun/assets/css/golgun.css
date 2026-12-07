@@ -22,7 +22,7 @@
   --warn:#B4532F; --warn-soft:#F6E3D9;
   --sans:"Estedad",system-ui,sans-serif; --serif:"Estedad",system-ui,sans-serif; --mono:"Estedad",system-ui,sans-serif;
   --r-xl:28px; --r-lg:20px; --r-md:14px; --pill:999px;
-  --wrap:1280px; --side:80px; --gut:24px; --sec:128px;
+  --wrap:1280px; --side:80px; --gut:24px; --sec:104px;
   --ease:cubic-bezier(.2,.7,.2,1);
   --sh:0 1px 2px rgba(20,23,18,.04),0 12px 32px rgba(20,23,18,.07);
 }
@@ -120,10 +120,6 @@ svg.a{width:16px;height:16px;stroke:currentColor;stroke-width:1.6;fill:none;stro
 .match .row{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-2)}
 .match .go{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
 
-.strip{display:flex;justify-content:space-between;gap:20px;padding:22px 0 0;color:var(--ink-3)}
-.strip span{display:flex;align-items:center;gap:10px}
-.strip span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--leaf)}
-.strip span:nth-child(even)::before{background:var(--rose)}
 
 /* section head */
 /* every section head sits on the same 12 columns: title 8, words 4. Both text edges are flush:
@@ -305,7 +301,6 @@ svg.a{width:16px;height:16px;stroke:currentColor;stroke-width:1.6;fill:none;stro
   .hero-copy{padding:36px 24px 28px}
   .hero-pic{aspect-ratio:4/5}
   .match{inset-inline:12px;bottom:12px;width:auto}
-  .strip{flex-wrap:wrap;gap:10px 18px}
   .head{gap:20px;margin-bottom:36px}.head>*,.head>.side{grid-column:1/-1}
   .approach{grid-template-columns:1fr;gap:24px}.approach .ph{aspect-ratio:4/3}
   .fact b{font-size:52px}

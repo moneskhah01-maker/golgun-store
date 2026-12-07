@@ -222,3 +222,70 @@ html.drawer-open{overflow:hidden}
 }
 @media (max-width:860px){.set{grid-template-columns:minmax(0,1fr)}.set>*{min-width:0}}
 @media (max-width:360px){.builder .foot{flex-wrap:wrap}.builder .foot .btn{width:100%;justify-content:space-between}.set-panel{padding:28px 14px}.builder{padding:18px 14px}}
+
+/* ---------- heights (2026-12-07): the hero and the row under it fit one laptop screen ---------- */
+.hero-grid,.about-hero{grid-template-columns:1fr 1fr;min-height:clamp(480px,calc(100svh - 204px),540px)}
+.hero-copy{padding:40px 48px 34px;gap:26px}
+.hero-copy .label{margin-bottom:18px}
+.hero-copy .h1{font-size:clamp(38px,3.6vw,52px);line-height:1.3}
+.hero-copy .lead{margin:16px 0 24px;max-width:460px;font-size:16px}
+.about-hero .hero-copy .lead{margin-bottom:0}
+.hero-meta{margin-top:0;padding-top:20px}
+.hero-meta b{font-size:24px;margin-bottom:4px}
+.hero-pic img{object-position:50% 30%}
+.match{bottom:16px;inset-inline-start:16px;width:270px;padding:14px 16px}
+
+.perks{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:var(--r-lg);background:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
+.perks li{display:flex;align-items:center;gap:14px;padding:18px 22px;position:relative}
+.perks li+li::before{content:"";position:absolute;inset-inline-start:0;top:20px;bottom:20px;width:1px;background:var(--line)}
+.perks i{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--mist);color:var(--greenhouse)}
+.perks li:nth-child(even) i{background:var(--blush);color:var(--rose-deep)}
+.perks svg{width:19px;height:19px}
+.perks b{display:block;font:500 15px/1.6 var(--sans);color:var(--ink)}
+.perks small{display:block;font:400 13px/1.6 var(--sans);color:var(--ink-2)}
+.trustline span{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}.trustline svg{width:16px;height:16px;color:var(--leaf)}
+
+@media (min-width:861px){
+  .gh{grid-template-columns:1fr 1fr;min-height:520px}.gh .txt{padding:44px 48px;gap:28px}
+  .gh .label{margin-bottom:18px}.gh .h2{font-size:clamp(36px,3.2vw,46px)}.gh .lead{margin-top:16px;font-size:16px;max-width:460px}
+  .story .ph{aspect-ratio:1}
+  .tex{grid-template-rows:260px 260px}
+}
+@media (min-width:1181px){.formula{grid-template-columns:1fr 420px 1fr}}
+
+/* ---------- words in the menus ---------- */
+.mega-box{grid-template-columns:268px minmax(0,1fr)}
+.mega-tab b{font-size:15px}
+.mega-h{margin:12px 0 0}
+.mega-col>p.ds{margin:0 0 8px;font-size:13px;line-height:1.7;color:var(--ink-2)}
+.mega-cols[data-n="4"] .mega-col>p.ds,.mega-cols[data-n="3"] .mega-col>p.ds{min-height:1.7em}
+.mega-cols[data-n="4"] .mega-pic{aspect-ratio:16/9}
+.mega-cols[data-n="1"] .mega-pic,.mega-cols[data-n="2"] .mega-pic{aspect-ratio:5/4}
+.mega-cols[data-n="1"] .mega-h,.mega-cols[data-n="2"] .mega-h{font-size:19px;font-weight:400}
+.mega-cols[data-n="1"] p.ds,.mega-cols[data-n="2"] p.ds{font-size:14px}
+.mega-col .dot{width:32px;height:32px}
+.mega-solo{gap:40px}.mega-solo .mega-pic{aspect-ratio:1.18}
+.mega-solo .tx .chip{display:inline-flex;margin:0 0 12px;font-size:12px}
+.mega-solo .tx .ds{display:block;margin:8px 0 22px;font-size:15px;line-height:2;color:var(--ink-2);max-width:34ch}
+.dr-h span b{display:block}.dr-h span small{display:block;font-size:13px;line-height:1.6;color:var(--ink-2)}
+
+@media (max-width:1180px){
+  .hero-copy{padding:34px 30px 28px}
+  .perks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .perks li:nth-child(odd)::before{display:none}
+  .perks li:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:860px){
+  .hero-grid,.about-hero{grid-template-columns:1fr;min-height:0}
+  .hero-copy{padding:28px 22px 24px;gap:22px}
+  .hero-copy .h1{font-size:38px}
+  .hero-copy .lead{margin:14px 0 22px}
+  .hero-cta{gap:14px 22px}
+  .hero-pic{aspect-ratio:1}
+  .perks li{padding:16px 14px}
+}
+@media (min-width:600px) and (max-width:860px){.hero-pic{aspect-ratio:16/9}}
+@media (max-width:600px){
+  .perks li{flex-direction:column;align-items:flex-start;gap:10px}
+  .perks i{width:38px;height:38px}.perks b{font-size:14px}.perks small{font-size:12px}
+}

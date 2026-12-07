@@ -15,8 +15,8 @@ $gg_cols  = $gg_n <= 2 ? $gg_n : ( in_array( $gg_n, array( 3, 5, 6, 9 ), true ) 
 			</a>
 			<?php if ( $gg_leaves ) : ?>
 				<div class="sub-chips"><?php foreach ( $gg_leaves as $gg_l ) : ?><a href="<?php echo esc_url( get_term_link( $gg_l ) ); ?>"><?php echo gg_cat_dot( $gg_l ); // phpcs:ignore ?><?php echo esc_html( $gg_l->name ); ?></a><?php endforeach; ?></div>
-			<?php elseif ( $gg_c->description ) : ?>
-				<p class="sub-note"><?php echo esc_html( wp_strip_all_tags( $gg_c->description ) ); ?></p>
+			<?php elseif ( gg_cat_short( $gg_c ) ) : ?>
+				<p class="sub-note"><?php echo esc_html( gg_cat_short( $gg_c ) ); ?></p>
 			<?php endif; ?>
 		</article>
 	<?php endforeach; ?>

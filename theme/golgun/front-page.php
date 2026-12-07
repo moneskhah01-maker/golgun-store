@@ -13,7 +13,7 @@ $avoid = gg_avoid_list();
 		<div class="hero-grid">
 			<div class="hero-copy grad">
 				<div>
-					<p class="label mono">مراقبت گیاهی <i></i> هر ماده، فهرست‌شده</p>
+					<p class="label mono">مراقبت گیاهی <i></i> با فهرست کامل ترکیبات</p>
 					<h1 class="h1" id="h-hero">هر قطره را <span class="it">پیش از</span> تماس با پوستتان بشناسید.</h1>
 					<p class="lead">فرمول‌هایی با ده ماده یا کمتر. هر ماده با نام ساده‌ی فارسی، سهمش از بطری و دلیل حضورش.</p>
 					<div class="hero-cta">
@@ -43,7 +43,12 @@ $avoid = gg_avoid_list();
 				<?php endif; ?>
 			</div>
 		</div>
-		<div class="strip mono"><span>ارسال رایگان از &#8294;€60&#8297;</span><span>بازگشت ۳۰ روزه، حتی باز شده</span><span>نمونه‌های آزمون از &#8294;€9&#8297;</span><span>کشت و بسته‌بندی در یک گلخانه</span></div>
+		<ul class="perks">
+			<li><i><?php echo gg_icon( 'truck' ); // phpcs:ignore ?></i><span><b>ارسال رایگان</b><small>برای خرید از &#8294;€60&#8297; به بالا</small></span></li>
+			<li><i><?php echo gg_icon( 'back' ); // phpcs:ignore ?></i><span><b>۳۰ روز مهلت بازگشت</b><small>حتی اگر محصول را باز کرده باشید</small></span></li>
+			<li><i><?php echo gg_icon( 'drop' ); // phpcs:ignore ?></i><span><b>اول نمونه، بعد خرید</b><small>نمونه‌های کوچک از &#8294;€9&#8297;</small></span></li>
+			<li><i><?php echo gg_icon( 'card' ); // phpcs:ignore ?></i><span><b>پرداخت راحت</b><small>کارت‌به‌کارت یا موقع تحویل</small></span></li>
+		</ul>
 	</div>
 </section>
 
@@ -62,7 +67,7 @@ $avoid = gg_avoid_list();
 		<div class="facts">
 			<div class="fact"><b>۱۰</b><p>ماده، حداکثر، در هر فرمولی که می‌سازیم</p><small class="mono">قانون فرمول</small></div>
 			<div class="fact"><b>۰<sup>٪</sup></b><p>عطر یا اسانس افزوده، در کل محصولات</p><small class="mono">قانون فرمول</small></div>
-			<div class="fact"><b>۱</b><p>صفحه‌ی واژه‌نامه برای هر ماده‌ای که استفاده می‌کنیم</p><small class="mono">واژه‌نامه‌ی مواد</small></div>
+			<div class="fact"><b>۱</b><p>صفحه‌ی واژه‌نامه برای هر ماده‌ای که استفاده می‌کنیم</p><small class="mono">واژه‌نامه‌ی ترکیبات</small></div>
 		</div>
 	</div>
 </section>

@@ -56,7 +56,7 @@ while ( have_posts() ) : the_post();
 					</div>
 				</form>
 				<?php endif; ?>
-				<p class="trustline mono"><span>ارسال رایگان از &#8294;€60&#8297;</span><span>بازگشت ۳۰ روزه، حتی باز شده</span></p>
+				<p class="trustline mono"><span><?php echo gg_icon( 'truck' ); // phpcs:ignore ?>ارسال رایگان برای خرید از &#8294;€60&#8297;</span><span><?php echo gg_icon( 'back' ); // phpcs:ignore ?>۳۰ روز مهلت بازگشت، حتی باز شده</span></p>
 				<?php if ( $ings ) : ?><div class="glance">
 					<div><span>نحوه‌ی مصرف</span>صبح و شب، روی پوست تمیز؛ دو یا سه قطره یا مقدار یک نخود.</div>
 					<div><span>ساخت</span>در گلخانه‌ی آزمایشگاهی ما، کمتر از دو روز پس از برداشت پرشده.</div>

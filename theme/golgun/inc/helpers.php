@@ -77,6 +77,10 @@ function gg_icon( $name ) {
 		'search' => '<svg class="a" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>',
 		'chev'   => '<svg class="a chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>',
 		'down'   => '<svg class="a down" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10l4-3.8"/></svg>',
+		'truck'  => '<svg class="a" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4h8v7h-8zM9.5 6.5h2.8l2.2 2.3V11h-5"/><circle cx="4.5" cy="12" r="1.3"/><circle cx="11.7" cy="12" r="1.3"/></svg>',
+		'back'   => '<svg class="a" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6.5h7a3.5 3.5 0 0 1 0 7H6M5.5 4 3 6.5 5.5 9"/></svg>',
+		'drop'   => '<svg class="a" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2c2.4 3 4 5 4 7.2a4 4 0 0 1-8 0C4 7 5.6 5 8 2z"/></svg>',
+		'card'   => '<svg class="a" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="3.5" width="12.4" height="9" rx="1.8"/><path d="M1.8 6.6h12.4M4.2 9.9h2.6"/></svg>',
 		'info'   => '<svg class="a" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5v3.5M8 11v.01"/></svg>',
 	);
 	return isset( $icons[ $name ] ) ? $icons[ $name ] : '';

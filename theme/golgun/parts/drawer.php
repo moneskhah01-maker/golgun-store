@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 				<div class="dr-body">
 					<?php foreach ( gg_cat_children( $gg_t->term_id, true ) as $gg_c ) : $gg_src = gg_cat_image( $gg_c, 'thumbnail' ); $gg_leaves = gg_cat_children( $gg_c->term_id, true ); ?>
 						<div class="dr-sub">
-							<a class="dr-h" href="<?php echo esc_url( get_term_link( $gg_c ) ); ?>"><span class="th"><?php if ( $gg_src ) : ?><img src="<?php echo esc_url( $gg_src ); ?>" alt="" loading="lazy"><?php endif; ?></span><b><?php echo esc_html( $gg_c->name ); ?></b><?php echo gg_icon( 'chev' ); // phpcs:ignore ?></a>
+							<a class="dr-h" href="<?php echo esc_url( get_term_link( $gg_c ) ); ?>"><span class="th"><?php if ( $gg_src ) : ?><img src="<?php echo esc_url( $gg_src ); ?>" alt="" loading="lazy"><?php endif; ?></span><span><b><?php echo esc_html( $gg_c->name ); ?></b><small><?php echo esc_html( gg_cat_short( $gg_c ) ); ?></small></span><?php echo gg_icon( 'chev' ); // phpcs:ignore ?></a>
 							<?php if ( $gg_leaves ) : ?><div class="dr-chips"><?php foreach ( $gg_leaves as $gg_l ) : ?><a href="<?php echo esc_url( get_term_link( $gg_l ) ); ?>"><?php echo gg_cat_dot( $gg_l ); // phpcs:ignore ?><?php echo esc_html( $gg_l->name ); ?></a><?php endforeach; ?></div><?php endif; ?>
 						</div>
 					<?php endforeach; ?>
