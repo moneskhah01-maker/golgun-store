@@ -156,3 +156,8 @@ add_action( 'wp_enqueue_scripts', function () {
 		wp_enqueue_script( 'golgun-zoom', get_theme_file_uri( 'assets/js/zoom.js' ), array(), GG_VER, true );
 	}
 }, 30 );
+
+// phone and tablet layout: after every other stylesheet
+add_action( 'wp_enqueue_scripts', function () {
+	wp_enqueue_style( 'golgun-responsive', get_theme_file_uri( 'assets/css/responsive.css' ), array(), GG_VER );
+}, 99 );

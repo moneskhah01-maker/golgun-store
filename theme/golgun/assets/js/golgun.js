@@ -108,7 +108,21 @@
     var b = e.target.closest('.qty [data-d]'); if (!b) return;
     var inp = b.parentNode.querySelector('input');
     inp.value = Math.max(1, (+inp.value || 1) + (b.dataset.d === '+' ? 1 : -1));
+    inp.dispatchEvent(new Event('change', { bubbles: true }));
   });
+
+  // bag: a new quantity is saved by itself, shortly after the last tap
+  var bag = document.querySelector('.woocommerce-cart-form');
+  if (bag) {
+    var upd = bag.querySelector('[data-update]'), timer;
+    upd.hidden = true; upd.style.display = 'none';
+    bag.addEventListener('change', function (e) {
+      if (!e.target.closest('.qty')) return;
+      clearTimeout(timer); timer = setTimeout(function () { var h = document.createElement('input'); h.type = 'hidden'; h.name = 'update_cart'; h.value = '1'; bag.appendChild(h);
+        bag.classList.add('busy'); HTMLFormElement.prototype.submit.call(bag); // past WooCommerce's own script, which only knows its own markup
+      }, 700);
+    });
+  }
 
 
   // home filter counter

@@ -1,0 +1,183 @@
+/* =====================================================================
+   Screens. Loaded last, so this is the one place for phone and tablet layout.
+   phone ≤600 · tablet 601–860 · small desktop 861–1180
+   ===================================================================== */
+
+/* ---------- every screen ---------- */
+.chip.tag,.ing-row .nm small{font-size:12px}
+.card .row del,.card .row del bdi{font-size:12.5px}
+/* gallery: hint above the caption, the current thumbnail's ring inside its box, thumbnails justified */
+.g-pill{top:auto;bottom:calc(100% + 8px);inset-inline-start:0;background:rgba(20,28,18,.62)}
+.g-thumbs:not(:has(.g-th:nth-child(5))){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.g-thumbs:not(:has(.g-th:nth-child(4))) .g-th{aspect-ratio:5/4}
+.g-th[aria-current]{box-shadow:none}
+.g-th::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;box-shadow:inset 0 0 0 2px var(--greenhouse),inset 0 0 0 5px var(--cream-2);transition:opacity .25s}
+.g-th[aria-current]::after{opacity:1}
+/* bag: − number + */
+.line .qty{padding:4px;gap:0}
+.woocommerce-cart-form .qty input{width:34px;-moz-appearance:textfield;appearance:textfield}
+.woocommerce-cart-form .qty input::-webkit-inner-spin-button,.woocommerce-cart-form .qty input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.woocommerce-cart-form.busy{opacity:.55;pointer-events:none;transition:opacity .2s}
+/* journal topics: the name has the whole row */
+@media (min-width:1181px){.jx-last{display:none}.jx li a{grid-template-columns:40px minmax(0,1fr) auto 72px 42px}}
+
+/* ---------- up to small desktop ---------- */
+@media (max-width:1180px){
+  .timeline{grid-template-columns:minmax(0,1fr);border-top:0;border-inline-start:1px solid var(--line-2);margin-inline-start:5px}
+  .timeline div{display:grid;grid-template-columns:64px 96px minmax(0,1fr);align-items:baseline;gap:0 12px;padding:0 24px 18px 0}
+  .timeline div:last-child{padding-bottom:0}
+  .timeline div::before{inset-inline-start:-5px;top:9px}
+  .timeline h4{margin:0}
+  /* one product beside an article: its card takes the row, so no cell stays empty */
+  .a-side:not(:has(.a-buy.sm))>.a-buy{grid-column:1/-1}
+}
+@media (min-width:601px) and (max-width:1180px){
+  .approach .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
+  .approach .fact{grid-template-columns:auto minmax(0,1fr);align-content:start;align-items:start;border-bottom:1px solid var(--line-2)}
+  .approach .fact b{font-size:48px;line-height:1.1}
+  .grid4,.coll .grid4,.shop-layout .grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #grid:has(>.card:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+  #grid>.card:last-child:nth-child(odd){grid-column:auto}#grid>.card:last-child:nth-child(odd) .im{aspect-ratio:3/4}
+  .concerns{grid-template-columns:repeat(4,minmax(0,1fr))}.concern{min-height:190px;padding:20px}.concern h3{font-size:21px}.concern .link{font-size:14px}
+  .subs[data-cols="4"]:not(:has(.sub-chips)){grid-template-columns:repeat(4,minmax(0,1fr));gap:20px var(--bx)}
+  .subs[data-cols="4"]:not(:has(.sub-chips)) .cat{aspect-ratio:3/4}
+  .subs[data-cols="4"]:not(:has(.sub-chips)) .cap{inset-inline:8px;bottom:8px;padding:10px 12px}
+  .subs[data-cols="4"]:not(:has(.sub-chips)) .cap b{font-size:15px;line-height:1.5}
+  .subs[data-cols="4"]:not(:has(.sub-chips)) .cap .go{width:30px;height:30px;flex:none}
+  .subs:has(.sub-chips) .cat{aspect-ratio:4/3}
+  /* the sensitivity form lies down */
+  .finder .panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:14px 24px}
+  .finder .panel>*{grid-column:1}.finder .panel>.alias{grid-column:2;grid-row:1/span 4}
+  .finder .panel>.count{margin:0;padding-top:16px;align-self:end}.finder .panel>.count b{font-size:44px}
+}
+@media (min-width:861px) and (max-width:1180px){
+  .shop-tools{flex-wrap:nowrap;gap:16px}
+  .shop-tools .cat-chips{flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px}
+  .shop-tools .cat-chips a{font-size:13px}.shop-tools .cat-chips a:has(.dot){padding-inline:5px 12px}
+  .sortbox .input>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .sortbox select{width:136px}
+}
+
+/* ---------- tablet ---------- */
+@media (min-width:601px) and (max-width:860px){
+  :root{--side:28px}
+  .approach{grid-template-columns:1fr 1fr;gap:28px}.approach .facts{grid-column:1/-1}.approach .ph{aspect-ratio:auto;min-height:320px}
+  .gh{grid-template-columns:1.1fr .9fr;min-height:0}.gh .txt{padding:36px 30px;gap:28px}.gh .pic{aspect-ratio:auto}
+  .gh-stats{grid-template-columns:minmax(0,1fr)}.gh-stats div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px}.gh-stats b{margin:0;font-size:18px;line-height:1.6;white-space:nowrap}
+  .formula{grid-template-columns:minmax(0,1fr) 240px minmax(0,1fr);gap:28px}.formula .pic{order:0;max-width:none}.ing{gap:36px}
+  .f-stats{flex-wrap:nowrap;margin-top:44px}.f-stats div{flex:1 1 0;padding-inline:8px}.f-stats div+div{border-inline-start:1px solid var(--line-2)}
+  .tex{grid-template-columns:5fr 4fr 3.6fr;grid-template-rows:210px 210px}
+  .tex .ph,.tex .ph:nth-child(n){aspect-ratio:auto;min-height:0}.tex .ph:nth-child(1){grid-column:auto;grid-row:span 2}.tex .ph:nth-child(4){grid-column:2/span 2}
+  .set{grid-template-columns:1.15fr .85fr;gap:24px}.set .ph{aspect-ratio:auto;height:100%;min-height:100%}
+  .set-panel{padding:32px 28px}.builder .foot{flex-wrap:wrap}.builder .foot .btn{width:100%;justify-content:space-between}
+  .coll-foot{flex-direction:row;justify-content:space-between}
+  .card .row{font-size:14px}
+  .fc-bar .wrap{flex-direction:row;align-items:center}
+  .filters{grid-template-columns:1fr 1fr}.filters .fblock:nth-child(3){border-top:0;border-inline-start:1px solid var(--line)}
+  .subs[data-cols="2"]{grid-template-columns:1fr 1fr}.subs[data-cols="2"]:not(:has(.sub-chips)) .cat{aspect-ratio:4/3}
+  .principles{grid-template-columns:1fr 1fr}
+  .story{grid-template-columns:.8fr 1.2fr;gap:32px;align-items:stretch}.story .ph{aspect-ratio:auto;min-height:100%}.story .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .pdp{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.g-main{aspect-ratio:4/5}.pdp-info .h1{font-size:34px}.pdp-top .price{font-size:24px}
+  .pdp .buyrow{flex-wrap:wrap}.pdp .buyrow .btn{flex:1 1 190px}
+  .ing-top{flex-direction:row;align-items:flex-end}
+  .ing-row{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 150px}.ing-row .role,.ing-row .pct{grid-column:auto;grid-row:auto;padding:0}
+  .auth-grid{grid-template-columns:1fr 1fr}
+  .contact-grid .fgrid{grid-template-columns:1fr 1fr}
+  .info-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--bx)}.info-cards .ph{display:none}
+  .cover-pic,.a-cover-pic{aspect-ratio:16/8}
+  .mosaic>.jc:last-child:nth-child(even){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:var(--bx);align-items:center}
+  .mosaic>.jc:last-child:nth-child(even) .jc-tx{padding-top:0}
+  .a-facts,.a-facts>div:first-child:nth-last-child(3){grid-template-columns:none}
+  .a-side{grid-template-columns:1fr 1fr}
+  .a-side>.a-buy:not(.sm){align-content:center}
+  .a-promo>div{display:grid;grid-template-columns:150px minmax(0,1fr) auto;column-gap:20px;align-items:center}.a-promo .t{margin:0}.a-promo p{padding:0}.a-promo .btn{margin:0}
+  .a-nav .wrap:not(.one){grid-template-columns:1fr 1fr}.a-nav .wrap:not(.one) a{border-bottom:1px solid var(--line-2)}
+  .woocommerce-billing-fields__field-wrapper,.woocommerce-shipping-fields__field-wrapper{grid-template-columns:1fr 1fr}
+  .woocommerce-billing-fields__field-wrapper .form-row-first,.woocommerce-billing-fields__field-wrapper .form-row-last{grid-column:auto}
+  .line{grid-template-columns:72px minmax(0,1fr) auto auto auto;gap:16px}.line .qty,.line .lp,.line .rm{grid-column:auto;grid-row:auto}
+}
+
+/* ---------- topic, date and time stay in one row of three ---------- */
+@media (max-width:860px){
+  .a-facts{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none;gap:0}
+  .a-facts>div:first-child:nth-last-child(3){grid-column:auto;display:block}
+  .a-facts>div,.a-facts>div:first-child:nth-last-child(3)+div{padding-inline:12px;border-inline-start:1px solid rgba(24,50,21,.14)}
+  .a-facts>div:first-child{padding-inline-start:0;border:0}.a-facts>div:last-child{padding-inline-end:0}
+  .a-facts dd{font-size:14px;line-height:1.75}
+}
+
+/* ---------- checkout: the order comes before the pay button ---------- */
+@media (max-width:900px){
+  .woocommerce-checkout .co-grid,.checkout.co-grid{display:flex;flex-direction:column;align-items:stretch;gap:var(--bx)}
+  .co-grid>.co-steps{display:contents}
+  .co-grid .co-step{order:1}.co-grid>.summary{order:2}.co-grid .co-step:last-child{order:3}
+}
+
+/* ---------- phone ---------- */
+@media (max-width:600px){
+  .formula{grid-template-columns:1fr 1fr;gap:28px 14px}.formula .pic{grid-column:1/-1}.ing{gap:24px}.ing div{padding-inline-start:12px}.ing h4{font-size:17px}
+  .gh-stats{grid-template-columns:minmax(0,1fr)}.gh-stats div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px}.gh-stats b{margin:0;font-size:18px;line-height:1.6;white-space:nowrap}.gh-stats span{font-size:13px}
+  .finder .panel{padding:18px}.picks{padding:14px 10px 10px}
+  .concerns{grid-template-columns:1fr 1fr}.concern{min-height:150px;padding:18px;gap:14px}.concern h3{font-size:20px}.concern .link{font-size:14px}
+  .subs[data-cols="2"]:not(:has(.sub-chips)) .cat{aspect-ratio:16/11}
+  .principle{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 12px;padding:20px}.principle b{grid-row:span 2;font-size:32px;line-height:1.3}.principle h4{margin:0;font-size:17px}
+  .story .ph{aspect-ratio:4/3}
+  .timeline div{grid-template-columns:52px 84px minmax(0,1fr);padding-inline-end:18px}.timeline h4{font-size:16px}
+  .ing-row{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}
+  .ing-row .nm{grid-column:1;grid-row:1}.ing-row .role{grid-column:1/-1;grid-row:2;padding-inline-start:19px}
+  .ing-row .pct{display:contents}.ing-row .pct b{grid-column:2;grid-row:1;align-self:start;min-width:0;font-size:15px;line-height:1.9}
+  .ing-row .pct i{grid-column:1/-1;grid-row:3;margin:6px 19px 2px 0}
+  .line{grid-template-columns:72px minmax(0,1fr) auto;gap:14px 12px}
+  .line .info{grid-column:2;grid-row:1}.line .rm{grid-column:3;grid-row:1;align-self:start}
+  .line .qty{grid-column:1/-1;grid-row:2;justify-self:start}.line .lp{grid-column:1/-1;grid-row:2;justify-self:end;align-self:center}
+  .fc-bar .wrap{align-items:center;text-align:center;gap:4px}
+  .ftr .fc-links{display:flex;gap:0;padding-block:12px 28px}.ftr .fc-links a{flex:1 0 33.33%;min-height:46px;display:grid;place-items:center;text-align:center;line-height:1.6;font-size:13.5px}
+  .fc-bar{margin-top:0}
+}
+@media (max-width:359px){
+  .pdp .buyrow{flex-direction:column;align-items:stretch}.pdp .buyrow .qty{justify-content:space-between}.pdp .buyrow .btn{min-height:52px}
+}
+
+/* ---------- fingers: 44px targets, and 16px fields so iPhones do not zoom into the page ---------- */
+@media (max-width:860px){
+  input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea,.select2-selection__rendered{font-size:16px!important}
+  .crumbs{margin-block:-12px 16px}.crumbs a{padding-block:13px;margin-block:-1px}.crumbs{align-items:center}
+  .crumbs a,.crumbs span{display:inline-flex;align-items:center}
+  .card .row>a{padding-block:9px;margin-block:-9px}
+  .link{min-height:44px}
+  .line .rm{padding:10px 6px;margin-block:-8px}
+  .showcoupon,.auth-form .u{display:inline-block;padding-block:9px;margin-block:-9px}
+  .switch{min-height:44px}.switch input{width:46px;height:27px}.switch input::after{width:21px;height:21px}.switch input:checked::after{transform:translateX(-19px)}
+  .woocommerce-form__label-for-checkbox,.woocommerce-form-login__rememberme{min-height:44px}.woocommerce-form__input-checkbox{width:22px;height:22px}
+  .jc-meta a{position:relative;z-index:2}.jc-meta a::before{display:none}.jc-meta a::after{content:"";position:absolute;inset:-12px -6px}
+  .jc-meta>a+*::before{display:inline-block}
+  .fc-bar a{display:inline-block;padding:10px 4px}
+  .faq-jump a,.cat-chips a,.jr-bar a{min-height:44px}
+  .sl-nav button{width:44px;height:44px}
+  .sub-chips a,.filters .pill-toggle a,.filters .add-avoid input,.filters .add-avoid .chip{min-height:44px}
+  .a-topics a{min-height:46px}
+  .qty button{width:42px;height:42px}.line .qty{height:48px}.line .qty button{width:40px;height:40px}
+}
+/* phones held sideways: full-screen blocks must not be taller than the screen can show in two swipes */
+@media (max-height:500px) and (orientation:landscape){
+  .hdr .wrap{height:56px}
+  .nf{padding-block:28px}.nf b{font-size:84px}
+  .hero-pic,.cover-pic,.a-cover-pic{aspect-ratio:21/9}
+}
+
+/* ---------- details ---------- */
+@media (max-width:1180px){.timeline{padding-inline-start:0}}
+@media (min-width:601px) and (max-width:1180px){
+  .a-side:not(:has(.a-buy.sm))>.a-buy{grid-template-columns:120px minmax(0,1fr) auto;padding-inline-end:24px}
+  .a-side:not(:has(.a-buy.sm))>.a-buy .btn{grid-column:auto}
+  .subs{column-gap:var(--bx)}
+  .pdp{align-items:stretch}.gallery{grid-template-rows:minmax(0,1fr) auto;align-content:stretch}.g-main{aspect-ratio:auto;min-height:420px}
+}
+@media (min-width:601px) and (max-width:860px){.fc-links a{min-height:44px;display:inline-flex;align-items:center}.fc-links{gap:0 22px}}
+/* product page, desktop: the pictures end where the details end */
+@media (min-width:861px){
+  .pdp{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:stretch}
+  .gallery{grid-template-rows:minmax(0,1fr) auto;align-content:stretch}.g-main{aspect-ratio:auto;min-height:440px}
+  .g-thumbs:not(:has(.g-th:nth-child(4))) .g-th{aspect-ratio:16/9}
+}
+@media (max-width:389px){.pdp .buyrow .qty button{width:36px}.pdp .buyrow .qty input{width:30px}.pdp .buyrow .btn{font-size:13.5px}}

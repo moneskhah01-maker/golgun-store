@@ -37,6 +37,7 @@ while ( have_posts() ) : the_post();
 				<div class="g-main">
 					<button type="button" class="g-view" data-main aria-label="بزرگ‌نمایی تصویر محصول"><img src="<?php echo esc_url( $gg_imgs[0][0] ); ?>" data-full="<?php echo esc_url( gg_full_image( $gg_imgs[0][0] ) ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>"></button>
 					<?php if ( $gg_off ) : ?><span class="g-badge"><?php echo esc_html( gg_fa_digits( $gg_off ) ); ?>٪</span><?php endif; ?>
+					<div class="g-acts"><button type="button" data-open aria-label="نمایش تصویر در اندازه‌ی بزرگ"><svg class="a" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.500"/><path d="m10.500 10.500 3 3M7 5v4M5 7h4"/></svg></button></div>
 					<div class="g-cap"><span class="g-pill" data-open><svg class="a" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.500"/><path d="m10.500 10.500 3 3M7 5v4M5 7h4"/></svg>بزرگ‌نمایی و زوم تصویر</span><b>نمای محصول و بسته‌بندی</b><p>ارسال به سراسر ایران، با <?php echo esc_html( gg_fa_digits( 30 ) ); ?> روز مهلت بازگشت کالا</p></div>
 				</div>
 				<?php if ( count( $gg_imgs ) > 1 ) : ?>

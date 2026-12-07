@@ -78,12 +78,12 @@
   }
   function show(n) {
     i = (n + pics.length) % pics.length; var src = pics[i].querySelector('img'); pick(i);
-    pic.onload = function () { measure(); bound(); cur = { s: to.s, x: to.x, y: to.y }; paint(); };
+    pic.onload = function () { measure(); if (dlg.classList.contains('on')) bound(); if (!raf) { cur = { s: to.s, x: to.x, y: to.y }; } paint(); };
     pic.src = src.currentSrc || src.src; pic.alt = src.alt; if (pic.complete && pic.naturalWidth) { pic.onload(); }
     var full = src.dataset.full; if (full && full !== pic.src) { var f = new Image(), at = i; f.onload = function () { if (at === i && dlg.open) pic.src = full; }; f.src = full; }
     if (count) count.textContent = fa(i + 1) + ' از ' + fa(pics.length);
   }
-  function fromThumb() { var r = pics[i].getBoundingClientRect(), s = Math.max(r.width / fit.w, r.height / fit.h); return { s: s, x: r.left + r.width / 2 - innerWidth / 2, y: r.top + r.height / 2 - innerHeight / 2 }; }
+  function fromThumb() { var r = mainBtn.getBoundingClientRect(), s = Math.max(r.width / fit.w, r.height / fit.h); return { s: s, x: r.left + r.width / 2 - innerWidth / 2, y: r.top + r.height / 2 - innerHeight / 2 }; }
   function open(n) {
     if (!dlg) build();
     show(n); dlg.showModal(); document.documentElement.style.overflow = 'hidden';
@@ -97,7 +97,7 @@
   }
   function step(d) {
     if (pics.length < 2) return;
-    var side = d > 0 ? 1 : -1; show(i + d); to = { s: 1, x: 0, y: 0 }; bound(); cur = { s: 1, x: to.x - side * 120, y: to.y }; pic.style.opacity = 0; paint(); void pic.offsetWidth;
+    var side = d > 0 ? 1 : -1; show(i + d); to = { s: 1, x: 0, y: 0 }; bound(); cur = { s: 1, x: to.x - side * 120, y: to.y }; pic.style.transition = 'none'; pic.style.opacity = 0; paint(); void pic.offsetWidth;
     pic.style.transition = 'opacity .35s'; pic.style.opacity = 1; run();
   }
   function gestures() {

@@ -50,6 +50,11 @@ add_filter( 'woocommerce_add_to_cart_fragments', function ( $fragments ) {
 	return $fragments;
 } );
 
+/** The privacy line above the pay button, when the shop still has WooCommerce's English one. */
+add_filter( 'woocommerce_get_privacy_policy_text', function ( $text ) {
+	return false === stripos( $text, 'Your personal data' ) ? $text : 'اطلاعات شما فقط برای ثبت، ارسال و پیگیری سفارش استفاده می‌شود. <a class="u" href="' . esc_url( gg_url( 'faq' ) . '#privacy' ) . '">حریم خصوصی</a>';
+} );
+
 /** Persian quantity and price strings in the cart. */
 add_filter( 'woocommerce_price_trim_zeros', '__return_true' );
 
