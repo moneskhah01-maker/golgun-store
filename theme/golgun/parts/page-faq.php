@@ -8,8 +8,8 @@ $gg_note_url = $gg_note ? get_permalink( $gg_note ) : gg_url( 'journal' );
 	<div class="wrap">
 		<?php gg_crumbs( array( array( 'خانه', gg_url( 'home' ) ), array( 'پرسش‌ها', null ) ) ); ?>
 		<div class="head">
-			<h1 class="h1">پرسش‌ها، با&nbsp;پاسخ‌های <span class="it">ساده</span>.</h1>
-			<div class="side"><p class="lead">اگر پرسش شما این‌جا نیست، یکی از فرمول‌سازهای ما ظرف یک روز کاری به ایمیلتان پاسخ می‌دهد.</p></div>
+			<h1 class="h1">پرسش‌های <span class="it">متداول</span></h1>
+			<div class="side"><p class="lead">اگر پاسخ سؤالتان را پیدا نکردید، با پشتیبانی گلگون تماس بگیرید.</p></div>
 		</div>
 	</div>
 </section>
@@ -70,10 +70,10 @@ $gg_note_url = $gg_note ? get_permalink( $gg_note ) : gg_url( 'journal' );
 
 				<div class="help gh-green">
 					<div>
-						<p class="mono" style="margin:0 0 10px;color:#AFC3A5">هنوز مطمئن نیستید؟</p>
-						<h3>از یک <span class="it">فرمول‌ساز</span> بپرسید.</h3>
+						<p class="mono" style="margin:0 0 10px;color:#AFC3A5">پاسخ سؤالتان را پیدا نکردید؟</p>
+						<h3>با <span class="it">پشتیبانی</span> تماس بگیرید.</h3>
 					</div>
-					<a class="btn" href="<?php echo esc_url( gg_url( 'contact' ) ); ?>" style="background:#fff;color:var(--ink)">به ما بنویسید<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span></a>
+					<a class="btn" href="<?php echo esc_url( gg_url( 'contact' ) ); ?>" style="background:#fff;color:var(--ink)">تماس با پشتیبانی<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span></a>
 				</div>
 			</div>
 		</div>

@@ -31,12 +31,12 @@ function gg_product_card( $product ) {
 			<?php if ( $badge && isset( $badges[ $badge ] ) ) : ?>
 				<span class="chip tag"><?php echo esc_html( $badges[ $badge ] ); ?></span>
 			<?php endif; ?>
-			<button class="add" type="button" data-add="<?php echo esc_attr( $id ); ?>" aria-label="افزودن <?php echo esc_attr( $name ); ?> به سبد"><?php echo gg_icon( 'plus' ); ?></button>
+			<button class="add" type="button" data-add="<?php echo esc_attr( $id ); ?>" aria-label="افزودن <?php echo esc_attr( $name ); ?> به سبد خرید"><?php echo gg_icon( 'plus' ); ?></button>
 		</div>
 		<?php if ( $n || $size ) : ?><div class="meta mono"><?php echo esc_html( implode( ' · ', array_filter( array( $size, $n ? gg_fa_digits( $n ) . ' ماده' : '' ) ) ) ); ?></div><?php endif; ?>
 		<?php if ( $n ) : ?><div class="ingbar"><?php for ( $i = 0; $i < 10; $i++ ) : ?><i class="<?php echo $i < $n ? '' : 'n'; ?>"></i><?php endfor; ?></div><?php endif; ?>
 		<div class="row"><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $name ); ?></a><span><?php echo esc_html( gg_money( $product->get_price() ) ); ?></span></div>
-		<p><?php echo $ok ? esc_html( $cat ? $cat->name : '' ) : 'گزینه‌ی مناسب‌تر را ببینید ←'; ?></p>
+		<p><?php echo $ok ? esc_html( $cat ? $cat->name : '' ) : 'مشاهده گزینه‌های مناسب'; ?></p>
 	</article>
 	<?php
 }

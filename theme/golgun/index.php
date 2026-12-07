@@ -48,7 +48,7 @@ if ( $gg_cur ) {
 				<h2><a href="<?php the_permalink(); ?>"><?php echo gg_post_title(); // phpcs:ignore ?></a></h2>
 				<?php if ( has_excerpt() ) : ?><p class="lead"><?php echo esc_html( get_the_excerpt() ); ?></p><?php endif; ?>
 			</div>
-			<div class="cover-foot"><span class="btn" aria-hidden="true">خواندن یادداشت<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore ?></span></span><span class="cover-meta"><time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( gg_post_date() ); ?></time><span><?php echo esc_html( gg_post_minutes() ); ?> دقیقه مطالعه</span></span></div>
+			<div class="cover-foot"><span class="btn" aria-hidden="true">ادامه مطلب<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore ?></span></span><span class="cover-meta"><time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( gg_post_date() ); ?></time><span><?php echo esc_html( gg_post_minutes() ); ?> دقیقه مطالعه</span></span></div>
 		</div>
 		<a class="cover-hit" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true"></a>
 	</article>
@@ -77,7 +77,7 @@ if ( $gg_cur ) {
 		if ( $gg_pages ) :
 			?><nav class="pager" aria-label="صفحه‌ها"><?php echo implode( '', array_map( 'gg_fa_digits_text', $gg_pages ) ); // phpcs:ignore ?></nav><?php endif; ?>
 	<?php elseif ( ! $gg_cover ) : ?>
-		<div class="empty"><?php if ( is_search() ) : ?><b>یادداشتی پیدا نشد.</b><p>واژه‌ی دیگری را امتحان کنید یا همه‌ی یادداشت‌ها را ببینید.</p><?php else : ?><b>هنوز یادداشتی اینجا نیست.</b><p>به‌زودی می‌نویسیم؛ تا آن موقع بقیه‌ی یادداشت‌ها را ببینید.</p><?php endif; ?><a class="btn sm" href="<?php echo esc_url( $gg_jurl ); ?>">همه‌ی یادداشت‌ها<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore ?></span></a></div>
+		<div class="empty"><?php if ( is_search() ) : ?><b>یادداشتی پیدا نشد.</b><p>واژه‌ی دیگری را امتحان کنید یا همه‌ی یادداشت‌ها را ببینید.</p><?php else : ?><b>هنوز یادداشتی اینجا نیست.</b><p>به‌زودی می‌نویسیم؛ تا آن موقع بقیه‌ی یادداشت‌ها را ببینید.</p><?php endif; ?><a class="btn sm" href="<?php echo esc_url( $gg_jurl ); ?>">مشاهده همه مقاله‌ها<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore ?></span></a></div>
 	<?php endif; ?>
 </div></section>
 <script>(function(c){var n=c&&c.parentNode;if(n&&n.scrollWidth>n.clientWidth)n.scrollLeft+=c.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-c.offsetWidth)/2})(document.querySelector('.jr-bar [aria-current]'));</script>
@@ -109,7 +109,7 @@ if ( $gg_cur ) {
 	<div class="glossary set-panel blush-diag">
 		<div><p class="label mono">واژه‌نامه‌ی ترکیبات <i></i></p><h2 class="h2">هر ترکیب، به زبان <span class="it">ساده.</span></h2></div>
 		<div class="banner-side"><p class="lead">نام هر ترکیب روی برچسب، کاری که برای پوست می‌کند و سهمش از محصول.</p>
-			<a class="btn green" href="<?php echo esc_url( gg_url( 'faq' ) . '#ingredients' ); ?>">دیدن واژه‌نامه<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore ?></span></a></div>
+			<a class="btn green" href="<?php echo esc_url( gg_url( 'faq' ) . '#ingredients' ); ?>">مشاهده واژه‌نامه<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore ?></span></a></div>
 	</div>
 </div></section>
 <?php endif; ?>

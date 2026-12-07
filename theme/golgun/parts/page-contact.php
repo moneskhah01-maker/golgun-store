@@ -7,13 +7,13 @@ $gg_sent = isset( $_GET['sent'] ) ? sanitize_key( wp_unslash( $_GET['sent'] ) ) 
 	<div class="wrap">
 		<?php gg_crumbs( array( array( 'خانه', gg_url( 'home' ) ), array( 'تماس', null ) ) ); ?>
 		<div class="head">
-			<h1 class="h1">با یک <span class="it">فرمول‌ساز</span> حرف بزنید.</h1>
-			<div class="side"><p class="lead">پرسشی درباره‌ی محصول، سفارش یا پوستتان دارید؟ ظرف یک روز کاری پاسخ می‌دهیم.</p></div>
+			<h1 class="h1">تماس با <span class="it">گلگون</span></h1>
+			<div class="side"><p class="lead">سؤالی درباره‌ی محصولات یا سفارشتان دارید؟ پیام بگذارید؛ ظرف یک روز کاری پاسخ می‌دهیم.</p></div>
 		</div>
 	</div>
 </section>
 
-<section class="sec-tight" style="padding-bottom:var(--sec)">
+<section class="sec-tight">
 	<div class="wrap">
 		<div class="contact-grid">
 			<form class="card-box" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">

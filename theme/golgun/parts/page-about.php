@@ -9,7 +9,7 @@ $gg_note_url = $gg_note ? get_permalink( $gg_note ) : gg_url( 'journal' );
 		<div class="hero-grid about-hero">
 			<div class="hero-copy grad">
 				<div>
-					<p class="label mono">رویکرد ما <i></i></p>
+					<p class="label mono">درباره ما <i></i></p>
 					<h1 class="h1">خط‌های کمتر روی برچسب، اعتماد <span class="it">بیشتر</span> به بطری.</h1>
 					<p class="lead">گلگون را شروع کردیم چون پشت کرم‌های خودمان را هم نمی‌توانستیم بخوانیم. امروز هیچ فرمولی بیش از ده ماده ندارد و کنار هر ماده، سهم و دلیلش چاپ شده است.</p>
 				</div>
@@ -28,7 +28,7 @@ $gg_note_url = $gg_note ? get_permalink( $gg_note ) : gg_url( 'journal' );
 	<div class="wrap">
 		<div class="head">
 			<div><p class="label mono">چهار قانون <i></i></p><h2 class="h2">آنچه هر بطری <span class="it">قول</span> می‌دهد.</h2></div>
-			<div class="side"><p class="lead">این قانون‌ها برای همه‌ی فرمول‌های ما برقرارند. اگر روزی یکی از آن‌ها استثنا بخورد، روی جلد بطری نوشته می‌شود.</p></div>
+			<div class="side"><p class="lead">این چهار اصل برای همه‌ی فرمول‌های ما برقرار است.</p></div>
 		</div>
 		<div class="principles">
 			<div class="principle"><b>۱۰</b><h4>ماده، حداکثر</h4><p>آن‌قدر کوتاه که در ده ثانیه خوانده شود و هر واکنشی را بشود ردیابی کرد.</p></div>
@@ -53,7 +53,7 @@ $gg_note_url = $gg_note ? get_permalink( $gg_note ) : gg_url( 'journal' );
 					<div><b>۱<small>محل</small></b><span>برای کشت، ترکیب و پر کردن</span></div>
 					<div><b>۰</b><span>سم شیمیایی، هرگز</span></div>
 				</div>
-				<a class="link" href="<?php echo esc_url( $gg_note_url ); ?>"><span>چطور انتخاب می‌کنیم چه بکاریم</span><span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span></a>
+				<a class="link" href="<?php echo esc_url( $gg_note_url ); ?>"><span>بیشتر بخوانید</span><span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span></a>
 			</div>
 			<div class="pic"><img src="<?php echo esc_url( gg_img( 'greenhouse.jpg' ) ); ?>" alt="گلخانه‌ای کوچک و شیشه‌ای روی جزیره‌ای شناور از خزه و برگ‌های سنتلا"></div>
 		</div>
@@ -80,13 +80,13 @@ $gg_note_url = $gg_note ? get_permalink( $gg_note ) : gg_url( 'journal' );
 	</div>
 </section>
 
-<section class="sec-tight" style="padding-bottom:var(--sec)">
+<section class="sec-tight">
 	<div class="wrap">
 		<div class="glossary set-panel blush-diag">
 			<div><p class="label mono">خودتان ببینید <i></i></p><h2 class="h2">برچسب را <span class="it">پیش</span> از خرید بخوانید.</h2></div>
 			<div class="banner-side">
-				<p class="lead">صفحه‌ی هر محصول همه‌ی مواد را با سهم و دلیلشان فهرست می‌کند و آن‌ها را با فهرست پرهیز شما می‌سنجد.</p>
-				<a class="btn green" href="<?php echo esc_url( gg_url( 'shop' ) ); ?>">دیدن فرمول‌ها<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span></a>
+				<p class="lead">در صفحه‌ی هر محصول، فهرست کامل ترکیبات و مقدار هر کدام را می‌بینید.</p>
+				<a class="btn green" href="<?php echo esc_url( gg_url( 'shop' ) ); ?>">مشاهده محصولات<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span></a>
 			</div>
 		</div>
 	</div>

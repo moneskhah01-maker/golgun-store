@@ -13,12 +13,12 @@ $avoid = gg_avoid_list();
 		<div class="hero-grid">
 			<div class="hero-copy grad">
 				<div>
-					<p class="label mono">مراقبت گیاهی <i></i> با فهرست کامل ترکیبات</p>
-					<h1 class="h1" id="h-hero">هر قطره را <span class="it">پیش از</span> تماس با پوستتان بشناسید.</h1>
-					<p class="lead">فرمول‌هایی با ده ماده یا کمتر. هر ماده با نام ساده‌ی فارسی، سهمش از بطری و دلیل حضورش.</p>
+					<p class="label mono">فروشگاه آنلاین گلگون <i></i> آرایشی و بهداشتی</p>
+					<h1 class="h1" id="h-hero">انتخاب درست، <span class="it">زیبایی</span> ماندگار.</h1>
+					<p class="lead">محصولات آرایشی، مراقبتی و بهداشتی را یک‌جا ببینید، ترکیباتشان را بخوانید و آنلاین سفارش بدهید.</p>
 					<div class="hero-cta">
-						<a class="btn" href="<?php echo esc_url( gg_url( 'shop' ) ); ?>">فرمول‌ها را ببینید<span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a>
-						<a class="link" href="#filter"><span>فهرست پرهیز خود را تنظیم کنید</span></a>
+						<a class="btn" href="<?php echo esc_url( gg_url( 'shop' ) ); ?>">خرید محصولات<span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a>
+						<a class="link" href="<?php echo esc_url( gg_url( 'categories' ) ); ?>"><span>مشاهده دسته‌بندی‌ها</span></a>
 					</div>
 				</div>
 				<div class="hero-meta">
@@ -43,7 +43,7 @@ $avoid = gg_avoid_list();
 				<?php endif; ?>
 			</div>
 		</div>
-		<ul class="perks">
+		<ul class="hero-perks">
 			<li><i><?php echo gg_icon( 'truck' ); // phpcs:ignore ?></i><span><b>ارسال رایگان</b><small>برای خرید از &#8294;€60&#8297; به بالا</small></span></li>
 			<li><i><?php echo gg_icon( 'back' ); // phpcs:ignore ?></i><span><b>۳۰ روز مهلت بازگشت</b><small>حتی اگر محصول را باز کرده باشید</small></span></li>
 			<li><i><?php echo gg_icon( 'drop' ); // phpcs:ignore ?></i><span><b>اول نمونه، بعد خرید</b><small>نمونه‌های کوچک از &#8294;€9&#8297;</small></span></li>
@@ -57,11 +57,11 @@ $avoid = gg_avoid_list();
 	<div class="wrap approach">
 		<div class="copy">
 			<div>
-				<p class="label mono"><b>۰۱</b><i></i>رویکرد ما</p>
+				<p class="label mono"><b>۰۱</b><i></i>درباره ما</p>
 				<h2 class="h2" id="h-01">گیاهی بودن همیشه <span class="it">ملایم</span> نیست.</h2>
 				<p class="lead">اسطوخودوس، مرکبات و بابونه می‌توانند پوست حساس را تحریک کنند، و کلمه‌ای مثل «عطر» می‌تواند ده‌ها ترکیب را پنهان کند. ما هر ماده را با سهمش از فرمول، روی بطری و در همین سایت چاپ می‌کنیم.</p>
 			</div>
-			<a class="link" href="#formula"><span>نحوه‌ی نوشتن برچسب ما</span><span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a>
+			<a class="link" href="<?php echo esc_url( gg_url( 'about' ) ); ?>"><span>بیشتر درباره ما</span><span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a>
 		</div>
 		<figure class="ph" style="margin:0"><img src="<?php echo esc_url( gg_img( 'cucumber.jpg' ) ); ?>" alt="برش‌های نازک خیار که پشت نور سفید دیده می‌شوند"><span class="chip tag">Cucumis sativus</span></figure>
 		<div class="facts">
@@ -77,25 +77,28 @@ $avoid = gg_avoid_list();
 	<div class="wrap">
 		<div class="head">
 			<div>
-				<p class="label mono"><b>۰۲</b><i></i>امتحان کنید</p>
-				<h2 class="h2" id="h-02">نام چیزی را بنویسید که پوستتان <span class="it">نمی‌پذیرد.</span></h2>
+				<p class="label mono"><b>۰۲</b><i></i>راهنمای خرید</p>
+				<h2 class="h2" id="h-02">محصول <span class="it">مناسب پوستتان</span> را پیدا کنید.</h2>
 			</div>
-			<div class="side"><p class="lead">یک ماده را با کلمات روزمره بنویسید. ما آن را با همه‌ی نام‌هایی که روی برچسب پنهان می‌شود تطبیق می‌دهیم و کل فروشگاه را بر اساس شما مرتب می‌کنیم.</p></div>
+			<div class="side"><p class="lead">به چه ترکیبی حساسیت دارید؟ نامش را بنویسید تا ببینید کدام محصولات برای پوست شما مناسب‌اند.</p></div>
 		</div>
 		<div class="finder">
 			<form class="panel blush-diag" onsubmit="return false" aria-label="فیلتر مواد">
-				<h3>چه چیزی را کنار بگذاریم؟</h3>
+				<h3>به چه ترکیبی حساسیت دارید؟</h3>
 				<label class="field"><?php echo gg_icon( 'search' ); ?><input placeholder="مثلاً اسطوخودوس، الکل" aria-label="ماده‌ای که باید کنار گذاشته شود" data-avoid-input></label>
 				<div class="chips" id="avoid" data-avoid-chips></div>
 				<div class="alias"><b>اسطوخودوس</b> روی برچسب‌ها با این نام‌ها هم می‌آید:
 					<ul><li>Lavandula Angustifolia Oil</li><li>Linalool</li><li>Parfum (ممکن است شامل آن باشد)</li></ul>
 				</div>
-				<div class="count"><b data-fit-count>۰</b><p>از فرمول‌ها با فهرست شما سازگارند.<br>برای همه‌ی صفحات فروشگاه ذخیره می‌شود.</p></div>
+				<div class="count"><b data-fit-count>۰</b><p>محصول برای شما مناسب است.<br>انتخابتان برای خریدهای بعدی ذخیره می‌شود.</p></div>
 			</form>
 			<div class="picks">
-				<div class="picks-top mono"><span>همه‌ی فرمول‌ها · مناسب‌ها اول</span><label class="toggle"><input type="checkbox" data-home-hide hidden><i></i>پنهان کردن ناسازگارها</label></div>
-				<div class="grid4">
-					<?php foreach ( $all as $p ) { gg_product_card( $p ); } ?>
+				<div class="picks-top mono"><span>محصولات پیشنهادی</span><label class="toggle"><input type="checkbox" data-home-hide hidden><i></i>فقط محصولات مناسب من</label></div>
+				<div class="slider" data-slider role="group" aria-roledescription="اسلایدشو" aria-label="محصولات پیشنهادی">
+					<div class="sl-view"><div class="sl-track">
+						<?php foreach ( wc_get_products( array( 'status' => 'publish', 'visibility' => 'catalog', 'limit' => 12, 'orderby' => 'menu_order', 'order' => 'ASC' ) ) as $p ) { gg_product_card( $p ); } ?>
+					</div></div>
+					<div class="sl-nav"><div class="sl-bar" aria-hidden="true"><i></i></div><button type="button" class="prev" aria-label="محصول قبلی"><?php echo gg_icon( 'chev' ); // phpcs:ignore ?></button><button type="button" class="next" aria-label="محصول بعدی"><?php echo gg_icon( 'chev' ); // phpcs:ignore ?></button></div>
 				</div>
 			</div>
 		</div>
@@ -117,7 +120,7 @@ $avoid = gg_avoid_list();
 					<div><b>۱<small>محل</small></b><span>برای کشت، ترکیب و پرکردن</span></div>
 					<div><b>۰</b><span>سم شیمیایی، هرگز</span></div>
 				</div>
-				<a class="link" href="<?php echo esc_url( gg_url( 'about' ) ); ?>"><span>بازدید از گلخانه</span><span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a>
+				<a class="link" href="<?php echo esc_url( gg_url( 'about' ) ); ?>"><span>بیشتر بخوانید</span><span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a>
 			</div>
 			<div class="pic"><img src="<?php echo esc_url( gg_img( 'greenhouse.jpg' ) ); ?>" alt="یک گلخانه‌ی کوچک شیشه‌ای روی جزیره‌ای شناور از خزه و برگ سنتلا"></div>
 		</div>
@@ -137,8 +140,8 @@ if ( $fprods ) : ?>
 <section class="sec cream" id="formula" aria-labelledby="h-04">
 	<div class="wrap">
 		<div class="center">
-			<p class="label mono"><b>۰۴</b><i></i>درون فرمول</p>
-			<h2 class="h2" id="h-04">در شیشه چه هست، و <span class="it">چرا.</span></h2>
+			<p class="label mono"><b>۰۴</b><i></i>ترکیبات محصول</p>
+			<h2 class="h2" id="h-04">داخل هر محصول <span class="it">چیست؟</span></h2>
 		</div>
 		<div class="tabs" role="tablist" aria-label="فرمول" data-formula-tabs>
 			<?php $first = true; foreach ( $fprods as $s => $fp ) : ?>
@@ -184,15 +187,15 @@ if ( $fprods ) : ?>
 	<div class="wrap">
 		<div class="head">
 			<div>
-				<p class="label mono"><b>۰۵</b><i></i>مجموعه</p>
-				<h2 class="h2" id="h-05">چهار فرمول، اول <span class="it">برچسب.</span></h2>
+				<p class="label mono"><b>۰۵</b><i></i>فروشگاه</p>
+				<h2 class="h2" id="h-05">محصولات <span class="it">منتخب</span></h2>
 			</div>
-			<div class="side"><p class="lead">زیر هر محصول، هر میله یک ماده است. روی محصول بروید تا فهرست کامل با درصدها را ببینید.</p><a class="link" href="<?php echo esc_url( gg_url( 'shop' ) ); ?>"><span>همه‌ی فرمول‌ها</span><span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a></div>
+			<div class="side"><p class="lead">منتخب محصولات مراقبت پوست گلگون؛ برای دیدن ترکیبات و خرید، محصول را انتخاب کنید.</p><a class="link" href="<?php echo esc_url( gg_url( 'shop' ) ); ?>"><span>مشاهده همه محصولات</span><span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a></div>
 		</div>
 		<div class="grid4">
 			<?php foreach ( $all as $p ) { gg_product_card( $p ); } ?>
 		</div>
-		<div class="coll-foot mono"><span>هرگز بیش از ده ماده</span><span>فهرست کامل روی هر صفحه‌ی محصول</span></div>
+		<div class="coll-foot mono"><span>ده ماده یا کمتر در هر فرمول</span><span>فهرست کامل ترکیبات در صفحه‌ی هر محصول</span></div>
 	</div>
 </section>
 
@@ -212,10 +215,10 @@ if ( $fprods ) : ?>
 		<div class="set set-panel blush-diag">
 			<div>
 				<p class="label mono"><b>۰۶</b><i></i>ست آشنایی</p>
-				<h2 class="h2" id="h-07">ابتدا سه <span class="it">نمونه</span> را امتحان کنید.</h2>
-				<p class="lead">به ما بگویید چه چیزی را کنار بگذاریم، و سه فرمول سازگار با شما را در نمونه‌های ۵ میلی‌لیتری بسته‌بندی می‌کنیم. هر ماده‌ای که در فهرست شماست پیش از ارسال جایگزین می‌شود.</p>
+				<h2 class="h2" id="h-07">قبل از خرید، <span class="it">نمونه</span> را امتحان کنید.</h2>
+				<p class="lead">سه محصول مراقبت پوست را در حجم ۵ میلی‌لیتری سفارش بدهید. اگر محصولی با پوست شما سازگار نباشد، پیش از ارسال جایگزینش می‌کنیم.</p>
 				<div class="builder">
-					<div class="avoid mono">فهرست شما <span data-builder-avoid></span></div>
+					<div class="avoid mono">حساسیت‌های شما <span data-builder-avoid></span></div>
 					<ul>
 						<li><span class="t"><?php echo gg_icon( 'check' ); ?></span>سرم آب آرام<small>۵ میلی‌لیتر</small></li>
 						<li><span class="t"><?php echo gg_icon( 'check' ); ?></span>کرم سد خزه<small>۵ میلی‌لیتر</small></li>
@@ -223,11 +226,11 @@ if ( $fprods ) : ?>
 					</ul>
 					<div class="foot">
 						<div><b>&#8294;€19&#8297;</b><p>ارسال رایگان برای این ست</p></div>
-						<a class="btn green" href="<?php echo esc_url( gg_product_url( 'discovery-set' ) ); ?>">ست من را بساز<span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a>
+						<a class="btn green" href="<?php echo esc_url( gg_product_url( 'discovery-set' ) ); ?>">خرید ست آشنایی<span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a>
 					</div>
 				</div>
 			</div>
-			<figure class="ph" style="margin:0"><img src="<?php echo esc_url( gg_img( 'driftwood.jpg' ) ); ?>" alt="سه محصول گلگون روی چوب خشک و خزه"><span class="chip tag">۳ نمونه · آزمون ۲ هفته‌ای</span></figure>
+			<figure class="ph" style="margin:0"><img src="<?php echo esc_url( gg_img( 'sample-set.jpg' ) ); ?>" alt="ست آشنایی گلگون: سرم آب آرام، کرم سد خزه و شیر پاک‌کن شبنم در حجم ۵ میلی‌لیتری" loading="lazy" width="1500" height="1600"><span class="chip tag">۳ نمونه‌ی ۵ میلی‌لیتری</span></figure>
 		</div>
 	</div>
 </section>

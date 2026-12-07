@@ -5,11 +5,11 @@ do_action( 'woocommerce_before_cart' );
 ?>
 <section class="page-head"><div class="wrap">
 	<?php gg_crumbs( array( array( 'خانه', home_url( '/' ) ), array( 'سبد', null ) ) ); ?>
-	<h1 class="h1">سبد <span class="it">شما</span></h1>
+	<h1 class="h1">سبد <span class="it">خرید</span></h1>
 </div></section>
 <section class="sec-tight"><div class="wrap">
 	<?php if ( WC()->cart->is_empty() ) : ?>
-		<div class="empty"><b>سبد شما خالی است.</b><p>با سه نمونه‌ی مناسب شروع کنید.</p>
+		<div class="empty"><b>سبد خرید شما خالی است.</b><p>می‌توانید محصولات را از فروشگاه انتخاب کنید.</p>
 			<a class="btn sm" href="<?php echo esc_url( gg_product_url( 'discovery-set' ) ); ?>">ساختن ست آشنایی<span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a></div>
 	<?php else : ?>
 	<div class="cart-grid">
@@ -30,7 +30,7 @@ do_action( 'woocommerce_before_cart' );
 				<?php endforeach; ?>
 				</div>
 				<?php wp_nonce_field( 'woocommerce-cart', 'woocommerce-cart-nonce' ); ?>
-				<button type="submit" name="update_cart" value="1" class="link" style="margin-top:12px"><span>به‌روزرسانی سبد</span></button>
+				<button type="submit" name="update_cart" value="1" class="link" style="margin-top:12px"><span>به‌روزرسانی سبد خرید</span></button>
 			</form>
 		</div>
 		<aside class="summary" aria-label="خلاصه‌ی سفارش">
@@ -38,7 +38,7 @@ do_action( 'woocommerce_before_cart' );
 			<div class="sr"><span>جمع کل</span><span><?php echo wp_kses_post( WC()->cart->get_cart_subtotal() ); ?></span></div>
 			<div class="sr"><span>ارسال</span><span><?php echo WC()->cart->needs_shipping() ? 'محاسبه در تسویه' : 'رایگان'; ?></span></div>
 			<div class="sr total"><span>مبلغ قابل پرداخت</span><b><?php echo wp_kses_post( WC()->cart->get_total() ); ?></b></div>
-			<a class="btn full green" href="<?php echo esc_url( wc_get_checkout_url() ); ?>">تسویه حساب<span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a>
+			<a class="btn full green" href="<?php echo esc_url( wc_get_checkout_url() ); ?>">ادامه فرایند خرید<span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a>
 		</aside>
 	</div>
 	<?php endif; ?>

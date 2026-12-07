@@ -45,7 +45,7 @@
         .then(function (j) {
           var f = j.fragments || {}, html = f['[data-bag-count]'];
           if (html) document.querySelectorAll('[data-bag-count]').forEach(function (el) { el.outerHTML = html; });
-          toast(j.error ? 'این محصول فعلاً به سبد اضافه نشد.' : 'به سبد اضافه شد.');
+          toast(j.error ? 'این محصول به سبد خرید اضافه نشد.' : 'به سبد خرید اضافه شد.');
         })
         .catch(function () { toast('اتصال برقرار نشد، دوباره امتحان کنید.'); });
     }

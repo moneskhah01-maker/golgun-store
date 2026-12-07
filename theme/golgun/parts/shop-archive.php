@@ -32,8 +32,8 @@ $gg_form  = $gg_conc || array_filter( $gg_list, function ( $p ) { return (bool) 
 			<h1 class="h1"><?php echo gg_cat_title( $gg_term->name ); // phpcs:ignore ?></h1>
 			<?php if ( $gg_term->description ) : ?><div class="side"><p class="lead"><?php echo esc_html( wp_strip_all_tags( $gg_term->description ) ); ?></p></div><?php endif; ?>
 		<?php else : ?>
-			<h1 class="h1">همه‌ی محصولات، <span class="it">فیلترشده</span> برای شما.</h1>
-			<div class="side"><p class="lead">هر محصولی که ماده‌ای از فهرست پرهیز شما دارد، پیش از باز کردن مشخص است.</p></div>
+			<h1 class="h1">فروشگاه <span class="it">گلگون</span></h1>
+			<div class="side"><p class="lead">همه‌ی محصولات را ببینید و بر اساس دسته، قیمت یا نیاز پوستتان انتخاب کنید.</p></div>
 		<?php endif; ?>
 	</div>
 </div></section>
@@ -65,8 +65,8 @@ $gg_form  = $gg_conc || array_filter( $gg_list, function ( $p ) { return (bool) 
 		<div class="sortbox"><label class="input"><span>مرتب‌سازی</span>
 			<select id="sort" data-base="<?php echo esc_url( $gg_conc ? add_query_arg( 'concern', $gg_conc, $gg_base ) : $gg_base ); ?>">
 				<?php
-				$gg_sorts = array( 'fit' => 'مناسب‌ها اول', 'date' => 'تازه‌ترین', 'price' => 'قیمت، کم به زیاد', 'price-desc' => 'قیمت، زیاد به کم' );
-				if ( $gg_form ) { $gg_sorts['short'] = 'کوتاه‌ترین فرمول'; } else { $gg_sorts['fit'] = 'پیشنهاد گلگون'; }
+				$gg_sorts = array( 'fit' => 'پیشنهادی', 'date' => 'جدیدترین', 'price' => 'ارزان‌ترین', 'price-desc' => 'گران‌ترین' );
+				if ( $gg_form ) { $gg_sorts['short'] = 'کمترین ترکیبات'; } else { $gg_sorts['fit'] = 'پیشنهاد گلگون'; }
 				foreach ( $gg_sorts as $gg_k => $gg_l ) :
 					?><option value="<?php echo esc_attr( $gg_k ); ?>"<?php selected( $gg_order ? $gg_order : 'fit', $gg_k ); ?>><?php echo esc_html( $gg_l ); ?></option><?php endforeach; ?>
 			</select></label></div>
@@ -80,7 +80,7 @@ $gg_form  = $gg_conc || array_filter( $gg_list, function ( $p ) { return (bool) 
 		<aside class="filters" id="filters" aria-label="فیلترها">
 			<div class="fblock"><h4>فهرست پرهیز شما</h4><div id="avoid-manage" data-avoid-chips></div></div>
 			<div class="fblock"><label class="switch">پنهان کردن موارد ناسازگار <input type="checkbox" id="hide"></label></div>
-			<div class="fblock"><h4>دغدغه‌ی پوستی</h4>
+			<div class="fblock"><h4>نیاز پوست</h4>
 				<div class="pill-toggle">
 					<?php foreach ( gg_concern_labels() as $gg_k => $gg_l ) : ?>
 						<a href="<?php echo esc_url( $gg_k === $gg_conc ? $gg_base : add_query_arg( 'concern', $gg_k, $gg_base ) ); ?>" rel="nofollow" aria-pressed="<?php echo $gg_k === $gg_conc ? 'true' : 'false'; ?>"><?php echo esc_html( $gg_l ); ?></a>
@@ -93,7 +93,7 @@ $gg_form  = $gg_conc || array_filter( $gg_list, function ( $p ) { return (bool) 
 			<p class="count-line mono"<?php echo $gg_form ? ' id="count"' : ''; ?> data-total="<?php echo esc_attr( $gg_total ); ?>"><?php echo esc_html( gg_fa_digits( $gg_total ) ); ?> محصول<?php echo $gg_form ? ' · ' . esc_html( gg_fa_digits( $gg_fits ) ) . ' مناسب فهرست شما' : ''; ?></p>
 			<div class="<?php echo $gg_form ? 'grid3' : 'grid4'; ?>" id="grid" data-sort="<?php echo esc_attr( $gg_order && 'fit' !== $gg_order ? 'server' : 'fit' ); ?>">
 				<?php foreach ( $gg_list as $gg_p ) { gg_product_card( $gg_p ); } ?>
-				<?php if ( ! $gg_list ) : ?><div class="empty"><b>محصولی با این فیلتر نیست.</b><p>دغدغه‌ی دیگری را انتخاب کنید یا فیلتر را بردارید.</p><a class="link" href="<?php echo esc_url( $gg_base ); ?>"><span>برداشتن فیلتر</span></a></div><?php endif; ?>
+				<?php if ( ! $gg_list ) : ?><div class="empty"><b>محصولی با این فیلتر نیست.</b><p>فیلتر دیگری را انتخاب کنید یا فیلتر فعلی را بردارید.</p><a class="link" href="<?php echo esc_url( $gg_base ); ?>"><span>حذف فیلتر</span></a></div><?php endif; ?>
 			</div>
 			<?php
 			$gg_pages = paginate_links( array( 'total' => max( 1, (int) $wp_query->max_num_pages ), 'current' => max( 1, (int) get_query_var( 'paged' ) ), 'type' => 'array', 'prev_text' => 'قبلی', 'next_text' => 'بعدی' ) );
@@ -105,19 +105,19 @@ $gg_form  = $gg_conc || array_filter( $gg_list, function ( $p ) { return (bool) 
 	<div class="soon">
 		<?php if ( $gg_src && ! $gg_tiles && ! $gg_leafs ) : ?><figure><img src="<?php echo esc_url( $gg_src ); ?>" alt="" loading="lazy"></figure><?php endif; ?>
 		<div class="soon-tx blush-diag">
-			<p class="label mono">به‌زودی <i></i></p>
-			<h2 class="h2"><?php echo $gg_tiles || $gg_leafs ? 'این قفسه‌ها' : 'این قفسه'; ?> در حال <span class="it">چیده‌شدن</span> <?php echo $gg_tiles || $gg_leafs ? 'هستند' : 'است'; ?>.</h2>
-			<p class="lead">محصولات «<?php echo esc_html( $gg_term ? $gg_term->name : 'فروشگاه' ); ?>» به‌زودی اینجا اضافه می‌شوند.</p>
-			<div class="soon-cta"><a class="btn green" href="<?php echo esc_url( gg_url( 'shop' ) ); ?>">محصولات موجود<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore ?></span></a><a class="link" href="<?php echo esc_url( gg_url( 'categories' ) ); ?>"><span>همه‌ی دسته‌ها</span></a></div>
+			<p class="label mono"><?php echo esc_html( $gg_term ? $gg_term->name : 'فروشگاه' ); ?> <i></i></p>
+			<h2 class="h2">محصولات این دسته <span class="it">به‌زودی</span> اضافه می‌شوند.</h2>
+			<p class="lead">تا آن زمان می‌توانید محصولات موجود فروشگاه را ببینید.</p>
+			<div class="soon-cta"><a class="btn green" href="<?php echo esc_url( gg_url( 'shop' ) ); ?>">مشاهده محصولات<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore ?></span></a><a class="link" href="<?php echo esc_url( gg_url( 'categories' ) ); ?>"><span>مشاهده دسته‌بندی‌ها</span></a></div>
 		</div>
 	</div>
 	<?php endif; ?>
 
 	<?php if ( ! $gg_term ) : ?>
 	<div class="shop-banner set-panel blush-diag">
-		<div><p class="label mono">هنوز مطمئن نیستید <i></i></p><h2 class="h2">با سه <span class="it">نمونه</span> شروع کنید، نه با سایز کامل.</h2></div>
-		<div class="banner-side"><p class="lead">سه بطری ۵ میلی‌لیتری مطابق فهرست پرهیز شما. دو هفته برای شناخت کافی است.</p>
-			<a class="btn green" href="<?php echo esc_url( gg_product_url( 'discovery-set' ) ); ?>">ست آشنایی · &#8294;€19&#8297;<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore ?></span></a></div>
+		<div><p class="label mono">ست آشنایی <i></i></p><h2 class="h2">قبل از خرید، <span class="it">نمونه</span> را امتحان کنید.</h2></div>
+		<div class="banner-side"><p class="lead">سه نمونه‌ی ۵ میلی‌لیتری متناسب با پوست شما؛ دو هفته استفاده کنید و بعد تصمیم بگیرید.</p>
+			<a class="btn green" href="<?php echo esc_url( gg_product_url( 'discovery-set' ) ); ?>">خرید ست آشنایی · &#8294;€19&#8297;<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore ?></span></a></div>
 	</div>
 	<?php endif; ?>
 </div></section>

@@ -147,7 +147,7 @@ function gg_menu_fallback( $location ) {
 			$item( 'دسته‌ها', gg_url( 'categories' ) ),
 			$item( 'ست آشنایی', gg_product_url( 'discovery-set' ) ),
 			$item( 'مجله', gg_url( 'journal' ) ),
-			$item( 'رویکرد ما', gg_url( 'about' ) ),
+			$item( 'درباره ما', gg_url( 'about' ) ),
 			$item( 'پرسش‌ها', gg_url( 'faq' ) ),
 			$item( 'ارسال و بازگشت کالا', gg_url( 'faq' ) . '#shipping' ),
 			$item( 'تماس', gg_url( 'contact' ) ),
@@ -158,7 +158,7 @@ function gg_menu_fallback( $location ) {
 		$item( 'فروشگاه', gg_url( 'shop' ), 'shop' ),
 		$item( 'دسته‌ها', gg_url( 'categories' ), 'categories' ),
 		$item( 'مجله', gg_url( 'journal' ), 'journal' ),
-		$item( 'رویکرد ما', gg_url( 'about' ), 'about' ),
+		$item( 'درباره ما', gg_url( 'about' ), 'about' ),
 		$item( 'پرسش‌ها', gg_url( 'faq' ), 'faq' ),
 	);
 }

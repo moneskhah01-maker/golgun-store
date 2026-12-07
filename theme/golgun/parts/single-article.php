@@ -43,8 +43,8 @@ $gg_related = get_posts( array(
 <section class="sec">
 	<div class="wrap">
 		<div class="head">
-			<div><p class="label mono">ادامه‌ی خواندن <i></i></p><h2 class="h2"><span class="it">یادداشت‌های</span> بیشتر</h2></div>
-			<div class="side"><a class="link" href="<?php echo esc_url( gg_url( 'journal' ) ); ?>"><span>همه‌ی یادداشت‌های مجله</span><span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span></a></div>
+			<div><p class="label mono">مجله گلگون <i></i></p><h2 class="h2">مقاله‌های <span class="it">مرتبط</span></h2></div>
+			<div class="side"><a class="link" href="<?php echo esc_url( gg_url( 'journal' ) ); ?>"><span>مشاهده همه مقاله‌ها</span><span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span></a></div>
 		</div>
 		<div class="posts">
 			<?php

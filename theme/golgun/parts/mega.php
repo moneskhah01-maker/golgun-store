@@ -13,14 +13,14 @@ $gg_tops = gg_cat_children( 0, true );
 					<?php echo gg_icon( 'chev' ); // phpcs:ignore ?>
 				</a>
 			<?php endforeach; ?>
-			<a class="link mega-all" href="<?php echo esc_url( gg_url( 'categories' ) ); ?>"><span>همه‌ی دسته‌ها</span></a>
+			<a class="link mega-all" href="<?php echo esc_url( gg_url( 'categories' ) ); ?>"><span>مشاهده همه دسته‌ها</span></a>
 		</div>
 		<div class="mega-panes">
 			<?php foreach ( $gg_tops as $gg_i => $gg_t ) : $gg_kids = gg_cat_children( $gg_t->term_id, true ); ?>
 				<div class="mega-pane<?php echo 0 === $gg_i ? ' on' : ''; ?>" data-mega-pane="<?php echo esc_attr( $gg_t->term_id ); ?>">
 					<div class="mega-head">
 						<p><?php echo esc_html( gg_cat_short( $gg_t ) ); ?></p>
-						<a class="link" href="<?php echo esc_url( get_term_link( $gg_t ) ); ?>"><span>دیدن همه‌ی «<?php echo esc_html( $gg_t->name ); ?>»</span></a>
+						<a class="link" href="<?php echo esc_url( get_term_link( $gg_t ) ); ?>"><span>مشاهده همه‌ی «<?php echo esc_html( $gg_t->name ); ?>»</span></a>
 					</div>
 					<?php if ( ! $gg_kids ) : $gg_src = gg_cat_image( $gg_t ); ?>
 					<a class="mega-solo" href="<?php echo esc_url( get_term_link( $gg_t ) ); ?>">

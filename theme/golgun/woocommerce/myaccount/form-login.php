@@ -10,8 +10,8 @@ do_action( 'woocommerce_before_customer_login_form' );
 <section class="page-head"><div class="wrap">
 	<?php gg_crumbs( array( array( 'خانه', home_url( '/' ) ), array( 'حساب کاربری', null ) ) ); ?>
 	<div class="head">
-		<h1 class="h1">فهرست شما، روی <span class="it">هر</span> دستگاه.</h1>
-		<div class="side"><p class="lead">وارد شوید تا فهرست پرهیز و سفارش‌هایتان یک‌جا بماند.</p></div>
+		<h1 class="h1">حساب <span class="it">کاربری</span></h1>
+		<div class="side"><p class="lead">وارد شوید تا سفارش‌ها و اطلاعات حسابتان را ببینید.</p></div>
 	</div>
 </div></section>
 <section class="sec-tight"><div class="wrap">
@@ -20,7 +20,7 @@ do_action( 'woocommerce_before_customer_login_form' );
 			<?php if ( $gg_can_register ) : ?>
 			<div class="auth-tabs" role="tablist">
 				<button type="button" role="tab" data-tab="in" aria-selected="true">ورود</button>
-				<button type="button" role="tab" data-tab="up" aria-selected="false">ساخت حساب</button>
+				<button type="button" role="tab" data-tab="up" aria-selected="false">ثبت‌نام</button>
 			</div>
 			<?php endif; ?>
 
@@ -42,7 +42,7 @@ do_action( 'woocommerce_before_customer_login_form' );
 					<a class="u" href="<?php echo esc_url( wp_lostpassword_url() ); ?>">رمز را فراموش کرده‌اید؟</a>
 				</div>
 				<?php wp_nonce_field( 'woocommerce-login', 'woocommerce-login-nonce' ); ?>
-				<button type="submit" class="btn full green woocommerce-form-login__submit" name="login" value="ورود">ورود<span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></button>
+				<button type="submit" class="btn full green woocommerce-form-login__submit" name="login" value="ورود">ورود به حساب کاربری<span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></button>
 				<?php do_action( 'woocommerce_login_form_end' ); ?>
 			</form>
 
@@ -69,19 +69,19 @@ do_action( 'woocommerce_before_customer_login_form' );
 				<?php endif; ?>
 				<?php do_action( 'woocommerce_register_form' ); ?>
 				<?php wp_nonce_field( 'woocommerce-register', 'woocommerce-register-nonce' ); ?>
-				<button type="submit" class="btn full green woocommerce-form-register__submit" name="register" value="ساخت حساب">ساخت حساب<span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></button>
+				<button type="submit" class="btn full green woocommerce-form-register__submit" name="register" value="ثبت‌نام">ثبت‌نام<span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></button>
 				<?php do_action( 'woocommerce_register_form_end' ); ?>
 			</form>
 			<?php endif; ?>
 		</div>
 
 		<div class="perks petal-rise">
-			<p class="label mono" style="margin:0">با حساب کاربری <i></i></p>
-			<h2 class="h2" style="font-size:40px">همه چیز <span class="it">مناسب</span>، همه‌جا.</h2>
+			<p class="label mono" style="margin:0">چرا عضو شویم؟ <i></i></p>
+			<h2 class="h2" style="font-size:40px">مزایای <span class="it">حساب کاربری</span></h2>
 			<ul>
-				<li><i>✓</i>فهرست پرهیز شما روی هر دستگاه و در هر ایمیل</li>
-				<li><i>✓</i>یادآوری تجدید سفارش بر اساس سرعت مصرف هر بطری</li>
-				<li><i>✓</i>تاریخچه‌ی سفارش با شماره‌ی سری ساخت، برای هر واکنش</li>
+				<li><i>✓</i>پیگیری وضعیت سفارش‌ها</li>
+				<li><i>✓</i>ذخیره‌ی آدرس برای خریدهای بعدی</li>
+				<li><i>✓</i>مشاهده‌ی سابقه‌ی خریدها</li>
 			</ul>
 		</div>
 	</div>

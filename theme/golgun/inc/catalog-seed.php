@@ -148,13 +148,13 @@ function gg_catalog_seed() {
 		$loc[ $location ] = (int) $id;
 		$log[]            = "menu $location";
 	};
-	$make( 'primary', 'منوی اصلی گلگون', array( array( 'فروشگاه', 'shop' ), array( 'دسته‌ها', 'categories' ), array( 'مجله', 'journal' ), array( 'رویکرد ما', 'about' ), array( 'پرسش‌ها', 'faq' ) ) );
+	$make( 'primary', 'منوی اصلی گلگون', array( array( 'فروشگاه', 'shop' ), array( 'دسته‌ها', 'categories' ), array( 'مجله', 'journal' ), array( 'درباره ما', 'about' ), array( 'پرسش‌ها', 'faq' ) ) );
 	$make( 'footer', 'منوی پاورقی گلگون', array(
 		array( 'همه‌ی محصولات', 'shop' ),
 		array( 'دسته‌ها', 'categories' ),
 		array( 'ست آشنایی', gg_product_url( 'discovery-set' ) ),
 		array( 'مجله', 'journal' ),
-		array( 'رویکرد ما', 'about' ),
+		array( 'درباره ما', 'about' ),
 		array( 'پرسش‌ها', 'faq' ),
 		array( 'ارسال و بازگشت کالا', gg_url( 'faq' ) . '#shipping' ),
 		array( 'تماس', 'contact' ),
@@ -290,5 +290,18 @@ add_action( 'template_redirect', function () {
 	if ( is_404() && preg_match( '#/product-category/skincare/face-care/(cleansers|serums|moisturisers|oils|mists|sets)/?$#', wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ) ?: '' ) ) {
 		wp_safe_redirect( home_url( '/product-category/skincare/face-care/' ), 301 );
 		exit;
+	}
+} );
+
+/** "رویکرد ما" becomes "درباره ما" in the menus and as the page's own title (owner, 2026-12-07). Runs once. */
+add_action( 'admin_init', function () {
+	if ( wp_doing_ajax() || get_option( 'gg_about_renamed' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	update_option( 'gg_about_renamed', 1 );
+	foreach ( get_posts( array( 'post_type' => array( 'nav_menu_item', 'page' ), 'post_status' => 'publish', 'numberposts' => -1 ) ) as $p ) {
+		if ( 'رویکرد ما' === trim( $p->post_title ) ) {
+			wp_update_post( array( 'ID' => $p->ID, 'post_title' => 'درباره ما' ) );
+		}
 	}
 } );

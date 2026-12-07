@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 							<?php if ( $gg_leaves ) : ?><div class="dr-chips"><?php foreach ( $gg_leaves as $gg_l ) : ?><a href="<?php echo esc_url( get_term_link( $gg_l ) ); ?>"><?php echo gg_cat_dot( $gg_l ); // phpcs:ignore ?><?php echo esc_html( $gg_l->name ); ?></a><?php endforeach; ?></div><?php endif; ?>
 						</div>
 					<?php endforeach; ?>
-					<a class="link" href="<?php echo esc_url( get_term_link( $gg_t ) ); ?>"><span>دیدن همه‌ی «<?php echo esc_html( $gg_t->name ); ?>»</span></a>
+					<a class="link" href="<?php echo esc_url( get_term_link( $gg_t ) ); ?>"><span>مشاهده همه‌ی «<?php echo esc_html( $gg_t->name ); ?>»</span></a>
 				</div>
 			</details>
 		<?php endforeach; ?>

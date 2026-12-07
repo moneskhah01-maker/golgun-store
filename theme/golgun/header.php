@@ -34,9 +34,8 @@ $gg_mega  = false;
 			<?php endforeach; ?>
 		</nav>
 		<div class="util">
-			<a class="avoid" href="<?php echo esc_url( gg_url( 'shop' ) . '#filters' ); ?>"><span>فهرست پرهیز</span><b data-avoid-count><?php echo esc_html( gg_fa_digits( count( gg_avoid_list() ) ) ); ?></b></a>
 			<a class="icon-btn" href="<?php echo esc_url( gg_url( 'account' ) ); ?>" aria-label="حساب کاربری"><?php echo gg_icon( 'user' ); ?></a>
-			<a class="bag" href="<?php echo esc_url( gg_url( 'cart' ) ); ?>" data-bag>سبد <span data-bag-count><?php echo esc_html( gg_fa_digits( $gg_count ) ); ?></span></a>
+			<a class="bag" href="<?php echo esc_url( gg_url( 'cart' ) ); ?>" data-bag>سبد خرید <span data-bag-count><?php echo esc_html( gg_fa_digits( $gg_count ) ); ?></span></a>
 			<button class="icon-btn menu-btn" type="button" aria-label="منو" aria-expanded="false" aria-controls="drawer"><?php echo gg_icon( 'menu' ); ?></button>
 		</div>
 	</div>

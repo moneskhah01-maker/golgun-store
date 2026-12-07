@@ -41,7 +41,7 @@ while ( have_posts() ) : the_post();
 						<b><?php echo gg_icon( 'check' ); ?> مناسب فهرست شما</b><p>هیچ‌کدام از <?php echo esc_html( gg_fa_digits( count( $ings ) ) ); ?> ماده‌اش در فهرست پرهیز شما نیست.</p>
 					<?php else : ?>
 						<b>حاوی <?php echo esc_html( implode( ' و ', $clash ) ); ?></b><p>شما از <?php echo esc_html( implode('، ', $avoid ) ); ?> پرهیز می‌کنید. مواد مشخص‌شده روی هم <?php echo esc_html( gg_fa_digits( round( $share, 1 ) ) ); ?>٪ فرمول‌اند.</p>
-						<a href="<?php echo esc_url( gg_url( 'shop' ) ); ?>" class="link"><span>فرمول‌های مناسب را ببینید</span></a>
+						<a href="<?php echo esc_url( gg_url( 'shop' ) ); ?>" class="link"><span>مشاهده محصولات مناسب</span></a>
 					<?php endif; ?>
 				</div><?php endif; ?>
 				<?php if ( $product->is_type( 'simple' ) ) : ?>
@@ -52,7 +52,7 @@ while ( have_posts() ) : the_post();
 					</div><?php endif; ?>
 					<div class="buyrow">
 						<div class="qty"><button type="button" data-d="-" aria-label="کمتر">−</button><input name="quantity" data-qty value="1" inputmode="numeric" aria-label="تعداد"><button type="button" data-d="+" aria-label="بیشتر">+</button></div>
-						<button class="btn green" type="submit" name="add-to-cart" value="<?php echo esc_attr( $id ); ?>" data-add-main>افزودن به سبد<span class="ic"><?php echo gg_icon( 'plus' ); ?></span></button>
+						<button class="btn green" type="submit" name="add-to-cart" value="<?php echo esc_attr( $id ); ?>" data-add-main>افزودن به سبد خرید<span class="ic"><?php echo gg_icon( 'plus' ); ?></span></button>
 					</div>
 				</form>
 				<?php endif; ?>
@@ -80,8 +80,8 @@ while ( have_posts() ) : the_post();
 		</div>
 	</div></section><?php endif; ?>
 	<section class="sec white coll"><div class="wrap">
-		<div class="head"><div><p class="label mono">مناسب فهرست شما <i></i></p><h2 class="h2">در کنارش <span class="it">بگذارید</span></h2></div>
-			<div class="side"><p class="lead">محصولات دیگری که هیچ‌کدام از فهرست پرهیز شما را ندارند، از سبک‌ترین تا غنی‌ترین.</p><a class="link" href="<?php echo esc_url( gg_url( 'shop' ) ); ?>"><span>همه‌ی فرمول‌ها</span><span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a></div></div>
+		<div class="head"><div><p class="label mono">پیشنهاد گلگون <i></i></p><h2 class="h2">محصولات <span class="it">مرتبط</span></h2></div>
+			<div class="side"><p class="lead">محصولات دیگری که با انتخاب‌های شما هماهنگ‌اند.</p><a class="link" href="<?php echo esc_url( gg_url( 'shop' ) ); ?>"><span>مشاهده همه محصولات</span><span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a></div></div>
 		<div class="grid4">
 			<?php
 			$rel = wc_get_products( array( 'status' => 'publish', 'limit' => 12, 'exclude' => array( $id ) ) );
