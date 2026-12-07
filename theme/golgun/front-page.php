@@ -226,7 +226,7 @@ if ( $fprods ) : ?>
 					</ul>
 					<div class="foot">
 						<div><b>&#8294;€19&#8297;</b><p>ارسال رایگان برای این ست</p></div>
-						<a class="btn green" href="<?php echo esc_url( gg_product_url( 'discovery-set' ) ); ?>">خرید ست آشنایی<span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a>
+						<a class="btn green" href="<?php echo esc_url( gg_product_url( 'discovery-set' ) ); ?>">خرید ست<span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a>
 					</div>
 				</div>
 			</div>
