@@ -433,3 +433,9 @@ main>section:last-child:not(.white):not(.mist),main>.woocommerce>section:last-ch
 @media (min-width:1181px) and (min-height:860px){.hero-grid:not(.about-hero) .hero-copy .h1{font-size:clamp(60px,4.8vw,80px)}}
 @media (min-width:861px) and (max-height:735px){.hero-grid:not(.about-hero) .hero-copy .h1{font-size:clamp(36px,3.5vw,50px)}}
 @media (max-width:420px){.builder .foot{flex-wrap:wrap}.builder .foot .btn{width:100%;justify-content:space-between}}
+
+/* full-width buttons: the label sits in the middle, the round icon keeps the edge */
+.btn.full,.buyrow .btn{position:relative;justify-content:center;text-align:center;padding-inline:56px}
+.btn.full .ic,.buyrow .btn .ic{position:absolute;inset-inline-end:6px;top:50%;margin-top:-20px}
+.btn.full.sm .ic{margin-top:-16px}
+@media (max-width:420px){.buyrow .btn{padding-inline:50px}}

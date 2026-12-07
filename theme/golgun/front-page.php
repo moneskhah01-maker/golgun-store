@@ -93,7 +93,7 @@ $avoid = gg_avoid_list();
 				<div class="count"><b data-fit-count>۰</b><p>محصول برای شما مناسب است.<br>انتخابتان برای خریدهای بعدی ذخیره می‌شود.</p></div>
 			</form>
 			<div class="picks">
-				<div class="picks-top mono"><span>محصولات پیشنهادی</span><label class="toggle"><input type="checkbox" data-home-hide hidden><i></i>فقط محصولات مناسب من</label></div>
+				<div class="picks-top mono"><span>محصولات پیشنهادی</span></div>
 				<div class="slider" data-slider role="group" aria-roledescription="اسلایدشو" aria-label="محصولات پیشنهادی">
 					<div class="sl-view"><div class="sl-track">
 						<?php foreach ( wc_get_products( array( 'status' => 'publish', 'visibility' => 'catalog', 'limit' => 12, 'orderby' => 'menu_order', 'order' => 'ASC' ) ) as $p ) { gg_product_card( $p ); } ?>
