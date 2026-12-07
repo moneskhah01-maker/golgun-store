@@ -585,7 +585,7 @@ bdi{white-space:nowrap}
 .trustline span{display:inline-block}.trustline svg{display:inline-block;vertical-align:-3px;margin-inline-end:7px}
 
 /* ---------- design review, 2026-12-07 ---------- */
-.zv-stage img{object-fit:contain}
+.zv-stage img{position:absolute;left:50%;top:50%;max-width:none;max-height:none;transform-origin:50% 50%;border-radius:18px;user-select:none;-webkit-user-drag:none}
 @media (min-width:861px){
   .faq .faq-group{grid-template-columns:minmax(0,1fr);gap:20px}
   .faq-h{display:flex;justify-content:space-between;align-items:baseline;gap:24px}.faq-h p{margin:0}

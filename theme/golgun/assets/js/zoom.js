@@ -34,20 +34,6 @@
   }
   pics.forEach(function (b, k) { b.addEventListener('click', function () { if (k === curI) open(k); else pick(k); }); });
   document.querySelectorAll('.gallery [data-open]').forEach(function (b) { b.addEventListener('click', function () { open(curI); }); });
-  var fav = document.querySelector('[data-fav]');
-  if (fav) {
-    var KEY = 'golgun_fav', read = function () { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
-    var paint = function () { var on = read().indexOf(fav.dataset.fav) > -1; fav.setAttribute('aria-pressed', on); fav.setAttribute('aria-label', on ? 'حذف از علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها'); };
-    fav.addEventListener('click', function () { var l = read(), x = l.indexOf(fav.dataset.fav); if (x > -1) l.splice(x, 1); else l.push(fav.dataset.fav); try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) { /* private mode */ } paint(); });
-    paint();
-  }
-  var sh = document.querySelector('[data-share]');
-  if (sh) sh.addEventListener('click', function () {
-    if (navigator.share) { navigator.share({ title: sh.dataset.title, url: sh.dataset.share }).catch(function () {}); return; }
-    var done = function () { sh.classList.add('ok'); setTimeout(function () { sh.classList.remove('ok'); }, 1800); };
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(sh.dataset.share).then(done); else { var t = document.createElement('textarea'); t.value = sh.dataset.share; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) { /* no */ } t.remove(); }
-  });
-
   // ---------- full-screen viewer
   var dlg, stage, pic, count, i = 0, fit = { w: 0, h: 0 }, cur = { s: 1, x: 0, y: 0 }, to = { s: 1, x: 0, y: 0 }, raf = 0, MAX = 4;
   var FA = '۰۱۲۳۴۵۶۷۸۹', fa = function (n) { return String(n).replace(/\d/g, function (d) { return FA[d]; }); };
@@ -73,15 +59,16 @@
     var iw = pic.naturalWidth || 4, ih = pic.naturalHeight || 5, pad = innerWidth < 861 ? 140 : 150, k = Math.min((innerWidth - (innerWidth < 861 ? 24 : 190)) / iw, (innerHeight - pad) / ih);
     fit = { w: iw * k, h: ih * k }; pic.style.width = fit.w + 'px'; pic.style.height = fit.h + 'px';
   }
+  // positions are offsets from the middle of the screen
   function bound() {
     to.s = clamp(to.s, 1, MAX);
-    var w = fit.w * to.s, h = fit.h * to.s;
-    to.x = w <= innerWidth ? (innerWidth - w) / 2 : clamp(to.x, innerWidth - w, 0);
-    to.y = h <= innerHeight ? (innerHeight - h) / 2 : clamp(to.y, innerHeight - h, 0);
+    var mx = Math.max(0, (fit.w * to.s - innerWidth) / 2), my = Math.max(0, (fit.h * to.s - innerHeight) / 2);
+    to.x = clamp(to.x, -mx, mx);
+    to.y = clamp(to.y, -my, my);
     stage.classList.toggle('in', to.s > 1.02);
   }
-  function zoom(s, px, py) { s = clamp(s, 1, MAX); to.x = px - (px - to.x) * s / to.s; to.y = py - (py - to.y) * s / to.s; to.s = s; bound(); run(); }
-  function paint() { pic.style.transform = 'translate3d(' + cur.x + 'px,' + cur.y + 'px,0) scale(' + cur.s + ')'; }
+  function zoom(s, px, py) { s = clamp(s, 1, MAX); var rx = px - innerWidth / 2, ry = py - innerHeight / 2; to.x = rx - (rx - to.x) * s / to.s; to.y = ry - (ry - to.y) * s / to.s; to.s = s; bound(); run(); }
+  function paint() { pic.style.transform = 'translate(-50%,-50%) translate(' + cur.x + 'px,' + cur.y + 'px) scale(' + cur.s + ')'; }
   var done = null, ease = .17;
   function run(cb) { if (cb) done = cb; if (!raf) raf = requestAnimationFrame(tick); }
   function tick() {
@@ -91,12 +78,12 @@
   }
   function show(n) {
     i = (n + pics.length) % pics.length; var src = pics[i].querySelector('img'); pick(i);
-    pic.onload = function () { if (dlg.classList.contains('on')) { measure(); bound(); run(); } };
-    pic.src = src.currentSrc || src.src; pic.alt = src.alt; measure();
+    pic.onload = function () { measure(); bound(); cur = { s: to.s, x: to.x, y: to.y }; paint(); };
+    pic.src = src.currentSrc || src.src; pic.alt = src.alt; if (pic.complete && pic.naturalWidth) { pic.onload(); }
     var full = src.dataset.full; if (full && full !== pic.src) { var f = new Image(), at = i; f.onload = function () { if (at === i && dlg.open) pic.src = full; }; f.src = full; }
     if (count) count.textContent = fa(i + 1) + ' از ' + fa(pics.length);
   }
-  function fromThumb() { var r = mainBtn.getBoundingClientRect(), s = Math.max(r.width / fit.w, r.height / fit.h); return { s: s, x: r.left + (r.width - fit.w * s) / 2, y: r.top + (r.height - fit.h * s) / 2 }; }
+  function fromThumb() { var r = pics[i].getBoundingClientRect(), s = Math.max(r.width / fit.w, r.height / fit.h); return { s: s, x: r.left + r.width / 2 - innerWidth / 2, y: r.top + r.height / 2 - innerHeight / 2 }; }
   function open(n) {
     if (!dlg) build();
     show(n); dlg.showModal(); document.documentElement.style.overflow = 'hidden';
