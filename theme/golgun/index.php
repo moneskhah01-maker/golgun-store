@@ -32,8 +32,8 @@ if ( $gg_cur ) {
 		<?php elseif ( ! $gg_home ) : ?>
 			<h1 class="h1"><?php echo esc_html( wp_strip_all_tags( get_the_archive_title() ) ); ?></h1>
 		<?php else : ?>
-			<h1 class="h1">یادداشت‌هایی از <span class="it">گلخانه.</span></h1>
-			<div class="side"><p class="lead">یادداشت‌های کوتاه درباره‌ی آنچه در هر بطری هست، ترتیب استفاده از محصولات و خواندن برچسب‌ها؛ چه مال ما، چه مال دیگران.</p></div>
+			<h1 class="h1">مجله‌ی <span class="it">زیبایی</span> و مراقبت</h1>
+			<div class="side"><p class="lead">راهنمای کوتاه و کاربردی برای مراقبت از پوست، آرایش، مو و انتخاب درست محصولات بهداشتی و زیبایی.</p></div>
 		<?php endif; ?>
 	</div>
 </div></section>
@@ -107,8 +107,8 @@ if ( $gg_cur ) {
 <?php if ( $gg_home ) : ?>
 <section class="jr-gloss"><div class="wrap">
 	<div class="glossary set-panel blush-diag">
-		<div><p class="label mono">واژه‌نامه‌ی مواد <i></i></p><h2 class="h2">هر ماده، به زبان <span class="it">ساده.</span></h2></div>
-		<div class="banner-side"><p class="lead">نام هر ماده روی برچسب، کاری که می‌کند و سهمش از بطری.</p>
+		<div><p class="label mono">واژه‌نامه‌ی ترکیبات <i></i></p><h2 class="h2">هر ترکیب، به زبان <span class="it">ساده.</span></h2></div>
+		<div class="banner-side"><p class="lead">نام هر ترکیب روی برچسب، کاری که برای پوست می‌کند و سهمش از محصول.</p>
 			<a class="btn green" href="<?php echo esc_url( gg_url( 'faq' ) . '#ingredients' ); ?>">دیدن واژه‌نامه<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore ?></span></a></div>
 	</div>
 </div></section>

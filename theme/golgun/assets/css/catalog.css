@@ -99,11 +99,11 @@ html.drawer-open{overflow:hidden}
 .sub-card .cat img{object-position:50% 42%}
 .sub-card .go{transition:background .25s,color .25s}
 .sub-card .cat:hover .go{background:var(--sprout);color:var(--ink)}
-.sub-chips{padding:14px 2px 0}
+.sub-chips{padding:14px 0 0}
 .sub-chips a{display:inline-flex;align-items:center;height:36px;padding-inline:14px;border-radius:var(--pill);font-size:13px;color:var(--ink-2);background:var(--white);box-shadow:inset 0 0 0 1px var(--line);transition:background .2s,color .2s,box-shadow .2s}
 .chapter.white .sub-chips a{background:var(--cream-2);box-shadow:none}
 .sub-chips a:hover{background:var(--greenhouse)!important;color:#fff;box-shadow:none}
-.sub-note{margin:14px 4px 0;font-size:14px;line-height:1.8;color:var(--ink-2)}
+.sub-note{margin:14px 0 0;font-size:14px;line-height:1.8;color:var(--ink-2)}
 
 /* ---------- categories page ---------- */
 .chapter{padding-block:96px;scroll-margin-top:84px}
@@ -192,3 +192,33 @@ html.drawer-open{overflow:hidden}
   .sub-chips{gap:8px}.sub-chips a{height:42px;font-size:14px;white-space:nowrap}.sub-chips .dot{width:30px;height:30px}
 }
 @media (min-width:600px) and (max-width:860px){.subs:has(.sub-chips){grid-template-columns:1fr 1fr!important}}
+/* ---------- alignment details ---------- */
+.grid3,.grid4,.coll .grid4{row-gap:40px}
+.post .im img,.story .ph img{transform:scale(1.03)}.post:hover .im img{transform:scale(1.07)}
+.story .ph{overflow:hidden}
+@media (min-width:861px){
+  .approach .facts{align-self:stretch}.approach .fact{flex:1;align-content:center}
+  .contact-grid{align-items:stretch}
+  .contact-grid>form,.contact-grid>.card-box{display:flex;flex-direction:column}
+  .contact-grid form .fgrid{flex:1;grid-template-rows:auto auto 1fr}
+  .contact-grid form .input:has(textarea){display:flex;flex-direction:column}
+  .contact-grid form textarea{flex:1;min-height:180px}
+  .contact-grid form .btn{align-self:flex-start}
+  .info-cards .ph{aspect-ratio:16/9;height:auto}
+}
+/* the bag's notices share the page margins; every amount reads the same way round; selects line up with inputs */
+.woocommerce-notices-wrapper{max-width:calc(var(--wrap) + var(--side)*2)}
+.woocommerce-Price-amount{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.woocommerce .select2-container--default .select2-selection--single .select2-selection__rendered,.woocommerce-page .select2-container--default .select2-selection--single .select2-selection__rendered{padding:0!important}
+.woocommerce-page .select2-container--default[dir=rtl] .select2-selection--single .select2-selection__arrow{left:14px;right:auto}
+.picks-top{gap:8px 16px;flex-wrap:wrap}
+@media (max-width:860px){
+  .faq-nav{gap:8px}.pdp-top{align-items:flex-start}
+  .faq-nav a{margin:0;padding:8px 16px;border-radius:var(--pill);background:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
+}
+@media (max-width:600px){
+  .hero-meta{gap:18px;justify-content:space-between}.hero-meta b{font-size:24px;white-space:nowrap}
+  .fact{grid-template-columns:72px 1fr}
+}
+@media (max-width:860px){.set{grid-template-columns:minmax(0,1fr)}.set>*{min-width:0}}
+@media (max-width:360px){.builder .foot{flex-wrap:wrap}.builder .foot .btn{width:100%;justify-content:space-between}.set-panel{padding:28px 14px}.builder{padding:18px 14px}}

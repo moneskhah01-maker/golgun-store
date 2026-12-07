@@ -120,14 +120,17 @@ svg.a{width:16px;height:16px;stroke:currentColor;stroke-width:1.6;fill:none;stro
 .match .row{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-2)}
 .match .go{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
 
-.strip{display:flex;justify-content:space-between;gap:20px;padding:22px 4px 0;color:var(--ink-3)}
+.strip{display:flex;justify-content:space-between;gap:20px;padding:22px 0 0;color:var(--ink-3)}
 .strip span{display:flex;align-items:center;gap:10px}
 .strip span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--leaf)}
 .strip span:nth-child(even)::before{background:var(--rose)}
 
 /* section head */
-.head{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--gut);align-items:end;margin-bottom:64px}
-.head .side{justify-self:end;max-width:400px;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+/* every section head sits on the same 12 columns: title 8, words 4. Both text edges are flush:
+   the words start on column 9 and end on the page margin, on the title's last baseline */
+.head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px var(--bx,16px);align-items:end;align-items:last baseline;margin-bottom:64px}
+.head>*{grid-column:span 8;min-width:0}.head>:only-child{grid-column:1/-1}
+.head>.side{grid-column:span 4;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
 .head .side .lead{font-size:15px}
 
 /* 01 approach */
@@ -138,7 +141,7 @@ svg.a{width:16px;height:16px;stroke:currentColor;stroke-width:1.6;fill:none;stro
 .ph img{width:100%;height:100%;object-fit:cover}
 .ph .chip.tag{position:absolute;inset-inline-start:14px;bottom:14px}
 .facts{display:flex;flex-direction:column}
-.fact{display:grid;grid-template-columns:auto 1fr;gap:4px 24px;align-items:end;padding-block:22px;border-top:1px solid var(--line-2)}
+.fact{display:grid;grid-template-columns:96px 1fr;gap:4px 16px;align-items:end;padding-block:22px;border-top:1px solid var(--line-2)}
 .fact:last-child{border-bottom:1px solid var(--line-2)}
 .fact b{font:300 64px/1 var(--sans);letter-spacing:0;grid-row:span 2}
 .fact b sup{font-size:22px;color:var(--leaf);margin-inline-start:2px;vertical-align:top;position:relative;top:6px}
@@ -303,7 +306,7 @@ svg.a{width:16px;height:16px;stroke:currentColor;stroke-width:1.6;fill:none;stro
   .hero-pic{aspect-ratio:4/5}
   .match{inset-inline:12px;bottom:12px;width:auto}
   .strip{flex-wrap:wrap;gap:10px 18px}
-  .head{grid-template-columns:1fr;gap:20px;margin-bottom:36px}.head .side{justify-self:start}
+  .head{gap:20px;margin-bottom:36px}.head>*,.head>.side{grid-column:1/-1}
   .approach{grid-template-columns:1fr;gap:24px}.approach .ph{aspect-ratio:4/3}
   .fact b{font-size:52px}
   .finder{padding:6px}.panel{padding:20px}.picks{padding:12px 6px}
@@ -415,7 +418,7 @@ svg.a{width:16px;height:16px;stroke:currentColor;stroke-width:1.6;fill:none;stro
 .gallery .th{aspect-ratio:1/1;border-radius:var(--r-lg);overflow:hidden;background:var(--stone)}
 .pdp-info{position:sticky;top:100px;display:flex;flex-direction:column;gap:22px}
 .pdp-info .h1{font-size:60px}
-.pdp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.pdp-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 .pdp-top .price{font:300 34px/1.1 var(--sans);letter-spacing:0;white-space:nowrap}
 .fitbox{border-radius:var(--r-lg);padding:18px 20px;font-size:14px;line-height:1.8}
 .fitbox b{display:flex;align-items:center;gap:8px;font-weight:500}
@@ -558,7 +561,7 @@ svg.a{width:16px;height:16px;stroke:currentColor;stroke-width:1.6;fill:none;stro
 /* ---------- faq */
 .faq-grid{display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:start}
 .faq-nav{position:sticky;top:100px;display:flex;flex-direction:column;gap:4px}
-.faq-nav a{padding:10px 14px;border-radius:var(--r-md);font-size:14px;color:var(--ink-2)}
+.faq-nav a{margin-inline:-14px;padding:10px 14px;border-radius:var(--r-md);font-size:14px;color:var(--ink-2)}
 .faq-nav a:hover{background:var(--white);color:var(--ink)}
 .faq-search{display:flex;align-items:center;gap:10px;height:56px;padding-inline:18px;border-radius:var(--pill);background:var(--white);box-shadow:inset 0 0 0 1px var(--line-2);margin-bottom:36px}
 .faq-search input{flex:1;border:0;outline:none;font-size:16px;background:transparent}
@@ -577,9 +580,9 @@ svg.a{width:16px;height:16px;stroke:currentColor;stroke-width:1.6;fill:none;stro
 .story{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .story .ph{aspect-ratio:4/5}
 .principles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.principle{border-radius:var(--r-lg);background:var(--white);box-shadow:inset 0 0 0 1px var(--line);padding:24px;display:flex;flex-direction:column;gap:14px;min-height:240px}
+.principle{border-radius:var(--r-lg);background:var(--white);box-shadow:inset 0 0 0 1px var(--line);padding:24px;display:flex;flex-direction:column;gap:10px}
 .principle b{font:300 44px/1.1 var(--sans);color:var(--leaf);letter-spacing:0}
-.principle h4{margin:auto 0 0;font:400 19px/1.5 var(--sans)}
+.principle h4{margin:18px 0 0;font:400 19px/1.5 var(--sans)}
 .principle p{margin:0;font-size:14px;line-height:1.8;color:var(--ink-2)}
 .timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid var(--line-2)}
 .timeline div{padding:22px 0 0;padding-inline-end:20px;position:relative}
@@ -589,13 +592,13 @@ svg.a{width:16px;height:16px;stroke:currentColor;stroke-width:1.6;fill:none;stro
 .timeline p{margin:0;font-size:14px;line-height:1.8;color:var(--ink-2)}
 
 /* ---------- contact + account */
-.contact-grid{display:grid;grid-template-columns:7fr 5fr;gap:40px;align-items:start}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) calc((100% - 2*var(--bx))/3);gap:var(--bx);align-items:start}
 .info-cards{display:flex;flex-direction:column;gap:10px}
 .info-card{border-radius:var(--r-lg);padding:22px}.info-card:not(.blush-diag){background:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
 .info-card .mono{color:var(--ink-3)}
 .info-card b{display:block;font:400 18px/1.6 var(--sans);margin:8px 0 4px}
 .info-card p{margin:0;font-size:14px;line-height:1.8;color:var(--ink-2)}
-.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--bx);align-items:stretch}
 .auth-tabs{display:inline-flex;padding:4px;border-radius:var(--pill);background:var(--stone);margin-bottom:22px}
 .auth-tabs button{height:40px;padding-inline:20px;border-radius:var(--pill);font-size:14px;color:var(--ink-2)}
 .auth-tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
@@ -627,7 +630,7 @@ svg.a{width:16px;height:16px;stroke:currentColor;stroke-width:1.6;fill:none;stro
 .mini-list{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:13px;line-height:1.7;color:var(--ink-2)}
 .mini-list li{display:flex;gap:10px;align-items:center}
 .mini-list li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--leaf);flex:none}
-.shop-banner,.glossary{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+.shop-banner,.glossary{display:grid;grid-template-columns:minmax(0,1fr) calc((100% + 112px)/3 - 67px);gap:40px;align-items:end}
 .shop-banner .label,.glossary .label{margin-bottom:20px}
 .banner-side{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
 .banner-side .lead{color:#4E3A34}
@@ -758,3 +761,14 @@ svg.a{width:16px;height:16px;stroke:currentColor;stroke-width:1.6;fill:none;stro
 /* One typeface for the whole site: Estedad (FD, variable). Form controls and WordPress/WooCommerce output included. */
 html,body,button,input,select,textarea,table,th,td,label,option{font-family:"Estedad",system-ui,sans-serif}
 .logo,.fc-mark,.it{font-family:"Estedad",system-ui,sans-serif}
+
+/* ---------- alignment ----------
+   headings break into even lines (no stray last word); running text is justified on both edges
+   where the line is long enough to carry it, and starts flush on phones */
+.h1,.h2,.feature h2,main h3,main h4,.ftr .h2{text-wrap:balance}
+@media (min-width:600px){
+  .lead,.art-body p,.art-body li,.prose p,.qa .ans,.qa .ans p{text-align:justify;text-align-last:start;text-wrap:wrap}
+  .art-body blockquote,.art-body blockquote p{text-align:start;text-wrap:balance}
+  .center .lead,.nf .lead,.ftr .lead{text-align:center;text-align-last:center}
+}
+@media (max-width:1180px) and (min-width:861px){.head>*{grid-column:span 7}.head>.side{grid-column:span 5}}

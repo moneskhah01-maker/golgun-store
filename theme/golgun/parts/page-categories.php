@@ -10,7 +10,7 @@ $gg_rest = array_values( array_filter( $gg_tops, function ( $t ) { return ! gg_c
 <section class="page-head"><div class="wrap">
 	<?php gg_crumbs( array( array( 'خانه', home_url( '/' ) ), array( 'دسته‌ها', null ) ) ); ?>
 	<div class="head"><h1 class="h1">از هر دسته‌ای <span class="it">شروع</span> کنید.</h1>
-	<div class="side"><p class="lead"><?php echo esc_html( implode( '، ', wp_list_pluck( $gg_tops, 'name' ) ) ); ?>؛ همه یک‌جا.</p></div></div>
+	<div class="side"><p class="lead">همه‌ی دسته‌ها و زیردسته‌های گلگون، یک‌جا. یکی را انتخاب کنید و مستقیم سراغ همان قفسه بروید.</p></div></div>
 	<nav class="cat-jump" aria-label="پرش به دسته"><?php foreach ( $gg_tops as $gg_t ) : ?><a href="<?php echo esc_url( in_array( $gg_t, $gg_full, true ) ? '#cat-' . $gg_t->slug : get_term_link( $gg_t ) ); ?>"><?php echo gg_cat_dot( $gg_t ); // phpcs:ignore ?><?php echo esc_html( $gg_t->name ); ?></a><?php endforeach; ?></nav>
 </div></section>
 

@@ -33,7 +33,7 @@ form.cart{display:flex;flex-direction:column;gap:22px}
 .art-body a.inline-card img,.entry-content a.inline-card img{width:112px;height:112px;object-fit:cover;border-radius:var(--r-lg);margin:0}
 .art-body a.inline-card span,.entry-content a.inline-card span{display:block;font-size:16px;line-height:1.9;color:var(--ink-2);text-align:start;text-decoration:none;text-wrap:pretty}
 .art-body a.inline-card b,.entry-content a.inline-card b{display:block;font:500 18px/1.6 var(--sans);color:var(--greenhouse);text-decoration:none;margin-bottom:4px}
-.art-body p,.art-body li,.art-body span{text-align:start}
+.art-body span{text-align:start}
 @media (max-width:520px){.art-body a.inline-card{grid-template-columns:84px 1fr;gap:14px;padding:14px}.art-body a.inline-card img{width:84px;height:84px}}
 
 /* ---------- forms: WooCommerce fields in the design's input style ---------- */

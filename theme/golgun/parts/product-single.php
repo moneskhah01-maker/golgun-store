@@ -48,7 +48,7 @@ while ( have_posts() ) : the_post();
 				<form class="cart" method="post" action="<?php echo esc_url( get_permalink() ); ?>">
 					<?php if ( $ings ) : ?><div class="sizes" role="radiogroup" aria-label="اندازه">
 						<label><input type="radio" name="gg_size" value="full" checked>سایز کامل<small>بطری شیشه‌ای، شارژ از بهار</small></label>
-						<label><input type="radio" name="gg_size" value="mini" disabled>نمونه ۵ میلی‌لیتری · <bdi>€9</bdi><small>حدود دو هفته استفاده</small></label>
+						<label><input type="radio" name="gg_size" value="mini" disabled>نمونه ۵ میلی‌لیتری · &#8294;€9&#8297;<small>حدود دو هفته استفاده</small></label>
 					</div><?php endif; ?>
 					<div class="buyrow">
 						<div class="qty"><button type="button" data-d="-" aria-label="کمتر">−</button><input name="quantity" data-qty value="1" inputmode="numeric" aria-label="تعداد"><button type="button" data-d="+" aria-label="بیشتر">+</button></div>
@@ -56,7 +56,7 @@ while ( have_posts() ) : the_post();
 					</div>
 				</form>
 				<?php endif; ?>
-				<p class="trustline mono"><span>ارسال رایگان از €60</span><span>بازگشت ۳۰ روزه، حتی باز شده</span></p>
+				<p class="trustline mono"><span>ارسال رایگان از &#8294;€60&#8297;</span><span>بازگشت ۳۰ روزه، حتی باز شده</span></p>
 				<?php if ( $ings ) : ?><div class="glance">
 					<div><span>نحوه‌ی مصرف</span>صبح و شب، روی پوست تمیز؛ دو یا سه قطره یا مقدار یک نخود.</div>
 					<div><span>ساخت</span>در گلخانه‌ی آزمایشگاهی ما، کمتر از دو روز پس از برداشت پرشده.</div>

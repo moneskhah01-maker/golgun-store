@@ -8,7 +8,7 @@ $gg_sent = isset( $_GET['sent'] ) ? sanitize_key( wp_unslash( $_GET['sent'] ) ) 
 		<?php gg_crumbs( array( array( 'خانه', gg_url( 'home' ) ), array( 'تماس', null ) ) ); ?>
 		<div class="head">
 			<h1 class="h1">با یک <span class="it">فرمول‌ساز</span> حرف بزنید.</h1>
-			<div class="side"><p class="lead">پرسشی درباره‌ی یک ماده، یک سفارش یا یک واکنش پوستی دارید؟ همان کسانی که فرمول‌ها را می‌سازند، ظرف یک روز کاری پاسخ می‌دهند.</p></div>
+			<div class="side"><p class="lead">پرسشی درباره‌ی محصول، سفارش یا پوستتان دارید؟ ظرف یک روز کاری پاسخ می‌دهیم.</p></div>
 		</div>
 	</div>
 </section>
@@ -28,7 +28,7 @@ $gg_sent = isset( $_GET['sent'] ) ? sanitize_key( wp_unslash( $_GET['sent'] ) ) 
 					<label class="input"><span>نام</span><input name="name" required autocomplete="name"></label>
 					<label class="input"><span>ایمیل</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
 					<label class="input"><span>موضوع</span>
-						<select name="topic"><option>یک ماده</option><option>سفارش من</option><option>واکنش پوستی</option><option>بازگشت کالا</option><option>رسانه یا خرید عمده</option></select>
+						<select name="topic"><option>ترکیبات یک محصول</option><option>سفارش من</option><option>واکنش پوستی</option><option>بازگشت کالا</option><option>رسانه یا خرید عمده</option></select>
 					</label>
 					<label class="input"><span>شماره سفارش، اگر دارید</span><input name="order" inputmode="numeric" dir="ltr"></label>
 					<label class="input w2"><span>پیام</span><textarea name="message" required></textarea></label>

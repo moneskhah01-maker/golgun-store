@@ -43,7 +43,7 @@ $avoid = gg_avoid_list();
 				<?php endif; ?>
 			</div>
 		</div>
-		<div class="strip mono"><span>ارسال رایگان از €60</span><span>بازگشت ۳۰ روزه، حتی باز شده</span><span>نمونه‌های آزمون از €9</span><span>کشت و بسته‌بندی در یک گلخانه</span></div>
+		<div class="strip mono"><span>ارسال رایگان از &#8294;€60&#8297;</span><span>بازگشت ۳۰ روزه، حتی باز شده</span><span>نمونه‌های آزمون از &#8294;€9&#8297;</span><span>کشت و بسته‌بندی در یک گلخانه</span></div>
 	</div>
 </section>
 
@@ -217,7 +217,7 @@ if ( $fprods ) : ?>
 						<li class="swap"><span class="t"><?php echo gg_icon( 'swap' ); ?></span><span><s>روغن آرامش دشت</s> ← شیر پاک‌کن شبنم</span><small>۵ میلی‌لیتر</small></li>
 					</ul>
 					<div class="foot">
-						<div><b>€19</b><p>ارسال رایگان برای این ست</p></div>
+						<div><b>&#8294;€19&#8297;</b><p>ارسال رایگان برای این ست</p></div>
 						<a class="btn green" href="<?php echo esc_url( gg_product_url( 'discovery-set' ) ); ?>">ست من را بساز<span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a>
 					</div>
 				</div>

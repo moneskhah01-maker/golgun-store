@@ -24,10 +24,12 @@
     document.querySelectorAll('[data-avoid-chips]').forEach(function (box) {
       box.innerHTML = list.map(function (a) {
         return '<button type="button" class="chip on" data-a="' + esc(a) + '">' + esc(a) + ' <span class="x">✕</span></button>';
-      }).join('') + '<form class="add-avoid" data-add-avoid><input placeholder="یک ماده اضافه کنید" aria-label="افزودن ماده"><button type="submit" class="chip">+ افزودن</button></form>';
+      }).join('') + (box.closest('form') ? '' : '<form class="add-avoid" data-add-avoid><input placeholder="یک ماده اضافه کنید" aria-label="افزودن ماده"><button type="submit" class="chip">+ افزودن</button></form>');
     });
     filterShop();
   }
+
+  window.ggAvoidAdd = function (v) { write(read().concat([v])); paintAvoid(); };
 
   document.addEventListener('click', function (e) {
     var chip = e.target.closest('[data-a]');
@@ -137,8 +139,7 @@
   if (inp) inp.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter') return; e.preventDefault();
     var v = inp.value.trim(); if (!v) return;
-    var box = document.querySelector('[data-avoid-chips] [data-add-avoid] input');
-    if (box) { box.value = v; box.form.requestSubmit(); } inp.value = '';
+    window.ggAvoidAdd(v); schedule(); inp.value = '';
   });
   var b = document.querySelector('[data-builder-avoid]');
   function paintBuilder() {

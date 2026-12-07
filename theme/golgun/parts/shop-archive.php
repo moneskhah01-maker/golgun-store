@@ -86,7 +86,7 @@ $gg_form  = $gg_conc || array_filter( $gg_list, function ( $p ) { return (bool) 
 						<a href="<?php echo esc_url( $gg_k === $gg_conc ? $gg_base : add_query_arg( 'concern', $gg_k, $gg_base ) ); ?>" rel="nofollow" aria-pressed="<?php echo $gg_k === $gg_conc ? 'true' : 'false'; ?>"><?php echo esc_html( $gg_l ); ?></a>
 					<?php endforeach; ?>
 				</div></div>
-			<div class="fblock"><h4>در هر بطری</h4><ul class="mini-list"><li>ده ماده یا کمتر</li><li>درصد هر ماده روی برچسب</li><li>ارسال رایگان از €60</li><li>بازگشت ۳۰ روزه، حتی باز شده</li></ul></div>
+			<div class="fblock"><h4>در هر بطری</h4><ul class="mini-list"><li>ده ماده یا کمتر</li><li>درصد هر ماده روی برچسب</li><li>ارسال رایگان از &#8294;€60&#8297;</li><li>بازگشت ۳۰ روزه، حتی باز شده</li></ul></div>
 		</aside>
 		<?php endif; ?>
 		<div>
@@ -117,7 +117,7 @@ $gg_form  = $gg_conc || array_filter( $gg_list, function ( $p ) { return (bool) 
 	<div class="shop-banner set-panel blush-diag">
 		<div><p class="label mono">هنوز مطمئن نیستید <i></i></p><h2 class="h2">با سه <span class="it">نمونه</span> شروع کنید، نه با سایز کامل.</h2></div>
 		<div class="banner-side"><p class="lead">سه بطری ۵ میلی‌لیتری مطابق فهرست پرهیز شما. دو هفته برای شناخت کافی است.</p>
-			<a class="btn green" href="<?php echo esc_url( gg_product_url( 'discovery-set' ) ); ?>">ست آشنایی · €19<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore ?></span></a></div>
+			<a class="btn green" href="<?php echo esc_url( gg_product_url( 'discovery-set' ) ); ?>">ست آشنایی · &#8294;€19&#8297;<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore ?></span></a></div>
 	</div>
 	<?php endif; ?>
 </div></section>

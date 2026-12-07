@@ -8,7 +8,7 @@ $gg_note_url = $gg_note ? get_permalink( $gg_note ) : gg_url( 'journal' );
 	<div class="wrap">
 		<?php gg_crumbs( array( array( 'خانه', gg_url( 'home' ) ), array( 'پرسش‌ها', null ) ) ); ?>
 		<div class="head">
-			<h1 class="h1">پرسش‌ها، با پاسخ‌های <span class="it">ساده</span>.</h1>
+			<h1 class="h1">پرسش‌ها، با&nbsp;پاسخ‌های <span class="it">ساده</span>.</h1>
 			<div class="side"><p class="lead">اگر پرسش شما این‌جا نیست، یکی از فرمول‌سازهای ما ظرف یک روز کاری به ایمیلتان پاسخ می‌دهد.</p></div>
 		</div>
 	</div>
@@ -20,7 +20,7 @@ $gg_note_url = $gg_note ? get_permalink( $gg_note ) : gg_url( 'journal' );
 			<nav class="faq-nav" aria-label="موضوع پرسش‌ها">
 				<a href="#ordering">سفارش</a>
 				<a href="#shipping">ارسال و بازگشت</a>
-				<a href="#ingredients">مواد</a>
+				<a href="#ingredients">ترکیبات</a>
 				<a href="#avoid">فهرست پرهیز شما</a>
 				<a href="#privacy">حساب کاربری و حریم خصوصی</a>
 				<a href="#terms">شرایط</a>
@@ -38,13 +38,13 @@ $gg_note_url = $gg_note ? get_permalink( $gg_note ) : gg_url( 'journal' );
 
 				<div class="faq-group" id="shipping">
 					<h3>ارسال و بازگشت</h3>
-					<details class="qa"><summary>هزینه‌ی ارسال چقدر است؟</summary><div class="ans">ارسال عادی در ۳ تا ۵ روز کاری €4.90 است و برای سفارش‌های از €60 به بالا رایگان. ارسال سریع روز بعد، برای سفارش‌های پیش از ساعت ۱۴، €9 است.</div></details>
+					<details class="qa"><summary>هزینه‌ی ارسال چقدر است؟</summary><div class="ans">ارسال عادی در ۳ تا ۵ روز کاری &#8294;€4.90&#8297; است و برای سفارش‌های از &#8294;€60&#8297; به بالا رایگان. ارسال سریع روز بعد، برای سفارش‌های پیش از ساعت ۱۴، &#8294;€9&#8297; است.</div></details>
 					<details class="qa"><summary>به کجا ارسال می‌کنید؟</summary><div class="ans">ارسال به سراسر ایران. بسته‌ها را در کاغذ قابل استفاده‌ی دوباره و بدون پرکننده‌ی پلاستیکی می‌پیچیم.</div></details>
 					<details class="qa"><summary>محصول باز شده را هم می‌شود برگرداند؟</summary><div class="ans">بله. اگر فرمولی به پوستتان نساخت، تا ۳۰ روز، باز شده یا نشده، آن را برگردانید تا کل مبلغ را پس بدهیم. بگویید چه پیش آمد تا فرمولی پیشنهاد کنیم که مناسب‌تان باشد.</div></details>
 				</div>
 
 				<div class="faq-group" id="ingredients">
-					<h3>مواد</h3>
+					<h3>ترکیبات</h3>
 					<details class="qa"><summary>چرا ده ماده یا کمتر؟</summary><div class="ans">هر ماده احتمال کوچکی برای واکنش است. فهرست کوتاه کمک می‌کند بدانید چه چیزی روی پوستتان است و اگر مشکلی پیش آمد، مقصر را پیدا کنید. <a class="u" href="<?php echo esc_url( $gg_note_url ); ?>">یادداشت کامل را بخوانید</a>.</div></details>
 					<details class="qa"><summary>درصدها دقیق‌اند؟</summary><div class="ans">بالای ۱٪ به نزدیک‌ترین عدد صحیح و زیر ۱٪ تا یک رقم اعشار گرد می‌شوند. ترتیب مواد روی برچسب، ترتیب مقدارشان در بطری است.</div></details>
 					<details class="qa"><summary>محصولی بو دارد؟</summary><div class="ans">فقط روغن آرامش دشت، که ۰٫۴٪ روغن اسطوخودوس دارد. این روی جلد بطری نوشته شده و اگر اسطوخودوس در فهرست پرهیز شما باشد، در فروشگاه علامت می‌خورد.</div></details>

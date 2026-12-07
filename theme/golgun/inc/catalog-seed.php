@@ -173,6 +173,32 @@ function gg_catalog_seed() {
 	return $log;
 }
 
+/** Journal topics named for a beauty store (2026-12-07). Only touches a topic that still has its first name. */
+function gg_topics_rename() {
+	$map = array(
+		'ingredients' => array( 'مواد', 'ترکیبات مؤثر', 'ترکیبات محصولات زیبایی و بهداشتی؛ چه کاری برای پوست می‌کنند و برای چه کسی مناسب‌اند.' ),
+		'routines'    => array( 'روتین‌ها', 'روتین مراقبت پوست', 'قدم‌به‌قدم، از پاک‌سازی تا آبرسانی؛ روتین‌هایی که واقعاً وقت دارید انجامشان دهید.' ),
+		'labels'      => array( 'خواندن برچسب', 'راهنمای خرید', 'چطور برچسب را بخوانید و محصولی را بخرید که به پوستتان می‌آید.' ),
+		'greenhouse'  => array( 'گلخانه', 'زیبایی طبیعی', 'گیاهان و عصاره‌هایی که زیبایی را ساده‌تر می‌کنند.' ),
+	);
+	foreach ( $map as $slug => $n ) {
+		$t = get_term_by( 'slug', $slug, 'category' );
+		if ( $t && $t->name === $n[0] ) {
+			wp_update_term( $t->term_id, 'category', array( 'name' => $n[1], 'description' => $t->description ? $t->description : $n[2] ) );
+		}
+	}
+	$p = get_page_by_path( 'why-ten-ingredients', OBJECT, 'post' );
+	if ( $p && ! metadata_exists( 'post', $p->ID, 'gg_accent' ) ) {
+		add_post_meta( $p->ID, 'gg_accent', 'ده', true );
+	}
+}
+add_action( 'admin_init', function () {
+	if ( ! wp_doing_ajax() && 1 > (int) get_option( 'gg_topics_ver' ) && current_user_can( 'manage_categories' ) ) {
+		update_option( 'gg_topics_ver', 1 );
+		gg_topics_rename();
+	}
+} );
+
 /** Import the next few category pictures (resizing is slow on shared hosting). Returns how many are left. */
 function gg_catalog_images_step( $max = 5 ) {
 	$todo = (array) get_option( 'gg_catalog_images', array() );

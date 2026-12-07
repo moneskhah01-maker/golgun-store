@@ -122,3 +122,8 @@ add_action( 'wp_enqueue_scripts', function () {
 		wp_enqueue_style( 'golgun-journal', get_theme_file_uri( 'assets/css/journal.css' ), array( 'golgun-catalog' ), GG_VER );
 	}
 }, 20 );
+
+/** Euro amounts inside an article read the same way round as on the cards. */
+add_filter( 'the_content', function ( $html ) {
+	return preg_replace( '/€\s?[\d۰-۹]+(?:[.,٫][\d۰-۹]+)?/u', '&#8294;$0&#8297;', $html );
+} );

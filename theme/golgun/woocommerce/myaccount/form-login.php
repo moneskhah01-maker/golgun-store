@@ -11,7 +11,7 @@ do_action( 'woocommerce_before_customer_login_form' );
 	<?php gg_crumbs( array( array( 'خانه', home_url( '/' ) ), array( 'حساب کاربری', null ) ) ); ?>
 	<div class="head">
 		<h1 class="h1">فهرست شما، روی <span class="it">هر</span> دستگاه.</h1>
-		<div class="side"><p class="lead">وارد شوید تا فهرست پرهیز، سفارش‌ها و تجدید سفارش‌هایتان یک‌جا بماند.</p></div>
+		<div class="side"><p class="lead">وارد شوید تا فهرست پرهیز و سفارش‌هایتان یک‌جا بماند.</p></div>
 	</div>
 </div></section>
 <section class="sec-tight"><div class="wrap">

@@ -13,7 +13,7 @@ return array(
 	array(
 		'slug'       => 'why-ten-ingredients',
 		'title'      => 'چرا به ده ماده بسنده کردیم',
-		'topic'      => 'مواد',
+		'topic'      => 'ترکیبات مؤثر',
 		'topic_slug' => 'ingredients',
 		'excerpt'    => 'هر ماده‌ی اضافه یعنی یک چیز دیگر که ممکن است پوست را بسوزاند. این‌جا می‌گوییم چطور یک کرم ۳۱ خطی را به نه خط رساندیم و در این مسیر چه چیزهایی از دست دادیم.',
 		'image'      => 'greenhouse.jpg',
@@ -47,7 +47,7 @@ return array(
 	array(
 		'slug'       => 'centella-the-calming-leaf',
 		'title'      => 'سنتلا، برگ کوچکی که آرام می‌کند',
-		'topic'      => 'مواد',
+		'topic'      => 'ترکیبات مؤثر',
 		'topic_slug' => 'ingredients',
 		'excerpt'    => 'چرا علفی از کنار شالیزارها در چهار فرمول از هشت فرمول ما هست.',
 		'image'      => 'centella.jpg',
@@ -61,7 +61,7 @@ return array(
 	array(
 		'slug'       => 'layering-without-pilling',
 		'title'      => 'سه محصول، لایه‌لایه و بدون گلوله شدن',
-		'topic'      => 'روتین‌ها',
+		'topic'      => 'روتین مراقبت پوست',
 		'topic_slug' => 'routines',
 		'excerpt'    => 'اول رقیق‌ترین، بین هر کدام یک دقیقه، و کمتر از آنچه فکر می‌کنید.',
 		'image'      => 'arm-dropper.jpg',
@@ -76,7 +76,7 @@ return array(
 	array(
 		'slug'       => 'read-an-inci-list',
 		'title'      => 'هر فهرست INCI را در دو دقیقه بخوانید',
-		'topic'      => 'خواندن برچسب',
+		'topic'      => 'راهنمای خرید',
 		'topic_slug' => 'labels',
 		'excerpt'    => 'ترتیب یعنی مقدار، تا مرز ۱٪. بعد از آن، هر ترتیبی ممکن است.',
 		'image'      => 'woman-dropper.jpg',
@@ -91,7 +91,7 @@ return array(
 	array(
 		'slug'       => 'do-face-oils-clog-pores',
 		'title'      => 'روغن صورت منافذ را می‌بندد؟',
-		'topic'      => 'مواد',
+		'topic'      => 'ترکیبات مؤثر',
 		'topic_slug' => 'ingredients',
 		'excerpt'    => 'بعضی‌ها بله. روغن آفتابگردان و روغن جوجوبا معمولاً نه. تفاوتشان این‌جاست.',
 		'image'      => 'field-oil.jpg',
@@ -105,7 +105,7 @@ return array(
 	array(
 		'slug'       => 'a-week-of-cucumber-harvest',
 		'title'      => 'یک هفته برداشت خیار',
-		'topic'      => 'گلخانه',
+		'topic'      => 'زیبایی طبیعی',
 		'topic_slug' => 'greenhouse',
 		'excerpt'    => 'از بوته تا میست خنک، در کمتر از دو روز.',
 		'image'      => 'cucumber.jpg',
@@ -119,7 +119,7 @@ return array(
 	array(
 		'slug'       => 'patch-testing-done-properly',
 		'title'      => 'تست پوستی، به روش درست',
-		'topic'      => 'روتین‌ها',
+		'topic'      => 'روتین مراقبت پوست',
 		'topic_slug' => 'routines',
 		'excerpt'    => 'پشت گوش کافی نیست. سه روز، یک نقطه، هر روز در یک ساعت ثابت.',
 		'image'      => 'face-paste.jpg',
