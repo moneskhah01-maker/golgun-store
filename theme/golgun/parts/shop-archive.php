@@ -18,12 +18,14 @@ $gg_up    = $gg_kids ? $gg_base : ( $gg_term && $gg_term->parent ? get_term_link
 
 $gg_conc  = isset( $_GET['concern'] ) ? sanitize_key( wp_unslash( $_GET['concern'] ) ) : '';
 $gg_conc  = isset( gg_concern_labels()[ $gg_conc ] ) ? $gg_conc : '';
+$gg_sale  = ! empty( $_GET['sale'] ); // phpcs:ignore
+$gg_keep  = array_filter( array( 'concern' => $gg_conc, 'sale' => $gg_sale ? 1 : '' ) );
 $gg_order = isset( $_GET['orderby'] ) ? sanitize_key( wp_unslash( $_GET['orderby'] ) ) : '';
 $gg_list  = array_filter( array_map( 'wc_get_product', wp_list_pluck( $wp_query->posts, 'ID' ) ) );
 $gg_total = (int) $wp_query->found_posts;
 $gg_fits  = count( array_filter( $gg_list, function ( $p ) { return gg_fits( $p->get_id() ); } ) );
 // the avoid list and skin concerns only make sense where products carry a formula
-$gg_form  = $gg_conc || array_filter( $gg_list, function ( $p ) { return (bool) gg_ingredients( $p->get_id() ); } );
+$gg_form  = $gg_conc || $gg_sale || array_filter( $gg_list, function ( $p ) { return (bool) gg_ingredients( $p->get_id() ); } );
 ?>
 <section class="page-head"><div class="wrap">
 	<?php gg_crumbs( $gg_term ? gg_cat_trail( $gg_term ) : array( array( 'خانه', home_url( '/' ) ), array( 'فروشگاه', null ) ) ); ?>
@@ -63,7 +65,7 @@ $gg_form  = $gg_conc || array_filter( $gg_list, function ( $p ) { return (bool) 
 		<?php else : ?><h2 class="tools-h">محصولات</h2><?php endif; ?>
 		<?php if ( count( $gg_list ) > 1 ) : ?>
 		<div class="sortbox"><label class="input"><span>مرتب‌سازی</span>
-			<select id="sort" data-base="<?php echo esc_url( $gg_conc ? add_query_arg( 'concern', $gg_conc, $gg_base ) : $gg_base ); ?>">
+			<select id="sort" data-base="<?php echo esc_url( add_query_arg( $gg_keep, $gg_base ) ); ?>">
 				<?php
 				$gg_sorts = array( 'fit' => 'پیشنهادی', 'date' => 'جدیدترین', 'price' => 'ارزان‌ترین', 'price-desc' => 'گران‌ترین' );
 				if ( $gg_form ) { $gg_sorts['short'] = 'کمترین ترکیبات'; } else { $gg_sorts['fit'] = 'پیشنهاد گلگون'; }
@@ -74,26 +76,25 @@ $gg_form  = $gg_conc || array_filter( $gg_list, function ( $p ) { return (bool) 
 	</div>
 	<?php endif; ?>
 
-	<?php if ( $gg_list || $gg_conc ) : ?>
+	<?php if ( $gg_list || $gg_conc || $gg_sale ) : ?>
 	<div class="shop-layout<?php echo $gg_form ? '' : ' no-filters'; ?>">
 		<?php if ( $gg_form ) : ?>
 		<aside class="filters" id="filters" aria-label="فیلترها">
-			<div class="fblock"><h4>فهرست پرهیز شما</h4><div id="avoid-manage" data-avoid-chips></div></div>
-			<div class="fblock"><label class="switch">پنهان کردن موارد ناسازگار <input type="checkbox" id="hide"></label></div>
+			<div class="fblock"><h4>حساسیت‌های پوستی شما</h4><div id="avoid-manage" data-avoid-chips></div></div>
+			<div class="fblock"><label class="switch">فقط کالاهای تخفیف‌دار <input type="checkbox" id="sale" data-on="<?php echo esc_url( add_query_arg( 'sale', 1, $gg_conc ? add_query_arg( 'concern', $gg_conc, $gg_base ) : $gg_base ) ); ?>" data-off="<?php echo esc_url( $gg_conc ? add_query_arg( 'concern', $gg_conc, $gg_base ) : $gg_base ); ?>"<?php checked( $gg_sale ); ?>></label></div>
 			<div class="fblock"><h4>نیاز پوست</h4>
 				<div class="pill-toggle">
 					<?php foreach ( gg_concern_labels() as $gg_k => $gg_l ) : ?>
-						<a href="<?php echo esc_url( $gg_k === $gg_conc ? $gg_base : add_query_arg( 'concern', $gg_k, $gg_base ) ); ?>" rel="nofollow" aria-pressed="<?php echo $gg_k === $gg_conc ? 'true' : 'false'; ?>"><?php echo esc_html( $gg_l ); ?></a>
+						<a href="<?php echo esc_url( add_query_arg( array_filter( array( 'concern' => $gg_k === $gg_conc ? '' : $gg_k, 'sale' => $gg_sale ? 1 : '' ) ), $gg_base ) ); ?>" rel="nofollow" aria-pressed="<?php echo $gg_k === $gg_conc ? 'true' : 'false'; ?>"><?php echo esc_html( $gg_l ); ?></a>
 					<?php endforeach; ?>
 				</div></div>
-			<div class="fblock"><h4>خرید از گلگون</h4><ul class="mini-list"><li>درصد هر ماده روی برچسب</li><li>ارسال رایگان از &#8294;€60&#8297; به بالا</li><li>۳۰ روز مهلت بازگشت</li><li>کارت‌به‌کارت یا پرداخت در محل</li></ul></div>
 		</aside>
 		<?php endif; ?>
 		<div>
-			<p class="count-line mono"<?php echo $gg_form ? ' id="count"' : ''; ?> data-total="<?php echo esc_attr( $gg_total ); ?>"><?php echo esc_html( gg_fa_digits( $gg_total ) ); ?> محصول<?php echo $gg_form ? ' · ' . esc_html( gg_fa_digits( $gg_fits ) ) . ' مناسب فهرست شما' : ''; ?></p>
-			<div class="<?php echo $gg_form ? 'grid3' : 'grid4'; ?>" id="grid" data-sort="<?php echo esc_attr( $gg_order && 'fit' !== $gg_order ? 'server' : 'fit' ); ?>">
+			<p class="count-line mono"<?php echo $gg_form ? ' id="count"' : ''; ?> data-total="<?php echo esc_attr( $gg_total ); ?>"><?php echo esc_html( gg_fa_digits( $gg_total ) ); ?> محصول</p>
+			<div class="grid4" id="grid" data-sort="<?php echo esc_attr( $gg_order && 'fit' !== $gg_order ? 'server' : 'fit' ); ?>">
 				<?php foreach ( $gg_list as $gg_p ) { gg_product_card( $gg_p ); } ?>
-				<?php if ( ! $gg_list ) : ?><div class="empty"><b>محصولی با این فیلتر نیست.</b><p>فیلتر دیگری را انتخاب کنید یا فیلتر فعلی را بردارید.</p><a class="link" href="<?php echo esc_url( $gg_base ); ?>"><span>حذف فیلتر</span></a></div><?php endif; ?>
+				<?php if ( ! $gg_list ) : ?><div class="empty"><b><?php echo $gg_sale ? 'فعلاً کالای تخفیف‌داری نداریم.' : 'محصولی با این فیلتر پیدا نشد.'; ?></b><p><?php echo $gg_sale ? 'به‌زودی دوباره سر بزنید یا همه‌ی محصولات را ببینید.' : 'فیلتر دیگری را انتخاب کنید یا فیلتر فعلی را بردارید.'; ?></p><a class="link" href="<?php echo esc_url( $gg_base ); ?>"><span>حذف فیلتر</span></a></div><?php endif; ?>
 			</div>
 			<?php
 			$gg_pages = paginate_links( array( 'total' => max( 1, (int) $wp_query->max_num_pages ), 'current' => max( 1, (int) get_query_var( 'paged' ) ), 'type' => 'array', 'prev_text' => 'قبلی', 'next_text' => 'بعدی' ) );
@@ -116,8 +117,8 @@ $gg_form  = $gg_conc || array_filter( $gg_list, function ( $p ) { return (bool) 
 	<?php if ( ! $gg_term ) : ?>
 	<div class="shop-banner set-panel blush-diag">
 		<div><p class="label mono">ست آشنایی <i></i></p><h2 class="h2">قبل از خرید، <span class="it">نمونه</span> را امتحان کنید.</h2></div>
-		<div class="banner-side"><p class="lead">سه نمونه‌ی ۵ میلی‌لیتری متناسب با پوست شما؛ دو هفته استفاده کنید و بعد تصمیم بگیرید.</p>
-			<a class="btn green" href="<?php echo esc_url( gg_product_url( 'discovery-set' ) ); ?>">خرید ست آشنایی · &#8294;€19&#8297;<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore ?></span></a></div>
+		<div class="banner-side"><p class="lead">سه نمونه‌ی ۵ میلی‌لیتری؛ دو هفته استفاده کنید و بعد تصمیم بگیرید.</p>
+			<a class="btn green" href="<?php echo esc_url( gg_product_url( 'discovery-set' ) ); ?>">خرید ست<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore ?></span></a></div>
 	</div>
 	<?php endif; ?>
 </div></section>

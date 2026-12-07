@@ -21,32 +21,37 @@ $avoid = gg_avoid_list();
 						<a class="link" href="<?php echo esc_url( gg_url( 'categories' ) ); ?>"><span>مشاهده دسته‌بندی‌ها</span></a>
 					</div>
 				</div>
-				<div class="hero-meta">
-					<div><b>۱۰</b>ماده یا کمتر در هر فرمول</div>
-					<div><b>۰٪</b>عطر افزوده</div>
-					<div><b>۵ میلی‌لیتر</b>نمونه‌ی آزمون پوست</div>
-				</div>
+				<nav class="hero-meta" aria-label="دسته‌های پرطرفدار">
+					<?php
+					foreach ( array( 'makeup' => array( 'آرایشی', 'صورت، چشم و لب' ), 'skincare' => array( 'مراقبتی', 'صورت و بدن' ), 'fragrance-spray' => array( 'عطر و اسپری', 'برای هر روز' ) ) as $gg_s => $gg_x ) :
+						$gg_t = get_term_by( 'slug', $gg_s, 'product_cat' );
+						if ( $gg_t ) :
+							?><a href="<?php echo esc_url( get_term_link( $gg_t ) ); ?>"><b><?php echo esc_html( $gg_t->name ); ?></b><?php echo esc_html( $gg_x[1] ); ?></a><?php
+						endif;
+					endforeach;
+					?>
+				</nav>
 			</div>
 			<div class="hero-pic">
-				<img src="<?php echo esc_url( gg_img( 'hero-woman.jpg' ) ); ?>" alt="زنی با پوست مرطوب که یک لوله‌ی گلگون سبز مریمی را روی گونه‌اش گرفته است">
+				<img src="<?php echo esc_url( gg_img( 'hero-woman.jpg' ) ); ?>" alt="زنی با پوست مرطوب که کرم صورت را کنار گونه‌اش گرفته است">
 				<?php
 				$match = get_page_by_path( 'moss-barrier-cream', OBJECT, 'product' );
-				if ( $match ) :
-					$mi = gg_ingredients( $match->ID );
-					$mc = gg_clashes( $match->ID ); ?>
-				<div class="match">
-					<div class="top mono"><span>مناسب شما</span><span>۰۱ / ۰۴</span></div>
+				$mp    = $match ? wc_get_product( $match->ID ) : null;
+				if ( $mp ) :
+					$mcat = gg_product_cat( $match->ID );
+					?>
+				<a class="match" href="<?php echo esc_url( get_permalink( $match ) ); ?>">
+					<span class="mono">پیشنهاد گلگون</span>
 					<b><?php echo esc_html( get_the_title( $match ) ); ?></b>
-					<div class="bars" aria-hidden="true"><?php foreach ( $mi as $x ) { echo '<i></i>'; } ?></div>
-					<div class="row"><span><?php echo esc_html( gg_fa_digits( count( $mi ) ) ); ?> ماده · <?php echo esc_html( gg_fa_digits( count( $mc ) ) ); ?> مورد از فهرست شما</span><a class="go" href="<?php echo esc_url( get_permalink( $match ) ); ?>" aria-label="دیدن <?php echo esc_attr( get_the_title( $match ) ); ?>"><?php echo gg_icon( 'arrow' ); ?></a></div>
-				</div>
+					<span class="row"><span><?php echo esc_html( implode( ' · ', array_filter( array( $mcat ? $mcat->name : '', (string) get_post_meta( $match->ID, '_gg_size', true ) ) ) ) ); ?></span><span class="go"><?php echo gg_icon( 'arrow' ); // phpcs:ignore ?></span></span>
+				</a>
 				<?php endif; ?>
 			</div>
 		</div>
 		<ul class="hero-perks">
-			<li><i><?php echo gg_icon( 'truck' ); // phpcs:ignore ?></i><span><b>ارسال رایگان</b><small>برای خرید از &#8294;€60&#8297; به بالا</small></span></li>
+			<li><i><?php echo gg_icon( 'truck' ); // phpcs:ignore ?></i><span><b>ارسال رایگان</b><small>برای خرید از <?php echo gg_amount( 60 ); // phpcs:ignore ?> به بالا</small></span></li>
 			<li><i><?php echo gg_icon( 'back' ); // phpcs:ignore ?></i><span><b>۳۰ روز مهلت بازگشت</b><small>حتی اگر محصول را باز کرده باشید</small></span></li>
-			<li><i><?php echo gg_icon( 'drop' ); // phpcs:ignore ?></i><span><b>اول نمونه، بعد خرید</b><small>نمونه‌های کوچک از &#8294;€9&#8297;</small></span></li>
+			<li><i><?php echo gg_icon( 'drop' ); // phpcs:ignore ?></i><span><b>اول نمونه، بعد خرید</b><small>سه نمونه‌ی ۵ میلی‌لیتری در یک ست</small></span></li>
 			<li><i><?php echo gg_icon( 'card' ); // phpcs:ignore ?></i><span><b>پرداخت راحت</b><small>کارت‌به‌کارت یا موقع تحویل</small></span></li>
 		</ul>
 	</div>
@@ -58,16 +63,16 @@ $avoid = gg_avoid_list();
 		<div class="copy">
 			<div>
 				<p class="label mono"><b>۰۱</b><i></i>درباره ما</p>
-				<h2 class="h2" id="h-01">گیاهی بودن همیشه <span class="it">ملایم</span> نیست.</h2>
-				<p class="lead">اسطوخودوس، مرکبات و بابونه می‌توانند پوست حساس را تحریک کنند، و کلمه‌ای مثل «عطر» می‌تواند ده‌ها ترکیب را پنهان کند. ما هر ماده را با سهمش از فرمول، روی بطری و در همین سایت چاپ می‌کنیم.</p>
+				<h2 class="h2" id="h-01">خرید لوازم آرایشی، با <span class="it">خیال راحت</span></h2>
+				<p class="lead">گلگون فروشگاه آنلاین محصولات آرایشی، مراقبتی و بهداشتی است. هر محصول را با توضیح روشن، ترکیبات و روش مصرف معرفی می‌کنیم تا بدانید چه می‌خرید و برای چه پوستی مناسب است.</p>
 			</div>
 			<a class="link" href="<?php echo esc_url( gg_url( 'about' ) ); ?>"><span>بیشتر درباره ما</span><span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a>
 		</div>
-		<figure class="ph" style="margin:0"><img src="<?php echo esc_url( gg_img( 'cucumber.jpg' ) ); ?>" alt="برش‌های نازک خیار که پشت نور سفید دیده می‌شوند"><span class="chip tag">Cucumis sativus</span></figure>
+		<figure class="ph" style="margin:0"><img src="<?php echo esc_url( gg_img( 'cucumber.jpg' ) ); ?>" alt="برش‌های نازک خیار که پشت نور سفید دیده می‌شوند"></figure>
 		<div class="facts">
-			<div class="fact"><b>۱۰</b><p>ماده، حداکثر، در هر فرمولی که می‌سازیم</p><small class="mono">قانون فرمول</small></div>
-			<div class="fact"><b>۰<sup>٪</sup></b><p>عطر یا اسانس افزوده، در کل محصولات</p><small class="mono">قانون فرمول</small></div>
-			<div class="fact"><b>۱</b><p>صفحه‌ی واژه‌نامه برای هر ماده‌ای که استفاده می‌کنیم</p><small class="mono">واژه‌نامه‌ی ترکیبات</small></div>
+			<div class="fact"><b>۶</b><p>دسته‌بندی محصول، از آرایش صورت تا لوازم برقی</p><small class="mono">تنوع محصولات</small></div>
+			<div class="fact"><b>۳۰</b><p>روز مهلت برای بازگشت کالا</p><small class="mono">خرید مطمئن</small></div>
+			<div class="fact"><b>۱</b><p>روز کاری، زمان پاسخ‌گویی پشتیبانی</p><small class="mono">پشتیبانی</small></div>
 		</div>
 	</div>
 </section>
@@ -83,9 +88,9 @@ $avoid = gg_avoid_list();
 			<div class="side"><p class="lead">به چه ترکیبی حساسیت دارید؟ نامش را بنویسید تا ببینید کدام محصولات برای پوست شما مناسب‌اند.</p></div>
 		</div>
 		<div class="finder">
-			<form class="panel blush-diag" onsubmit="return false" aria-label="فیلتر مواد">
+			<form class="panel blush-diag" onsubmit="return false" aria-label="حساسیت‌های پوستی">
 				<h3>به چه ترکیبی حساسیت دارید؟</h3>
-				<label class="field"><?php echo gg_icon( 'search' ); ?><input placeholder="مثلاً اسطوخودوس، الکل" aria-label="ماده‌ای که باید کنار گذاشته شود" data-avoid-input></label>
+				<label class="field"><?php echo gg_icon( 'search' ); ?><input placeholder="نام ترکیب، مثلاً الکل" aria-label="نام ترکیبی که به آن حساسیت دارید" data-avoid-input></label>
 				<div class="chips" id="avoid" data-avoid-chips></div>
 				<div class="alias"><b>اسطوخودوس</b> روی برچسب‌ها با این نام‌ها هم می‌آید:
 					<ul><li>Lavandula Angustifolia Oil</li><li>Linalool</li><li>Parfum (ممکن است شامل آن باشد)</li></ul>
@@ -111,18 +116,19 @@ $avoid = gg_avoid_list();
 		<div class="gh">
 			<div class="txt">
 				<div>
-					<p class="label mono"><b>۰۳</b><i></i>گلخانه</p>
-					<h2 class="h2" id="h-03">همین صبح <span class="it">چیده</span> شد، تا ظهر بسته‌بندی شد.</h2>
-					<p class="lead">سنتلا، جو دوسر و آلوئه‌ورا در یک گلخانه‌ی شیشه‌ای کنار آزمایشگاه ما رشد می‌کنند، پس گیاهی که وارد بطری می‌شود مسیر کوتاهی طی می‌کند و زیاد منتظر نمی‌ماند.</p>
+					<p class="label mono"><b>۰۳</b><i></i>مراقبت طبیعی</p>
+					<h2 class="h2" id="h-03">قدرت <span class="it">گیاهان</span> برای زیبایی پوست</h2>
+					<p class="lead">سنتلا، آلوئه‌ورا و جو دوسر از شناخته‌شده‌ترین گیاهان مراقبت پوست‌اند. محصول گیاهی مناسب پوستتان را انتخاب کنید.</p>
 				</div>
 				<div class="gh-stats">
-					<div><b>&lt;۲<small>روز</small></b><span>از برداشت تا بطری پرشده</span></div>
-					<div><b>۱<small>محل</small></b><span>برای کشت، ترکیب و پرکردن</span></div>
-					<div><b>۰</b><span>سم شیمیایی، هرگز</span></div>
+					<div><b>سنتلا</b><span>آرام‌کننده‌ی پوست حساس</span></div>
+					<div><b>آلوئه‌ورا</b><span>آبرسانی سبک و خنک</span></div>
+					<div><b>جو دوسر</b><span>نرمی پوست خشک</span></div>
 				</div>
-				<a class="link" href="<?php echo esc_url( gg_url( 'about' ) ); ?>"><span>بیشتر بخوانید</span><span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a>
+				<?php $gg_t = get_term_by( 'slug', 'skincare', 'product_cat' ); ?>
+				<a class="link" href="<?php echo esc_url( $gg_t ? get_term_link( $gg_t ) : gg_url( 'shop' ) ); ?>"><span>مشاهده محصولات مراقبتی</span><span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore ?></span></a>
 			</div>
-			<div class="pic"><img src="<?php echo esc_url( gg_img( 'greenhouse.jpg' ) ); ?>" alt="یک گلخانه‌ی کوچک شیشه‌ای روی جزیره‌ای شناور از خزه و برگ سنتلا"></div>
+			<div class="pic"><img src="<?php echo esc_url( gg_img( 'greenhouse.jpg' ) ); ?>" alt="گیاهان دارویی و برگ سنتلا"></div>
 		</div>
 	</div>
 </section>
@@ -143,7 +149,7 @@ if ( $fprods ) : ?>
 			<p class="label mono"><b>۰۴</b><i></i>ترکیبات محصول</p>
 			<h2 class="h2" id="h-04">داخل هر محصول <span class="it">چیست؟</span></h2>
 		</div>
-		<div class="tabs" role="tablist" aria-label="فرمول" data-formula-tabs>
+		<div class="tabs" role="tablist" aria-label="محصول" data-formula-tabs>
 			<?php $first = true; foreach ( $fprods as $s => $fp ) : ?>
 				<button role="tab" type="button" data-formula="<?php echo esc_attr( $s ); ?>" aria-selected="<?php echo $first ? 'true' : 'false'; ?>"><?php echo esc_html( $fp->get_name() ); ?></button>
 			<?php $first = false; endforeach; ?>
@@ -171,7 +177,7 @@ if ( $fprods ) : ?>
 					</div>
 				</div>
 				<div class="f-stats">
-					<div><small class="mono">مواد</small><b><?php echo esc_html( gg_fa_digits( $all_n ) ); ?></b></div>
+					<div><small class="mono">ترکیبات</small><b><?php echo esc_html( gg_fa_digits( $all_n ) ); ?></b></div>
 					<div><small class="mono">عطر</small><b>۰٪</b></div>
 					<div><small class="mono">حجم</small><b><?php echo esc_html( (string) get_post_meta( $fp->get_id(), '_gg_size', true ) ); ?></b></div>
 					<div><small class="mono">قیمت</small><b><?php echo esc_html( gg_money( $fp->get_price() ) ); ?></b></div>
@@ -195,16 +201,16 @@ if ( $fprods ) : ?>
 		<div class="grid4">
 			<?php foreach ( $all as $p ) { gg_product_card( $p ); } ?>
 		</div>
-		<div class="coll-foot mono"><span>ده ماده یا کمتر در هر فرمول</span><span>فهرست کامل ترکیبات در صفحه‌ی هر محصول</span></div>
+		<div class="coll-foot mono"><span>ارسال به سراسر ایران</span><span>ترکیبات کامل در صفحه‌ی هر محصول</span></div>
 	</div>
 </section>
 
 <!-- 06 texture -->
-<section class="sec cream" aria-label="بافت‌ها">
+<section class="sec cream" aria-label="مراقبت روزانه">
 	<div class="wrap tex">
 		<figure class="ph" style="margin:0"><img src="<?php echo esc_url( gg_img( 'face-paste.jpg' ) ); ?>" alt="زنی خندان با چشمان بسته و رگه‌ای از گل سبز روی گونه"><span class="chip tag">کرم سد خزه</span></figure>
-		<figure class="ph" style="margin:0"><img src="<?php echo esc_url( gg_img( 'centella.jpg' ) ); ?>" alt="برگ سنتلا در ژل شفاف با حباب"><span class="chip tag">Centella asiatica</span></figure>
-		<div class="note"><p>آن‌قدر سبک که در کمتر از یک دقیقه جذب شود.</p><span class="mono" style="color:var(--greenhouse)">یادداشت بافت</span></div>
+		<figure class="ph" style="margin:0"><img src="<?php echo esc_url( gg_img( 'centella.jpg' ) ); ?>" alt="برگ سنتلا در ژل شفاف با حباب"><span class="chip tag">عصاره‌ی سنتلا</span></figure>
+		<div class="note"><p>بافت سبک، جذب سریع، بدون احساس چربی.</p><span class="mono" style="color:var(--greenhouse)">مراقبت روزانه</span></div>
 		<figure class="ph" style="margin:0"><img src="<?php echo esc_url( gg_img( 'arm-dropper.jpg' ) ); ?>" alt="قطره‌ی سرم که از قطره‌چکان شیشه‌ای روی ساعد می‌چکد"><span class="chip tag">سرم آب آرام · ۳۰ میلی‌لیتر</span></figure>
 	</div>
 </section>
@@ -218,14 +224,14 @@ if ( $fprods ) : ?>
 				<h2 class="h2" id="h-07">قبل از خرید، <span class="it">نمونه</span> را امتحان کنید.</h2>
 				<p class="lead">سه محصول مراقبت پوست را در حجم ۵ میلی‌لیتری سفارش بدهید. اگر محصولی با پوست شما سازگار نباشد، پیش از ارسال جایگزینش می‌کنیم.</p>
 				<div class="builder">
-					<div class="avoid mono">حساسیت‌های شما <span data-builder-avoid></span></div>
+					<div class="avoid mono">محصولات داخل ست</div>
 					<ul>
 						<li><span class="t"><?php echo gg_icon( 'check' ); ?></span>سرم آب آرام<small>۵ میلی‌لیتر</small></li>
 						<li><span class="t"><?php echo gg_icon( 'check' ); ?></span>کرم سد خزه<small>۵ میلی‌لیتر</small></li>
-						<li class="swap"><span class="t"><?php echo gg_icon( 'swap' ); ?></span><span><s>روغن آرامش دشت</s> ← شیر پاک‌کن شبنم</span><small>۵ میلی‌لیتر</small></li>
+						<li><span class="t"><?php echo gg_icon( 'check' ); ?></span>شیر پاک‌کن شبنم<small>۵ میلی‌لیتر</small></li>
 					</ul>
 					<div class="foot">
-						<div><b>&#8294;€19&#8297;</b><p>ارسال رایگان برای این ست</p></div>
+						<div><b><?php $gg_set = get_page_by_path( 'discovery-set', OBJECT, 'product' ); $gg_set = $gg_set ? wc_get_product( $gg_set->ID ) : null; echo $gg_set ? gg_price( $gg_set ) : ''; // phpcs:ignore ?></b><p>ارسال رایگان برای این ست</p></div>
 						<a class="btn green" href="<?php echo esc_url( gg_product_url( 'discovery-set' ) ); ?>">خرید ست<span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a>
 					</div>
 				</div>

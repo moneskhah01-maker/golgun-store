@@ -27,40 +27,36 @@ while ( have_posts() ) : the_post();
 		<?php gg_crumbs( array_merge( $trail, array( array( get_the_title(), null ) ) ) ); ?>
 		<div class="pdp">
 			<div class="gallery">
-				<div class="main"><img src="<?php echo esc_url( $thumb ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>"></div>
-				<?php if ( $ings || isset( $gallery[0] ) ) : ?><div class="th"><img src="<?php echo esc_url( $img2 ); ?>" alt=""></div><?php endif; ?>
-				<?php if ( $ings || isset( $gallery[1] ) ) : ?><div class="th"><img src="<?php echo esc_url( $img3 ); ?>" alt=""></div><?php endif; ?>
+				<button type="button" class="main" data-zoom aria-label="بزرگ‌نمایی تصویر محصول"><img src="<?php echo esc_url( $thumb ); ?>" data-full="<?php echo esc_url( gg_full_image( $thumb ) ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>"><span class="zm" aria-hidden="true"><svg class="a" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3M7 5v4M5 7h4"/></svg></span></button>
+				<?php if ( $ings || isset( $gallery[0] ) ) : ?><button type="button" class="th" data-zoom aria-label="بزرگ‌نمایی تصویر دوم"><img src="<?php echo esc_url( $img2 ); ?>" data-full="<?php echo esc_url( gg_full_image( $img2 ) ); ?>" alt=""></button><?php endif; ?>
+				<?php if ( $ings || isset( $gallery[1] ) ) : ?><button type="button" class="th" data-zoom aria-label="بزرگ‌نمایی تصویر سوم"><img src="<?php echo esc_url( $img3 ); ?>" data-full="<?php echo esc_url( gg_full_image( $img3 ) ); ?>" alt=""></button><?php endif; ?>
 			</div>
 			<div class="pdp-info">
 				<p class="mono" style="margin:0;color:var(--ink-3)"><?php echo esc_html( implode( ' · ', array_filter( array( $cat ? $cat->name : '', (string) get_post_meta( $id, '_gg_size', true ) ) ) ) ); ?></p>
 				<div class="pdp-top"><h1 class="h1"><?php echo wp_kses( $head, array( 'span' => array( 'class' => array() ) ) ); ?></h1>
-					<span class="price"><?php echo esc_html( gg_money( $product->get_price() ) ); ?></span></div>
+					<span class="price"><?php echo gg_price( $product ); // phpcs:ignore ?></span></div>
 				<p class="lead"><?php echo esc_html( wp_strip_all_tags( get_the_excerpt() ) ); ?></p>
-				<?php if ( $ings ) : ?><div class="<?php echo $ok ? 'fitbox ok' : 'fitbox no'; ?>">
+				<?php if ( $ings && $avoid ) : ?><div class="<?php echo $ok ? 'fitbox ok' : 'fitbox no'; ?>">
 					<?php if ( $ok ) : ?>
-						<b><?php echo gg_icon( 'check' ); ?> مناسب فهرست شما</b><p>هیچ‌کدام از <?php echo esc_html( gg_fa_digits( count( $ings ) ) ); ?> ماده‌اش در فهرست پرهیز شما نیست.</p>
+						<b><?php echo gg_icon( 'check' ); ?> مناسب پوست شما</b><p>هیچ‌کدام از حساسیت‌های ثبت‌شده‌ی شما در ترکیبات این محصول نیست.</p>
 					<?php else : ?>
-						<b>حاوی <?php echo esc_html( implode( ' و ', $clash ) ); ?></b><p>شما از <?php echo esc_html( implode('، ', $avoid ) ); ?> پرهیز می‌کنید. مواد مشخص‌شده روی هم <?php echo esc_html( gg_fa_digits( round( $share, 1 ) ) ); ?>٪ فرمول‌اند.</p>
+						<b>حاوی <?php echo esc_html( implode( ' و ', $clash ) ); ?></b><p>شما این ترکیب را جزو حساسیت‌هایتان ثبت کرده‌اید؛ پیش از خرید به آن توجه کنید.</p>
 						<a href="<?php echo esc_url( gg_url( 'shop' ) ); ?>" class="link"><span>مشاهده محصولات مناسب</span></a>
 					<?php endif; ?>
 				</div><?php endif; ?>
 				<?php if ( $product->is_type( 'simple' ) ) : ?>
 				<form class="cart" method="post" action="<?php echo esc_url( get_permalink() ); ?>">
-					<?php if ( $ings ) : ?><div class="sizes" role="radiogroup" aria-label="اندازه">
-						<label><input type="radio" name="gg_size" value="full" checked>سایز کامل<small>بطری شیشه‌ای، شارژ از بهار</small></label>
-						<label><input type="radio" name="gg_size" value="mini" disabled>نمونه ۵ میلی‌لیتری · &#8294;€9&#8297;<small>حدود دو هفته استفاده</small></label>
-					</div><?php endif; ?>
 					<div class="buyrow">
 						<div class="qty"><button type="button" data-d="-" aria-label="کمتر">−</button><input name="quantity" data-qty value="1" inputmode="numeric" aria-label="تعداد"><button type="button" data-d="+" aria-label="بیشتر">+</button></div>
 						<button class="btn green" type="submit" name="add-to-cart" value="<?php echo esc_attr( $id ); ?>" data-add-main>افزودن به سبد خرید<span class="ic"><?php echo gg_icon( 'plus' ); ?></span></button>
 					</div>
 				</form>
 				<?php endif; ?>
-				<p class="trustline mono"><span><?php echo gg_icon( 'truck' ); // phpcs:ignore ?>ارسال رایگان برای خرید از &#8294;€60&#8297;</span><span><?php echo gg_icon( 'back' ); // phpcs:ignore ?>۳۰ روز مهلت بازگشت، حتی باز شده</span></p>
+				<p class="trustline mono"><span><?php echo gg_icon( 'truck' ); // phpcs:ignore ?>ارسال رایگان برای خرید از <?php echo gg_amount( 60 ); // phpcs:ignore ?></span><span><?php echo gg_icon( 'back' ); // phpcs:ignore ?>۳۰ روز مهلت بازگشت، حتی باز شده</span></p>
 				<?php if ( $ings ) : ?><div class="glance">
-					<div><span>نحوه‌ی مصرف</span>صبح و شب، روی پوست تمیز؛ دو یا سه قطره یا مقدار یک نخود.</div>
-					<div><span>ساخت</span>در گلخانه‌ی آزمایشگاهی ما، کمتر از دو روز پس از برداشت پرشده.</div>
-					<div><span>ماندگاری</span>۱۲ ماه پس از باز کردن. بدون نگهدارنده‌ی شیمیایی.</div>
+					<div><span>روش مصرف</span>صبح و شب، روی پوست تمیز؛ مقدار کمی را آرام روی صورت پخش کنید.</div>
+					<div><span>نگهداری</span>در جای خنک و دور از نور مستقیم خورشید.</div>
+					<div><span>ماندگاری</span>۱۲ ماه بعد از بازکردن.</div>
 					<div><span>بسته‌بندی</span>شیشه و آلومینیوم، هر دو قابل بازیافت.</div>
 				</div><?php endif; ?>
 			</div>
@@ -68,7 +64,7 @@ while ( have_posts() ) : the_post();
 	</div></section>
 	<?php if ( $ings ) : ?><section class="sec"><div class="wrap">
 		<div class="ing-table">
-			<div class="ing-top"><b>همه‌ی مواد، به ترتیب</b><span class="mono"><?php echo esc_html( gg_fa_digits( count( $ings ) ) ); ?> ماده · سهم از بطری</span></div>
+			<div class="ing-top"><b>ترکیبات محصول</b><span class="mono"><?php echo esc_html( gg_fa_digits( count( $ings ) ) ); ?> ترکیب، به ترتیب مقدار</span></div>
 			<?php foreach ( $ings as $r ) :
 				$bad = false;
 				foreach ( $clash as $c ) { if ( false !== mb_strpos( mb_strtolower( $r['name'] . ' ' . $r['inci'] ), $c ) ) { $bad = true; } }
@@ -81,7 +77,7 @@ while ( have_posts() ) : the_post();
 	</div></section><?php endif; ?>
 	<section class="sec white coll"><div class="wrap">
 		<div class="head"><div><p class="label mono">پیشنهاد گلگون <i></i></p><h2 class="h2">محصولات <span class="it">مرتبط</span></h2></div>
-			<div class="side"><p class="lead">محصولات دیگری که با انتخاب‌های شما هماهنگ‌اند.</p><a class="link" href="<?php echo esc_url( gg_url( 'shop' ) ); ?>"><span>مشاهده همه محصولات</span><span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a></div></div>
+			<div class="side"><p class="lead">محصولات دیگری که ممکن است بپسندید.</p><a class="link" href="<?php echo esc_url( gg_url( 'shop' ) ); ?>"><span>مشاهده همه محصولات</span><span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a></div></div>
 		<div class="grid4">
 			<?php
 			$rel = wc_get_products( array( 'status' => 'publish', 'limit' => 12, 'exclude' => array( $id ) ) );

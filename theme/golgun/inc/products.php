@@ -31,7 +31,7 @@ function gg_avoid_list() {
 	$raw = isset( $_COOKIE['golgun_avoid'] ) ? wp_unslash( $_COOKIE['golgun_avoid'] ) : '';
 	$list = $raw ? json_decode( $raw, true ) : null;
 	if ( ! is_array( $list ) ) {
-		$list = array( 'اسطوخودوس', 'الکل' );
+		$list = array();
 	}
 	return array_values( array_filter( array_map( function ( $w ) {
 		return mb_strtolower( trim( (string) $w ) );

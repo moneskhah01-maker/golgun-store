@@ -21,8 +21,8 @@ do_action( 'woocommerce_before_cart' );
 					<div class="line">
 						<a class="th" href="<?php echo esc_url( get_permalink( $pid ) ); ?>"><img src="<?php echo esc_url( get_the_post_thumbnail_url( $pid, 'gg-card' ) ); ?>" alt=""></a>
 						<div class="info"><a href="<?php echo esc_url( get_permalink( $pid ) ); ?>"><b><?php echo esc_html( $p->get_name() ); ?></b></a>
-							<span class="mono"><?php echo esc_html( (string) get_post_meta( $pid, '_gg_size', true ) ); ?> · <?php echo esc_html( gg_fa_digits( count( gg_ingredients( $pid ) ) ) ); ?> ماده</span>
-							<?php echo gg_fits( $pid ) ? '<span class="ok">' . gg_icon( 'check' ) . ' مناسب فهرست شما</span>' : '<span class="no">حاوی ' . esc_html( gg_clashes( $pid )[0] ) . '</span>'; ?></div>
+							<span class="mono"><?php echo esc_html( (string) get_post_meta( $pid, '_gg_size', true ) ); ?></span>
+							<?php echo ! gg_avoid_list() ? '' : ( gg_fits( $pid ) ? '<span class="ok">' . gg_icon( 'check' ) . ' مناسب پوست شما</span>' : '<span class="no">حاوی ' . esc_html( gg_clashes( $pid )[0] ) . '</span>' ); ?></div>
 						<div class="qty"><input type="number" min="1" name="cart[<?php echo esc_attr( $key ); ?>][qty]" value="<?php echo esc_attr( $item['quantity'] ); ?>" aria-label="تعداد"></div>
 						<b class="lp"><?php echo wp_kses_post( WC()->cart->get_product_subtotal( $p, $item['quantity'] ) ); ?></b>
 						<a class="rm" href="<?php echo esc_url( wc_get_cart_remove_url( $key ) ); ?>">حذف</a>

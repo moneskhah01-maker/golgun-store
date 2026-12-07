@@ -15,27 +15,29 @@ function gg_product_card( $product ) {
 	$ings   = gg_ingredients( $id );
 	$n      = count( $ings );
 	$badge  = get_post_meta( $id, '_gg_badge', true );
-	$badges = array( 'bestseller' => 'پرفروش', 'new' => 'جدید', 'start' => 'برای شروع' );
+	$badges = array( 'bestseller' => 'پرفروش', 'new' => 'جدید', 'start' => 'پیشنهاد شروع' );
 	$cat    = gg_product_cat( $id );
 	$size   = (string) get_post_meta( $id, '_gg_size', true );
 	?>
 	<article class="card" data-cat="<?php echo esc_attr( $cat ? $cat->slug : '' ); ?>" data-fits="<?php echo $ok ? "1" : "0"; ?>" data-price="<?php echo esc_attr( (float) $product->get_price() ); ?>" data-inci="<?php echo esc_attr( $n ); ?>">
 		<div class="im">
 			<a href="<?php echo esc_url( $url ); ?>"><img src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( $name ); ?>" loading="lazy"<?php echo $ok ? '' : ' class="dim"'; ?>></a>
-			<?php if ( $ok && ! $n ) : // no formula, nothing to match ?>
+			<?php if ( $ok && ( ! $n || ! gg_avoid_list() ) ) : // nothing to match ?>
 			<?php elseif ( $ok ) : ?>
-				<span class="chip fit">مناسب شما</span>
+				<span class="chip fit">مناسب پوست شما</span>
 			<?php else : ?>
 				<span class="chip warn">حاوی <?php echo esc_html( $clash[0] ); ?></span>
 			<?php endif; ?>
-			<?php if ( $badge && isset( $badges[ $badge ] ) ) : ?>
+			<?php if ( gg_discount( $product ) ) : ?>
+				<span class="chip tag off"><?php echo esc_html( gg_fa_digits( gg_discount( $product ) ) ); ?>٪ تخفیف</span>
+			<?php elseif ( $badge && isset( $badges[ $badge ] ) ) : ?>
 				<span class="chip tag"><?php echo esc_html( $badges[ $badge ] ); ?></span>
 			<?php endif; ?>
 			<button class="add" type="button" data-add="<?php echo esc_attr( $id ); ?>" aria-label="افزودن <?php echo esc_attr( $name ); ?> به سبد خرید"><?php echo gg_icon( 'plus' ); ?></button>
 		</div>
-		<?php if ( $n || $size ) : ?><div class="meta mono"><?php echo esc_html( implode( ' · ', array_filter( array( $size, $n ? gg_fa_digits( $n ) . ' ماده' : '' ) ) ) ); ?></div><?php endif; ?>
+		<?php if ( $n || $size ) : ?><div class="meta mono"><?php echo esc_html( implode( ' · ', array_filter( array( $size, $n ? gg_fa_digits( $n ) . ' ترکیب' : '' ) ) ) ); ?></div><?php endif; ?>
 		<?php if ( $n ) : ?><div class="ingbar"><?php for ( $i = 0; $i < 10; $i++ ) : ?><i class="<?php echo $i < $n ? '' : 'n'; ?>"></i><?php endfor; ?></div><?php endif; ?>
-		<div class="row"><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $name ); ?></a><span><?php echo esc_html( gg_money( $product->get_price() ) ); ?></span></div>
+		<div class="row"><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $name ); ?></a><span><?php echo gg_price( $product ); // phpcs:ignore ?></span></div>
 		<p><?php echo $ok ? esc_html( $cat ? $cat->name : '' ) : 'مشاهده گزینه‌های مناسب'; ?></p>
 	</article>
 	<?php
@@ -60,3 +62,23 @@ add_filter( 'woocommerce_checkout_fields', function ( $fields ) {
 	}
 	return $fields;
 } );
+
+/** Amounts in the bag, checkout and e-mails carry Persian digits too. */
+add_filter( 'formatted_woocommerce_price', function ( $price ) { return gg_fa_digits( $price ); } );
+
+/** Whole-number discount of a product on sale, 0 otherwise. */
+function gg_discount( $product ) {
+	$reg = (float) ( $product->is_type( 'variable' ) ? $product->get_variation_regular_price( 'max' ) : $product->get_regular_price() );
+	$now = (float) $product->get_price();
+	return $product->is_on_sale() && $reg > $now ? (int) round( ( 1 - $now / $reg ) * 100 ) : 0;
+}
+
+/** Price, with the struck-through regular price beside it when the product is on sale. */
+function gg_price( $product ) {
+	$now = esc_html( gg_money( $product->get_price() ) );
+	if ( ! gg_discount( $product ) ) {
+		return '<bdi>' . $now . '</bdi>';
+	}
+	$reg = esc_html( gg_money( $product->is_type( 'variable' ) ? $product->get_variation_regular_price( 'max' ) : $product->get_regular_price() ) );
+	return '<del><bdi>' . $reg . '</bdi></del> <ins><bdi>' . $now . '</bdi></ins>';
+}

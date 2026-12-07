@@ -10,13 +10,14 @@ $gg_note_url = $gg_note ? get_permalink( $gg_note ) : gg_url( 'journal' );
 			<div class="hero-copy grad">
 				<div>
 					<p class="label mono">درباره ما <i></i></p>
-					<h1 class="h1">خط‌های کمتر روی برچسب، اعتماد <span class="it">بیشتر</span> به بطری.</h1>
-					<p class="lead">گلگون را شروع کردیم چون پشت کرم‌های خودمان را هم نمی‌توانستیم بخوانیم. امروز هیچ فرمولی بیش از ده ماده ندارد و کنار هر ماده، سهم و دلیلش چاپ شده است.</p>
+					<h1 class="h1">گلگون، همراه <span class="it">زیبایی</span> شما.</h1>
+					<p class="lead">گلگون فروشگاه آنلاین لوازم آرایشی، مراقبتی و بهداشتی است. هدف ما ساده است: هر محصول را روشن و کامل معرفی کنیم تا با خیال راحت انتخاب و خرید کنید.</p>
+					<div class="hero-cta"><a class="btn" href="<?php echo esc_url( gg_url( 'shop' ) ); ?>">مشاهده محصولات<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore ?></span></a><a class="link" href="<?php echo esc_url( gg_url( 'contact' ) ); ?>"><span>تماس با ما</span></a></div>
 				</div>
 				<div class="hero-meta">
-					<div><b>۸</b>فرمول</div>
-					<div><b>۱۵</b>ماده در کل</div>
-					<div><b>۱</b>گلخانه</div>
+					<div><b>۶</b>دسته‌بندی محصول</div>
+					<div><b>۳۰ روز</b>مهلت بازگشت کالا</div>
+					<div><b>۱ روز</b>زمان پاسخ‌گویی</div>
 				</div>
 			</div>
 			<div class="hero-pic"><img src="<?php echo esc_url( gg_img( 'hero-woman.jpg' ) ); ?>" alt="زنی با چهره‌ای آرام و نوری نرم روی پوست"></div>
@@ -27,14 +28,14 @@ $gg_note_url = $gg_note ? get_permalink( $gg_note ) : gg_url( 'journal' );
 <section class="sec">
 	<div class="wrap">
 		<div class="head">
-			<div><p class="label mono">چهار قانون <i></i></p><h2 class="h2">آنچه هر بطری <span class="it">قول</span> می‌دهد.</h2></div>
-			<div class="side"><p class="lead">این چهار اصل برای همه‌ی فرمول‌های ما برقرار است.</p></div>
+			<div><p class="label mono">مزایای خرید <i></i></p><h2 class="h2">چرا از <span class="it">گلگون</span> بخریم؟</h2></div>
+			<div class="side"><p class="lead">از انتخاب محصول تا بعد از تحویل، کنار شما هستیم.</p></div>
 		</div>
 		<div class="principles">
-			<div class="principle"><b>۱۰</b><h4>ماده، حداکثر</h4><p>آن‌قدر کوتاه که در ده ثانیه خوانده شود و هر واکنشی را بشود ردیابی کرد.</p></div>
-			<div class="principle"><b>٪</b><h4>سهم‌ها روی برچسب</h4><p>هر ماده با درصدش، به ترتیب مقدار.</p></div>
-			<div class="principle"><b>۰</b><h4>عطر افزوده</h4><p>نه عطر، نه ترکیب پنهان. فقط یک روغن ۰٫۴٪ اسطوخودوس دارد و همین را می‌گوید.</p></div>
-			<div class="principle"><b>۲</b><h4>روز، از مزرعه تا بطری</h4><p>گیاهان چند قدم آن‌طرف‌تر از آزمایشگاه رشد می‌کنند و تازه پر می‌شوند.</p></div>
+			<div class="principle"><b>۰۱</b><h4>معرفی کامل محصول</h4><p>ترکیبات، حجم و روش مصرف در صفحه‌ی هر محصول نوشته شده است.</p></div>
+			<div class="principle"><b>۰۲</b><h4>انتخاب متناسب با پوست</h4><p>حساسیت‌هایتان را وارد کنید تا محصولات ناسازگار مشخص شوند.</p></div>
+			<div class="principle"><b>۰۳</b><h4>بازگشت تا ۳۰ روز</h4><p>اگر محصول مناسبتان نبود، تا ۳۰ روز فرصت بازگشت دارید.</p></div>
+			<div class="principle"><b>۰۴</b><h4>پشتیبانی پاسخ‌گو</h4><p>به پیام‌های شما ظرف یک روز کاری جواب می‌دهیم.</p></div>
 		</div>
 	</div>
 </section>
@@ -44,18 +45,18 @@ $gg_note_url = $gg_note ? get_permalink( $gg_note ) : gg_url( 'journal' );
 		<div class="gh">
 			<div class="txt">
 				<div>
-					<p class="label mono">گلخانه <i></i></p>
-					<h2 class="h2"><span class="it">امروز</span> صبح چیده، تا ظهر در بطری.</h2>
-					<p class="lead">سنتلا، جو دوسر و آلوئه‌ورا در یک گلخانه‌ی شیشه‌ای، چند قدم آن‌طرف‌تر از آزمایشگاه ما رشد می‌کنند؛ پس گیاهی که در بطری می‌رود نه راه زیادی می‌رود و نه مدت زیادی منتظر می‌ماند.</p>
+					<p class="label mono">مراقبت طبیعی <i></i></p>
+					<h2 class="h2">زیبایی با الهام از <span class="it">طبیعت</span></h2>
+					<p class="lead">بخشی از محصولات مراقبت پوست گلگون بر پایه‌ی گیاهانی مثل سنتلا، آلوئه‌ورا و جو دوسر است؛ گیاهانی که برای آرامش و رطوبت پوست شناخته می‌شوند.</p>
 				</div>
 				<div class="gh-stats">
-					<div><b>&lt;۲<small>روز</small></b><span>از برداشت تا بطری پر</span></div>
-					<div><b>۱<small>محل</small></b><span>برای کشت، ترکیب و پر کردن</span></div>
-					<div><b>۰</b><span>سم شیمیایی، هرگز</span></div>
+					<div><b>سنتلا</b><span>آرام‌کننده‌ی پوست حساس</span></div>
+					<div><b>آلوئه‌ورا</b><span>آبرسانی سبک و خنک</span></div>
+					<div><b>جو دوسر</b><span>نرمی پوست خشک</span></div>
 				</div>
 				<a class="link" href="<?php echo esc_url( $gg_note_url ); ?>"><span>بیشتر بخوانید</span><span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span></a>
 			</div>
-			<div class="pic"><img src="<?php echo esc_url( gg_img( 'greenhouse.jpg' ) ); ?>" alt="گلخانه‌ای کوچک و شیشه‌ای روی جزیره‌ای شناور از خزه و برگ‌های سنتلا"></div>
+			<div class="pic"><img src="<?php echo esc_url( gg_img( 'greenhouse.jpg' ) ); ?>" alt="گیاهان دارویی و برگ سنتلا"></div>
 		</div>
 	</div>
 </section>
@@ -65,15 +66,15 @@ $gg_note_url = $gg_note ? get_permalink( $gg_note ) : gg_url( 'journal' );
 		<div class="story">
 			<figure class="ph" style="margin:0"><img src="<?php echo esc_url( gg_img( 'woman-dropper.jpg' ) ); ?>" alt="زنی که قطره‌چکان شیشه‌ای در دست دارد" loading="lazy"></figure>
 			<div>
-				<p class="label mono">یک فرمول چطور ساخته می‌شود <i></i></p>
-				<h2 class="h2">هر خط باید جایش را <span class="it">به دست</span> بیاورد.</h2>
-				<p class="lead" style="margin-top:24px">هر فرمول تازه با کاری که باید انجام دهد شروع می‌شود، نه با فهرستی از عصاره‌های پرطرفدار. مواد را یکی‌یکی اضافه می‌کنیم و هر نسخه را روی داوطلبانی با پوست واکنش‌پذیر امتحان می‌کنیم. اگر حذف یک خط تفاوتی ایجاد نکند که آن‌ها حس کنند، آن خط حذف می‌شود.</p>
+				<p class="label mono">راهنمای خرید <i></i></p>
+				<h2 class="h2">خرید از گلگون، <span class="it">قدم به قدم</span></h2>
+				<p class="lead" style="margin-top:24px">خرید از گلگون ساده است. محصول را انتخاب کنید، نشانی را بنویسید و روش پرداخت را مشخص کنید؛ بقیه‌ی کار با ماست.</p>
 				<div class="timeline" style="margin-top:40px">
-					<div><small class="mono">هفته‌ی ۱</small><h4>هدف</h4><p>یک کار، یک نوع پوست.</p></div>
-					<div><small class="mono">هفته‌های ۲ تا ۸</small><h4>نسخه‌ها</h4><p>هر بار یک ماده.</p></div>
-					<div><small class="mono">هفته‌های ۹ تا ۱۲</small><h4>داوطلبان</h4><p>اول پوست‌های واکنش‌پذیر.</p></div>
-					<div><small class="mono">هفته‌ی ۱۳</small><h4>حذف</h4><p>آنچه حس نمی‌شود، کنار می‌رود.</p></div>
-					<div><small class="mono">هفته‌ی ۱۴</small><h4>برچسب</h4><p>سهم همه‌ی مواد چاپ می‌شود.</p></div>
+					<div><small class="mono">قدم ۱</small><h4>انتخاب</h4><p>محصول را پیدا کنید.</p></div>
+					<div><small class="mono">قدم ۲</small><h4>سبد خرید</h4><p>تعداد را مشخص کنید.</p></div>
+					<div><small class="mono">قدم ۳</small><h4>نشانی</h4><p>محل تحویل را بنویسید.</p></div>
+					<div><small class="mono">قدم ۴</small><h4>پرداخت</h4><p>کارت‌به‌کارت یا در محل.</p></div>
+					<div><small class="mono">قدم ۵</small><h4>تحویل</h4><p>سفارش به دستتان می‌رسد.</p></div>
 				</div>
 			</div>
 		</div>
@@ -83,9 +84,9 @@ $gg_note_url = $gg_note ? get_permalink( $gg_note ) : gg_url( 'journal' );
 <section class="sec-tight">
 	<div class="wrap">
 		<div class="glossary set-panel blush-diag">
-			<div><p class="label mono">خودتان ببینید <i></i></p><h2 class="h2">برچسب را <span class="it">پیش</span> از خرید بخوانید.</h2></div>
+			<div><p class="label mono">شروع خرید <i></i></p><h2 class="h2">محصول <span class="it">مناسب خودتان</span> را پیدا کنید.</h2></div>
 			<div class="banner-side">
-				<p class="lead">در صفحه‌ی هر محصول، فهرست کامل ترکیبات و مقدار هر کدام را می‌بینید.</p>
+				<p class="lead">محصولات آرایشی، مراقبتی و بهداشتی گلگون را ببینید و سفارش بدهید.</p>
 				<a class="btn green" href="<?php echo esc_url( gg_url( 'shop' ) ); ?>">مشاهده محصولات<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span></a>
 			</div>
 		</div>

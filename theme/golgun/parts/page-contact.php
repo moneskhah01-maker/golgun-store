@@ -28,7 +28,7 @@ $gg_sent = isset( $_GET['sent'] ) ? sanitize_key( wp_unslash( $_GET['sent'] ) ) 
 					<label class="input"><span>نام</span><input name="name" required autocomplete="name"></label>
 					<label class="input"><span>ایمیل</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
 					<label class="input"><span>موضوع</span>
-						<select name="topic"><option>ترکیبات یک محصول</option><option>سفارش من</option><option>واکنش پوستی</option><option>بازگشت کالا</option><option>رسانه یا خرید عمده</option></select>
+						<select name="topic"><option>سؤال درباره‌ی محصول</option><option>پیگیری سفارش</option><option>بازگشت کالا</option><option>حساسیت پوستی</option><option>همکاری و خرید عمده</option></select>
 					</label>
 					<label class="input"><span>شماره سفارش، اگر دارید</span><input name="order" inputmode="numeric" dir="ltr"></label>
 					<label class="input w2"><span>پیام</span><textarea name="message" required></textarea></label>
@@ -37,9 +37,9 @@ $gg_sent = isset( $_GET['sent'] ) ? sanitize_key( wp_unslash( $_GET['sent'] ) ) 
 			</form>
 
 			<div class="info-cards">
-				<div class="info-card blush-diag"><span class="mono">سریع‌ترین راه</span><b><a href="<?php echo esc_url( 'mailto:info@golgun.com' ); ?>" dir="ltr">info@golgun.com</a></b><p>تیم آزمایشگاه، دوشنبه تا جمعه پاسخ می‌دهد.</p></div>
-				<div class="info-card"><span class="mono">واکنش به یک محصول</span><b>مصرفش را قطع کنید و به ما بنویسید</b><p>شماره‌ی سری ساخت را هم بنویسید. با ده خط یا کمتر، معمولاً می‌توانیم بگوییم کدام ماده بوده است.</p></div>
-				<div class="info-card"><span class="mono">ساعت کاری</span><b>دوشنبه تا جمعه، ۹:۰۰ تا ۱۷:۰۰ (CET)</b><p>سفارش‌های آخر هفته دوشنبه ارسال می‌شوند.</p></div>
+				<div class="info-card blush-diag"><span class="mono">ایمیل پشتیبانی</span><b><a href="<?php echo esc_url( 'mailto:info@golgun.com' ); ?>" dir="ltr">info@golgun.com</a></b><p>برای پیگیری سفارش، شماره‌ی سفارش را هم بنویسید.</p></div>
+				<div class="info-card"><span class="mono">حساسیت به محصول</span><b>استفاده را قطع کنید و به ما خبر بدهید</b><p>نام محصول و شماره‌ی سفارش را بنویسید تا راهنمایی‌تان کنیم.</p></div>
+				<div class="info-card"><span class="mono">زمان پاسخ‌گویی</span><b>ظرف یک روز کاری</b><p>پاسخ پیامتان را به ایمیلی که وارد کرده‌اید می‌فرستیم.</p></div>
 				<figure class="ph" style="margin:0;aspect-ratio:16/10"><img src="<?php echo esc_url( gg_img( 'sphere.jpg' ) ); ?>" alt="کره‌ای از کرم روی سطحی نرم" loading="lazy"></figure>
 			</div>
 		</div>

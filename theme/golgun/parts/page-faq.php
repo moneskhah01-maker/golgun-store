@@ -1,81 +1,78 @@
 <?php
-/** FAQ — design's faq.html (main content only). Group ids are link targets: keep them. */
+/** FAQ. Group ids are link targets from the footer and the journal: keep them. */
 defined( 'ABSPATH' ) || exit;
-$gg_note     = get_page_by_path( 'why-ten-ingredients', OBJECT, 'post' );
-$gg_note_url = $gg_note ? get_permalink( $gg_note ) : gg_url( 'journal' );
+$gg_patch = get_page_by_path( 'patch-testing-done-properly', OBJECT, 'post' );
+$gg_u     = function ( $url, $text ) { return '<a class="u" href="' . esc_url( $url ) . '">' . esc_html( $text ) . '</a>'; };
+$gg_test  = $gg_patch ? ' روش درست این کار را در ' . $gg_u( get_permalink( $gg_patch ), 'راهنمای تست پوستی' ) . ' بخوانید.' : '';
+$gg_faq   = array(
+	'ordering'    => array( 'سفارش و پرداخت', 'ثبت سفارش، روش‌های پرداخت و تغییر سفارش', array(
+		array( 'چطور سفارش بدهم؟', 'محصول را به سبد خرید اضافه کنید، نشانی و شماره‌ی تماستان را بنویسید و روش پرداخت را انتخاب کنید. بعد از ثبت، شماره‌ی سفارش به شما نشان داده می‌شود.' ),
+		array( 'چه روش‌های پرداختی دارید؟', 'کارت‌به‌کارت و پرداخت هنگام تحویل. درگاه پرداخت آنلاین به‌زودی اضافه می‌شود.' ),
+		array( 'می‌توانم سفارشم را تغییر بدهم یا لغو کنم؟', 'بله، تا دو ساعت بعد از ثبت سفارش. شماره‌ی سفارش را برای پشتیبانی بفرستید. بعد از آن، سفارش معمولاً بسته‌بندی شده است.' ),
+		array( 'برای اولین خرید تخفیف دارید؟', 'بله. با عضویت در خبرنامه، ۱۰٪ تخفیف برای اولین خریدتان می‌گیرید.' ),
+	) ),
+	'shipping'    => array( 'ارسال و بازگشت کالا', 'هزینه و زمان ارسال، و شرایط پس‌دادن کالا', array(
+		array( 'هزینه و زمان ارسال چقدر است؟', 'ارسال عادی ۳ تا ۵ روز کاری طول می‌کشد و هزینه‌اش ' . gg_amount( 4.9 ) . ' است. برای خریدهای ' . gg_amount( 60 ) . ' به بالا، ارسال رایگان است. ارسال سریع روز بعد، برای سفارش‌های پیش از ساعت ۱۴، ' . gg_amount( 9 ) . ' هزینه دارد.' ),
+		array( 'به کدام شهرها ارسال می‌کنید؟', 'به همه‌ی شهرهای ایران.' ),
+		array( 'شرایط بازگشت کالا چیست؟', 'تا ۳۰ روز بعد از تحویل می‌توانید کالا را برگردانید، حتی اگر باز شده باشد. شماره‌ی سفارش و علت بازگشت را برای پشتیبانی بفرستید تا مبلغ به شما برگردانده شود.' ),
+		array( 'اگر کالا آسیب دیده یا اشتباه رسیده باشد چه کنم؟', 'از کالا و بسته‌بندی عکس بگیرید و همراه شماره‌ی سفارش برای پشتیبانی بفرستید تا پیگیری کنیم.' ),
+	) ),
+	'ingredients' => array( 'محصولات و ترکیبات', 'انتخاب محصول مناسب و خواندن ترکیبات آن', array(
+		array( 'ترکیبات هر محصول را کجا ببینم؟', 'در صفحه‌ی همان محصول. نام فارسی و لاتین ترکیبات محصولات مراقبت پوست، همراه با درصدشان نوشته شده است.' ),
+		array( 'از کجا بفهمم محصولی برای پوست من مناسب است؟', 'در فروشگاه، نیاز پوستتان را انتخاب کنید. اگر به ترکیبی حساسیت دارید، آن را هم بنویسید. پیش از استفاده، محصول را چند روز روی یک نقطه‌ی کوچک امتحان کنید.' . $gg_test ),
+		array( 'محصولات مراقبت پوست عطر دارند؟', 'نه، جز روغن آرامش دشت که ۰٫۴٪ روغن اسطوخودوس دارد.' ),
+		array( 'محصولات روی حیوانات آزمایش می‌شوند؟', 'محصولات مراقبت پوست گلگون و ترکیباتشان روی حیوانات آزمایش نمی‌شوند.' ),
+	) ),
+	'avoid'       => array( 'حساسیت‌های پوستی', 'پیداکردن محصولات سازگار با پوست حساس', array(
+		array( 'ثبت حساسیت‌ها چطور کار می‌کند؟', 'در فروشگاه، نام ترکیبی را که به آن حساسیت دارید بنویسید. محصولاتی که آن ترکیب را دارند برای شما مشخص می‌شوند.' . ' ' . $gg_u( gg_url( 'shop' ) . '#filters', 'ثبت حساسیت' ) ),
+		array( 'این اطلاعات کجا ذخیره می‌شود؟', 'فقط در مرورگر خودتان. اگر کوکی‌های مرورگر را پاک کنید، این فهرست هم پاک می‌شود.' ),
+		array( 'اگر محصولی به پوستم نساخت چه کنم؟', 'استفاده را قطع کنید، پوست را با آب بشویید و به پشتیبانی خبر بدهید. اگر ورم شدید، تاول یا تنگی نفس داشتید، فوراً به پزشک مراجعه کنید.' ),
+	) ),
+	'privacy'     => array( 'حساب کاربری و حریم خصوصی', 'اطلاعات شما و شیوه‌ی نگهداری آن', array(
+		array( 'اطلاعات من را با کسی به اشتراک می‌گذارید؟', 'اطلاعات شما فقط برای ثبت، ارسال و پیگیری سفارش استفاده می‌شود و فروخته نمی‌شود.' ),
+		array( 'چطور حساب کاربری‌ام را حذف کنم؟', 'به پشتیبانی پیام بدهید. اطلاعات شما ظرف ۳۰ روز پاک می‌شود، به‌جز سوابق سفارش که برای مالیات باید نگه داریم.' ),
+	) ),
+	'terms'       => array( 'قوانین خرید', 'خلاصه‌ی شرایط خرید از گلگون', array(
+		array( 'قوانین خرید در یک نگاه', 'تا دو ساعت بعد از ثبت می‌توانید سفارش را تغییر بدهید یا لغو کنید. تا ۳۰ روز بعد از تحویل می‌توانید کالا را برگردانید. هر زمان بخواهید می‌توانید حذف اطلاعاتتان را درخواست کنید.' ),
+	) ),
+);
 ?>
 <section class="page-head">
 	<div class="wrap">
 		<?php gg_crumbs( array( array( 'خانه', gg_url( 'home' ) ), array( 'پرسش‌ها', null ) ) ); ?>
 		<div class="head">
 			<h1 class="h1">پرسش‌های <span class="it">متداول</span></h1>
-			<div class="side"><p class="lead">اگر پاسخ سؤالتان را پیدا نکردید، با پشتیبانی گلگون تماس بگیرید.</p></div>
+			<div class="side"><p class="lead">پاسخ سؤال‌های رایج درباره‌ی خرید، ارسال، بازگشت کالا و انتخاب محصول.</p></div>
 		</div>
+		<label class="faq-search"><?php echo gg_icon( 'search' ); // phpcs:ignore ?><input id="faq-search" type="search" placeholder="سؤالتان را جست‌وجو کنید، مثلاً «ارسال»" aria-label="جست‌وجو در پرسش‌ها" autocomplete="off"></label>
+		<nav class="faq-jump" aria-label="موضوع پرسش‌ها">
+			<?php foreach ( $gg_faq as $gg_id => $gg_g ) : ?><a href="#<?php echo esc_attr( $gg_id ); ?>"><?php echo esc_html( $gg_g[0] ); ?></a><?php endforeach; ?>
+		</nav>
 	</div>
 </section>
 
 <section class="sec-tight">
 	<div class="wrap">
-		<div class="faq-grid">
-			<nav class="faq-nav" aria-label="موضوع پرسش‌ها">
-				<a href="#ordering">سفارش</a>
-				<a href="#shipping">ارسال و بازگشت</a>
-				<a href="#ingredients">ترکیبات</a>
-				<a href="#avoid">فهرست پرهیز شما</a>
-				<a href="#privacy">حساب کاربری و حریم خصوصی</a>
-				<a href="#terms">شرایط</a>
-			</nav>
-
-			<div>
-				<label class="faq-search"><svg class="a" viewBox="0 0 16 16" style="color:var(--ink-3)"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><input id="faq-search" placeholder="جست‌وجو در پرسش‌ها، مثلاً بازگشت" aria-label="جست‌وجو در پرسش‌ها"></label>
-
-				<div class="faq-group" id="ordering">
-					<h3>سفارش</h3>
-					<details class="qa" open><summary>چه روش‌های پرداختی دارید؟</summary><div class="ans">کارت‌به‌کارت و پرداخت در محل؛ درگاه آنلاین به‌زودی.</div></details>
-					<details class="qa"><summary>می‌توانم بعد از پرداخت سفارشم را تغییر دهم؟</summary><div class="ans">بله، تا دو ساعت. به ایمیل تأیید سفارش پاسخ دهید تا اندازه را عوض کنیم، محصولی اضافه کنیم یا سفارش را لغو کنیم. بعد از آن، سفارش معمولاً بسته‌بندی شده است.</div></details>
-					<details class="qa"><summary>برای اولین سفارش تخفیف دارید؟</summary><div class="ans">در نامه ماهانه عضو شوید تا ۱۰٪ تخفیف برای اولین سفارشتان بگیرید.</div></details>
-				</div>
-
-				<div class="faq-group" id="shipping">
-					<h3>ارسال و بازگشت</h3>
-					<details class="qa"><summary>هزینه‌ی ارسال چقدر است؟</summary><div class="ans">ارسال عادی در ۳ تا ۵ روز کاری &#8294;€4.90&#8297; است و برای سفارش‌های از &#8294;€60&#8297; به بالا رایگان. ارسال سریع روز بعد، برای سفارش‌های پیش از ساعت ۱۴، &#8294;€9&#8297; است.</div></details>
-					<details class="qa"><summary>به کجا ارسال می‌کنید؟</summary><div class="ans">ارسال به سراسر ایران. بسته‌ها را در کاغذ قابل استفاده‌ی دوباره و بدون پرکننده‌ی پلاستیکی می‌پیچیم.</div></details>
-					<details class="qa"><summary>محصول باز شده را هم می‌شود برگرداند؟</summary><div class="ans">بله. اگر فرمولی به پوستتان نساخت، تا ۳۰ روز، باز شده یا نشده، آن را برگردانید تا کل مبلغ را پس بدهیم. بگویید چه پیش آمد تا فرمولی پیشنهاد کنیم که مناسب‌تان باشد.</div></details>
-				</div>
-
-				<div class="faq-group" id="ingredients">
-					<h3>ترکیبات</h3>
-					<details class="qa"><summary>چرا ده ماده یا کمتر؟</summary><div class="ans">هر ماده احتمال کوچکی برای واکنش است. فهرست کوتاه کمک می‌کند بدانید چه چیزی روی پوستتان است و اگر مشکلی پیش آمد، مقصر را پیدا کنید. <a class="u" href="<?php echo esc_url( $gg_note_url ); ?>">یادداشت کامل را بخوانید</a>.</div></details>
-					<details class="qa"><summary>درصدها دقیق‌اند؟</summary><div class="ans">بالای ۱٪ به نزدیک‌ترین عدد صحیح و زیر ۱٪ تا یک رقم اعشار گرد می‌شوند. ترتیب مواد روی برچسب، ترتیب مقدارشان در بطری است.</div></details>
-					<details class="qa"><summary>محصولی بو دارد؟</summary><div class="ans">فقط روغن آرامش دشت، که ۰٫۴٪ روغن اسطوخودوس دارد. این روی جلد بطری نوشته شده و اگر اسطوخودوس در فهرست پرهیز شما باشد، در فروشگاه علامت می‌خورد.</div></details>
-					<details class="qa"><summary>فرمول‌ها روی حیوانات آزمایش می‌شوند؟</summary><div class="ans">نه. نه فرمول‌ها و نه هیچ‌کدام از مواد آن‌ها.</div></details>
-				</div>
-
-				<div class="faq-group" id="avoid">
-					<h3>فهرست پرهیز شما</h3>
-					<details class="qa"><summary>فهرست پرهیز چطور کار می‌کند؟</summary><div class="ans">موادی را که پوستتان به آن‌ها واکنش نشان می‌دهد با کلمه‌های روزمره اضافه کنید. ما هر کدام را با همه‌ی نام‌هایی که ممکن است روی برچسب پشتشان پنهان شود تطبیق می‌دهیم و هر فرمولی را که آن را دارد، در کل فروشگاه علامت می‌زنیم.</div></details>
-					<details class="qa"><summary>فهرستم کجا ذخیره می‌شود؟</summary><div class="ans">تا وقتی حساب کاربری نسازید، در همین مرورگر. با حساب کاربری، در همه‌ی دستگاه‌هایتان همراهتان است. <a class="u" href="<?php echo esc_url( gg_url( 'account' ) ); ?>">مدیریت فهرست</a>.</div></details>
-				</div>
-
-				<div class="faq-group" id="privacy">
-					<h3>حساب کاربری و حریم خصوصی</h3>
-					<details class="qa"><summary>با فهرست پرهیز من چه می‌کنید؟</summary><div class="ans">فقط برای فیلتر کردن فروشگاه و نامه ماهانه برای شما از آن استفاده می‌کنیم. هرگز فروخته یا با کسی به اشتراک گذاشته نمی‌شود و هر وقت بخواهید می‌توانید از حساب کاربری‌تان پاکش کنید.</div></details>
-					<details class="qa"><summary>چطور حساب کاربری‌ام را حذف کنم؟</summary><div class="ans">از صفحه‌ی حساب کاربری، یا با نوشتن به ما. داده‌های شما ظرف ۳۰ روز پاک می‌شود، به جز سوابق سفارش که برای مالیات باید نگه داریم.</div></details>
-				</div>
-
-				<div class="faq-group" id="terms">
-					<h3>شرایط</h3>
-					<details class="qa"><summary>شرایط خرید در یک نگاه چیست؟</summary><div class="ans">سفارش را تا دو ساعت پس از پرداخت می‌توانید تغییر دهید یا لغو کنید، هر فرمول را تا ۳۰ روز، باز شده یا نشده، برگردانید و هر وقت خواستید حذف داده‌هایتان را بخواهید. برای هر پرسش دیگری <a class="u" href="<?php echo esc_url( gg_url( 'contact' ) ); ?>">به ما بنویسید</a>.</div></details>
-				</div>
-
-				<div class="help gh-green">
-					<div>
-						<p class="mono" style="margin:0 0 10px;color:#AFC3A5">پاسخ سؤالتان را پیدا نکردید؟</p>
-						<h3>با <span class="it">پشتیبانی</span> تماس بگیرید.</h3>
-					</div>
-					<a class="btn" href="<?php echo esc_url( gg_url( 'contact' ) ); ?>" style="background:#fff;color:var(--ink)">تماس با پشتیبانی<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span></a>
+		<div class="faq" data-faq>
+			<?php foreach ( $gg_faq as $gg_id => $gg_g ) : ?>
+			<div class="faq-group" id="<?php echo esc_attr( $gg_id ); ?>">
+				<div class="faq-h"><h2><?php echo esc_html( $gg_g[0] ); ?></h2><p><?php echo esc_html( $gg_g[1] ); ?></p></div>
+				<div class="faq-l">
+					<?php foreach ( $gg_g[2] as $gg_n => $gg_q ) : ?>
+					<details class="qa"<?php echo 'ordering' === $gg_id && 0 === $gg_n ? ' open' : ''; ?>><summary><?php echo esc_html( $gg_q[0] ); ?></summary><div class="ans"><?php echo wp_kses( $gg_q[1], array( 'a' => array( 'href' => true, 'class' => true ), 'bdi' => array() ) ); ?></div></details>
+					<?php endforeach; ?>
 				</div>
 			</div>
+			<?php endforeach; ?>
+			<p class="faq-none" role="status" hidden>پرسشی با این عبارت پیدا نشد. عبارت دیگری را امتحان کنید یا با پشتیبانی تماس بگیرید.</p>
+		</div>
+
+		<div class="help gh-green">
+			<div>
+				<p class="mono">پاسخ سؤالتان را پیدا نکردید؟</p>
+				<h2>با <span class="it">پشتیبانی</span> تماس بگیرید.</h2>
+			</div>
+			<a class="btn" href="<?php echo esc_url( gg_url( 'contact' ) ); ?>">تماس با پشتیبانی<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore ?></span></a>
 		</div>
 	</div>
 </section>

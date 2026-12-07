@@ -28,7 +28,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_script( 'golgun-catalog', get_theme_file_uri( 'assets/js/catalog.js' ), array(), GG_VER, true );
 	wp_localize_script( 'golgun', 'GG', array(
 		'avoidKey' => 'golgun_avoid',
-		'defaults' => array( 'اسطوخودوس', 'الکل' ),
+		'defaults' => array(),
 	) );
 } );
 

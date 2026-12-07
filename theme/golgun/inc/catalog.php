@@ -174,6 +174,10 @@ add_action( 'woocommerce_product_query', function ( $q ) {
 		$mq[] = array( 'key' => '_gg_concerns', 'value' => '"' . $c . '"', 'compare' => 'LIKE' );
 		$q->set( 'meta_query', $mq );
 	}
+	if ( ! empty( $_GET['sale'] ) ) { // phpcs:ignore
+		$ids = wc_get_product_ids_on_sale();
+		$q->set( 'post__in', $ids ? array_merge( (array) $q->get( 'post__in' ), $ids ) : array( 0 ) );
+	}
 } );
 
 /** An empty category stays out of search results until it has a product. */

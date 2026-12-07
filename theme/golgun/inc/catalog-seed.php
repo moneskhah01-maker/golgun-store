@@ -305,3 +305,125 @@ add_action( 'admin_init', function () {
 		}
 	}
 } );
+
+/** Site tagline, two product texts and one category text that still spoke as a maker, not a shop (2026-12-07). Only untouched ones change. */
+add_action( 'admin_init', function () {
+	if ( wp_doing_ajax() || get_option( 'gg_shop_words' ) || ! current_user_can( 'manage_options' ) || ! function_exists( 'wc_get_product' ) ) {
+		return;
+	}
+	update_option( 'gg_shop_words', 1 );
+	gg_shop_words_apply();
+}, 30 );
+
+function gg_shop_words_apply() {
+	if ( 'مراقبت پوست گیاهی با فهرست کامل مواد' === get_option( 'blogdescription' ) ) {
+		update_option( 'blogdescription', 'فروشگاه اینترنتی لوازم آرایشی و بهداشتی' );
+	}
+	$words = array(
+		'discovery-set'  => array( 'سه نمونه‌ی ۵ میلی‌لیتری مطابق فهرست پرهیز شما. دو هفته آزمایش پیش از خرید سایز کامل.', 'سه نمونه‌ی ۵ میلی‌لیتری از محصولات مراقبت پوست؛ برای دو هفته استفاده، پیش از خرید سایز کامل.' ),
+		'moss-barrier-cream' => array( 'کرمی غنی اما زودجذب که سد پوستی فشرده را با اسکوالان، جو دوسر و سرامید بازسازی می‌کند.', 'کرمی مغذی و زودجذب که با اسکوالان، جو دوسر و سرامید به تقویت سد پوستی کمک می‌کند.' ),
+		'field-calm-oil' => array( 'روغن سبک صورت با سنتلای رشدیافته در گلخانه‌ی ما. قرمزی را آرام می‌کند و لکه‌های خشک را نرم می‌کند.', 'روغن سبک صورت با عصاره‌ی سنتلا؛ قرمزی را آرام و لکه‌های خشک را نرم می‌کند.' ),
+	);
+	foreach ( $words as $slug => $x ) {
+		$p = get_page_by_path( $slug, OBJECT, 'product' );
+		if ( ! $p ) {
+			continue;
+		}
+		$new = array();
+		if ( trim( $p->post_excerpt ) === $x[0] ) {
+			$new['post_excerpt'] = $x[1];
+		}
+		if ( trim( wp_strip_all_tags( $p->post_content ) ) === $x[0] ) {
+			$new['post_content'] = $x[1];
+		}
+		if ( $new ) {
+			wp_update_post( wp_slash( $new + array( 'ID' => $p->ID ) ) );
+		}
+	}
+	$roles = array(
+		'پایه‌ی فرمول'                => 'پایه‌ی آبی محصول',
+		'خنک‌کننده‌ی قرمزی قابل‌مشاهده' => 'خنک‌کردن پوست و کاهش قرمزی',
+		'تسکین سد پوستی سفت‌شده'      => 'آرام‌کردن پوست خشک و کشیده',
+		'نرم‌کردن لکه‌های خشک'        => 'نرم‌کردن نواحی خشک پوست',
+		'کشاندن آب به پوست'          => 'جذب و حفظ رطوبت پوست',
+	);
+	foreach ( get_posts( array( 'post_type' => 'product', 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids', 'meta_key' => '_gg_ingredients' ) ) as $id ) { // phpcs:ignore
+		$rows = gg_ingredients( $id );
+		$old  = $rows;
+		foreach ( $rows as $i => $r ) {
+			if ( isset( $r['role'], $roles[ trim( $r['role'] ) ] ) ) {
+				$rows[ $i ]['role'] = $roles[ trim( $r['role'] ) ];
+			}
+		}
+		if ( $rows !== $old ) {
+			update_post_meta( $id, '_gg_ingredients', $rows );
+		}
+	}
+	$t = get_term_by( 'slug', 'face-care', 'product_cat' );
+	if ( $t && false !== strpos( $t->description, 'فهرست پرهیز' ) ) {
+		wp_update_term( $t->term_id, 'product_cat', array( 'description' => 'پاک‌کننده، سرم، کرم و روغن صورت؛ برای پاک‌سازی، آبرسانی و نرمی پوست.' ) );
+	}
+}
+
+/**
+ * Euro → Toman, once (owner, 2026-12-07): one fixed rate for every product, and 20% off three of them.
+ * The euro prices are kept in the option gg_price_eur, so it can be undone.
+ */
+function gg_toman_apply( $rate, $discount = true ) {
+	if ( 'EUR' !== get_option( 'woocommerce_currency' ) ) {
+		return array( 'not euro' );
+	}
+	$off  = array( 'still-water-serum', 'centella-water-gel', 'cucumber-cooling-mist' );
+	$keep = array();
+	$log  = array();
+	foreach ( wc_get_products( array( 'limit' => -1, 'type' => 'simple', 'status' => array( 'publish', 'draft', 'private', 'pending' ) ) ) as $p ) {
+		$reg = (float) $p->get_regular_price();
+		if ( $reg <= 0 ) {
+			continue;
+		}
+		$keep[ $p->get_id() ] = array( $p->get_regular_price(), $p->get_sale_price() );
+		$new                  = round( $reg * $rate, -3 );
+		$sale                 = '' !== $p->get_sale_price() ? round( (float) $p->get_sale_price() * $rate, -3 ) : '';
+		if ( $discount && in_array( $p->get_slug(), $off, true ) ) {
+			$sale = round( $new * .8, -3 );
+		}
+		$p->set_regular_price( (string) $new );
+		$p->set_sale_price( '' === $sale ? '' : (string) $sale );
+		$p->save();
+		$log[] = $p->get_slug() . ' ' . $new . ( '' === $sale ? '' : ' -> ' . $sale );
+	}
+	update_option( 'gg_price_eur', $keep, false );
+	update_option( 'gg_eur_rate', $rate );
+	update_option( 'woocommerce_currency', 'IRT' );
+	update_option( 'woocommerce_currency_pos', 'right_space' );
+	update_option( 'woocommerce_price_num_decimals', '0' );
+	update_option( 'woocommerce_price_thousand_sep', '٬' );
+	wc_delete_product_transients();
+	delete_transient( 'wc_products_onsale' );
+	return $log;
+}
+/* Never by itself: the owner enters the rate and presses the button in the dashboard. */
+add_action( 'admin_notices', function () {
+	if ( ! current_user_can( 'manage_woocommerce' ) || 'EUR' !== get_option( 'woocommerce_currency' ) ) {
+		return;
+	}
+	?>
+	<div class="notice notice-warning"><form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="padding:10px 0" onsubmit="return confirm('قیمت همه‌ی محصولات به تومان تبدیل می‌شود. ادامه می‌دهید؟')">
+		<input type="hidden" name="action" value="gg_toman"><?php wp_nonce_field( 'gg_toman' ); ?>
+		<p style="margin:0 0 8px"><b>تبدیل قیمت‌های فروشگاه از یورو به تومان</b> — نرخ هر یورو را وارد کنید؛ همه‌ی قیمت‌ها با همین نرخ حساب و به هزار تومان گرد می‌شوند.</p>
+		<label>نرخ هر یورو (تومان): <input type="number" name="rate" min="1000" step="100" required placeholder="320000" style="width:130px"></label>
+		<label style="margin:0 14px"><input type="checkbox" name="off" value="1" checked> ۲۰٪ تخفیف روی سرم آب آرام، ژل آبرسان سنتلا و میست خنک خیار</label>
+		<button class="button button-primary">تبدیل به تومان</button>
+	</form></div>
+	<?php
+} );
+add_action( 'admin_post_gg_toman', function () {
+	check_admin_referer( 'gg_toman' );
+	$rate = isset( $_POST['rate'] ) ? (float) $_POST['rate'] : 0;
+	if ( ! current_user_can( 'manage_woocommerce' ) || $rate < 1000 ) {
+		wp_die( 'نرخ واردشده درست نیست.' );
+	}
+	update_option( 'gg_toman_log', gg_toman_apply( $rate, ! empty( $_POST['off'] ) ), false );
+	wp_safe_redirect( admin_url( 'edit.php?post_type=product' ) );
+	exit;
+} );

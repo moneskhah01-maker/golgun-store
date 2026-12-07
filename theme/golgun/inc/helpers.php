@@ -86,11 +86,24 @@ function gg_icon( $name ) {
 	return isset( $icons[ $name ] ) ? $icons[ $name ] : '';
 }
 
-/** Price as the design writes it: €38, €46.90. */
+/** A price in the store's currency, Persian digits: ۱۲٬۱۶۰٬۰۰۰ تومان (or €۳۸ while the store is still in euro). */
 function gg_money( $n ) {
+	if ( gg_is_toman() ) {
+		return gg_fa_digits( number_format( (float) $n, 0, '', '٬' ) ) . ' تومان';
+	}
 	$n = round( (float) $n, 2 );
 	$s = ( floor( $n ) == $n ) ? (string) (int) $n : number_format( $n, 2, '.', '' );
-	return '€' . $s;
+	return '€' . gg_fa_digits( str_replace( '.', '٫', $s ) );
+}
+
+function gg_is_toman() {
+	return function_exists( 'get_woocommerce_currency' ) && 'IRT' === get_woocommerce_currency();
+}
+
+/** An amount written in the texts (shipping, free-shipping limit), kept in euro and shown in the store's currency. */
+function gg_amount( $eur ) {
+	$rate = (float) get_option( 'gg_eur_rate', 320000 );
+	return '<bdi>' . esc_html( gg_money( gg_is_toman() ? round( $eur * $rate, -3 ) : $eur ) ) . '</bdi>';
 }
 
 /** Persian digits for numbers printed in plain text. */
@@ -127,3 +140,19 @@ function gg_crumbs( $trail ) {
 	}
 	echo '<p class="crumbs mono">' . implode( ' / ', $out ) . '</p>';
 }
+
+/** The uploaded original behind a resized picture (…-600x800.jpg → ….jpg), when it still exists. */
+function gg_full_image( $url ) {
+	$full = preg_replace( '/-\d+x\d+(?=\.(?:jpe?g|png|webp|avif)$)/i', '', (string) $url );
+	if ( $full === $url ) {
+		return $url;
+	}
+	$up = wp_get_upload_dir();
+	return 0 === strpos( $full, $up['baseurl'] ) && is_readable( $up['basedir'] . substr( $full, strlen( $up['baseurl'] ) ) ) ? $full : $url;
+}
+
+add_action( 'wp_enqueue_scripts', function () {
+	if ( function_exists( 'is_product' ) && is_product() ) {
+		wp_enqueue_script( 'golgun-zoom', get_theme_file_uri( 'assets/js/zoom.js' ), array(), GG_VER, true );
+	}
+}, 30 );

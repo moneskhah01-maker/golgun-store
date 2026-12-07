@@ -24,7 +24,7 @@
     document.querySelectorAll('[data-avoid-chips]').forEach(function (box) {
       box.innerHTML = list.map(function (a) {
         return '<button type="button" class="chip on" data-a="' + esc(a) + '">' + esc(a) + ' <span class="x">✕</span></button>';
-      }).join('') + (box.closest('form') ? '' : '<form class="add-avoid" data-add-avoid><input placeholder="یک ماده اضافه کنید" aria-label="افزودن ماده"><button type="submit" class="chip">+ افزودن</button></form>');
+      }).join('') + (box.closest('form') ? '' : '<form class="add-avoid" data-add-avoid><input placeholder="نام ترکیب، مثلاً الکل" aria-label="نام ترکیبی که به آن حساسیت دارید"><button type="submit" class="chip">افزودن</button></form>');
     });
     filterShop();
   }
@@ -91,10 +91,10 @@
     }[state.sort];
     if (grid.dataset.sort !== 'server') visible.sort(function (a, b) { return keyFn(a) - keyFn(b); }).forEach(function (c) { grid.appendChild(c); });
     var count = document.getElementById('count');
-    if (count) count.textContent = fa(state.hide ? visible.length : (+count.dataset.total || visible.length)) + ' محصول · ' + fa(visible.filter(function (c) { return c.dataset.fits === '1'; }).length) + ' مناسب فهرست شما';
+    if (count) count.textContent = fa(state.hide ? visible.length : (+count.dataset.total || visible.length)) + ' محصول';
   }
   document.addEventListener('change', function (e) {
-    if (e.target.id === 'hide') { state.hide = e.target.checked; filterShop(); }
+    if (e.target.id === 'sale') location.href = e.target.checked ? e.target.dataset.on : e.target.dataset.off;
     if (e.target.id === 'sort') {
       var v = e.target.value, base = e.target.dataset.base, grid = document.getElementById('grid');
       if (v === 'price' || v === 'price-desc' || v === 'date') location.href = base + (base.indexOf('?') < 0 ? '?' : '&') + 'orderby=' + v;
@@ -162,3 +162,41 @@ document.addEventListener('click', function (e) {
   document.querySelectorAll('.auth-tabs [data-tab]').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
   document.querySelectorAll('[data-auth]').forEach(function (f) { f.hidden = f.dataset.auth !== b.dataset.tab; });
 });
+
+/* FAQ: boxes open and close softly; the search box filters them. */
+(function () {
+  'use strict';
+  var calm = window.matchMedia('(prefers-reduced-motion:reduce)');
+  function set(d, open) {
+    var sum = d.querySelector('summary'), run = d._run, from = d.offsetHeight;
+    if (run) run.cancel();
+    d.classList.toggle('is-open', open);
+    if (open) d.open = true;
+    d.style.height = '';
+    var to = open ? d.offsetHeight : sum.offsetHeight;
+    if (calm.matches || !d.animate) { d.open = open; return; }
+    d.style.overflow = 'hidden';
+    var a = d._run = d.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: Math.min(620, 320 + Math.abs(to - from) * 1.1), easing: 'cubic-bezier(.25,.8,.25,1)' });
+    a.onfinish = function () { d.open = open; d.style.overflow = ''; d._run = null; };
+  }
+  document.querySelectorAll('details.qa').forEach(function (d) {
+    d.classList.toggle('is-open', d.open);
+    d.addEventListener('toggle', function () { if (!d._run) d.classList.toggle('is-open', d.open); }); // opened by the browser (find in page, text link)
+  });
+  document.addEventListener('click', function (e) {
+    var sum = e.target.closest('details.qa>summary'); if (!sum) return;
+    e.preventDefault(); var d = sum.parentNode; set(d, !d.classList.contains('is-open'));
+  });
+  var box = document.getElementById('faq-search'), root = document.querySelector('[data-faq]');
+  if (!box || !root) return;
+  function norm(s) { return s.replace(/\u200c/g, ' ').replace(/[\u064b-\u065f\u0670]/g, '').replace(/[ؤ]/g, 'و').replace(/[ئ]/g, 'ی').replace(/[۰-۹]/g, function (d) { return d.charCodeAt(0) - 1776; }).replace(/[؟?،,.:؛«»()\-]/g, ' ').replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[أإآ]/g, 'ا').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  box.addEventListener('input', function () {
+    var q = norm(box.value), words = q ? q.split(' ') : [], any = false;
+    root.querySelectorAll('.faq-group').forEach(function (g) {
+      var hit = false, head = norm(g.querySelector('.faq-h').textContent) + ' ';
+      g.querySelectorAll('.qa').forEach(function (d) { var t = head + norm(d.textContent), joined = t.replace(/ /g, ''), ok = words.every(function (x) { return t.indexOf(x) > -1; }) || joined.indexOf(q.replace(/ /g, '')) > -1; d.hidden = !ok; hit = hit || ok; });
+      g.hidden = !hit; any = any || hit;
+    });
+    root.querySelector('.faq-none').hidden = any;
+  });
+})();
