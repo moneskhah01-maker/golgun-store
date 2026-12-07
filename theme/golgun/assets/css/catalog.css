@@ -439,3 +439,29 @@ main>section:last-child:not(.white):not(.mist),main>.woocommerce>section:last-ch
 .btn.full .ic,.buyrow .btn .ic{position:absolute;inset-inline-end:6px;top:50%;margin-top:-20px}
 .btn.full.sm .ic{margin-top:-16px}
 @media (max-width:420px){.buyrow .btn{padding-inline:50px}}
+
+/* =====================================================================
+   Page headings: path, title, sentence, then the row of links. Everything starts on the right page margin;
+   the row of categories is justified, so it ends exactly on the left one
+   ===================================================================== */
+.page-head{padding:40px 0 36px}
+.page-head .head{display:block}
+.page-head .h1{font-size:clamp(46px,4.7vw,66px);line-height:1.35}
+.page-head .head>.side{margin-top:10px}
+.page-head .head .side .lead{max-width:760px;font-size:17px}
+.cat-jump{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:12px;margin-top:28px}
+.cat-jump a{height:56px;padding-inline:8px 18px;gap:12px;justify-content:flex-start;font-size:15px}
+.cat-jump .dot{width:40px;height:40px}
+@media (max-width:860px){
+  .page-head{padding:26px 0 24px}
+  .page-head .h1{font-size:40px}
+  .page-head .head .side .lead{font-size:15px}
+  .cat-jump{grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
+  .cat-jump a{height:50px;padding-inline:7px 12px;gap:10px;font-size:14px}
+  .cat-jump .dot{width:36px;height:36px}
+}
+.page-head .head .side .lead{max-width:880px}
+.cat-jump a{line-height:1.4}
+@media (min-width:861px) and (max-width:1180px){.cat-jump{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:600px) and (max-width:860px){.cat-jump{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:360px) and (max-width:430px){.cat-jump a{font-size:13px;white-space:nowrap;gap:8px;padding-inline-end:8px}}
