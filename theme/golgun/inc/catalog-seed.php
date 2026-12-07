@@ -268,3 +268,27 @@ add_action( 'template_redirect', function () {
 		exit;
 	}
 } );
+
+/** Final clean-up (2026-12-07): the six old skincare sub-categories are deleted, but only when they hold no product. */
+function gg_catalog_remove_old() {
+	foreach ( array( 'cleansers', 'serums', 'moisturisers', 'oils', 'mists', 'sets' ) as $slug ) {
+		$t = get_term_by( 'slug', $slug, 'product_cat' );
+		if ( $t && ! get_objects_in_term( $t->term_id, 'product_cat' ) && ! is_wp_error( $t ) ) {
+			wp_delete_term( $t->term_id, 'product_cat' );
+		}
+	}
+}
+add_action( 'admin_init', function () {
+	if ( ! wp_doing_ajax() && 2 <= (int) get_option( 'gg_catalog_ver' ) && 3 > (int) get_option( 'gg_catalog_ver' ) && current_user_can( 'manage_woocommerce' ) ) {
+		gg_catalog_remove_old();
+		update_option( 'gg_catalog_ver', 3 );
+	}
+}, 16 );
+
+/** Links to the deleted sub-categories land on face care. */
+add_action( 'template_redirect', function () {
+	if ( is_404() && preg_match( '#/product-category/skincare/face-care/(cleansers|serums|moisturisers|oils|mists|sets)/?$#', wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ) ?: '' ) ) {
+		wp_safe_redirect( home_url( '/product-category/skincare/face-care/' ), 301 );
+		exit;
+	}
+} );
