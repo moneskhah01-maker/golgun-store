@@ -1,14 +1,16 @@
 /* Product pictures. Pointer over a picture: it grows and follows the pointer softly. Click/tap: full-screen viewer (wheel, pinch, double-tap, drag, swipe, arrows). */
 (function () {
   'use strict';
-  var pics = Array.prototype.slice.call(document.querySelectorAll('.gallery [data-zoom]'));
-  if (!pics.length) return;
+  var pics = Array.prototype.slice.call(document.querySelectorAll('.gallery .g-thumbs [data-zoom]')), mainBtn = document.querySelector('.gallery [data-main]');
+  if (!mainBtn) return;
+  var curI = 0;
+  if (!pics.length) pics = [mainBtn];
   var calm = window.matchMedia('(prefers-reduced-motion:reduce)'), mouse = window.matchMedia('(hover:hover) and (pointer:fine)');
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
   // ---------- zoom under the pointer
-  pics.forEach(function (b) {
-    var img = b.querySelector('img'), S = b.classList.contains('main') ? 2 : 1.7, cur = { s: 1, x: .5, y: .5 }, to = { s: 1, x: .5, y: .5 }, raf = 0;
+  [mainBtn].forEach(function (b) {
+    var img = b.querySelector('img'), S = 2, cur = { s: 1, x: .5, y: .5 }, to = { s: 1, x: .5, y: .5 }, raf = 0;
     function frame() {
       var k = calm.matches ? 1 : .11;
       ['s', 'x', 'y'].forEach(function (p) { cur[p] += (to[p] - cur[p]) * k; });
@@ -21,7 +23,29 @@
     b.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse' || !mouse.matches) return; at(e); if (cur.s < 1.01) { cur.x = to.x; cur.y = to.y; } to.s = S; if (img.dataset.full && img.src !== img.dataset.full && !img.dataset.done) { img.dataset.done = 1; var f = new Image(); f.onload = function () { img.src = img.dataset.full; }; f.src = img.dataset.full; } go(); });
     b.addEventListener('pointermove', function (e) { if (to.s > 1) { at(e); go(); } });
     b.addEventListener('pointerleave', function () { to.s = 1; go(); });
-    b.addEventListener('click', function () { to.s = 1; cur.s = 1; img.style.transform = ''; open(pics.indexOf(b)); });
+    b.addEventListener('click', function () { to.s = 1; cur.s = 1; img.style.transform = ''; open(curI); });
+  });
+
+  // ---------- thumbnails, buttons beside the picture
+  function pick(k) {
+    curI = k; var t = pics[k].querySelector('img'), m = mainBtn.querySelector('img');
+    pics.forEach(function (b, n) { if (n === k) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    if (m.getAttribute('src') !== (t.currentSrc || t.src)) { m.style.opacity = 0; setTimeout(function () { m.src = t.currentSrc || t.src; m.dataset.full = t.dataset.full || ''; delete m.dataset.done; m.style.opacity = ''; }, 160); }
+  }
+  pics.forEach(function (b, k) { b.addEventListener('click', function () { if (k === curI) open(k); else pick(k); }); });
+  document.querySelectorAll('.gallery [data-open]').forEach(function (b) { b.addEventListener('click', function () { open(curI); }); });
+  var fav = document.querySelector('[data-fav]');
+  if (fav) {
+    var KEY = 'golgun_fav', read = function () { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+    var paint = function () { var on = read().indexOf(fav.dataset.fav) > -1; fav.setAttribute('aria-pressed', on); fav.setAttribute('aria-label', on ? 'حذف از علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها'); };
+    fav.addEventListener('click', function () { var l = read(), x = l.indexOf(fav.dataset.fav); if (x > -1) l.splice(x, 1); else l.push(fav.dataset.fav); try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) { /* private mode */ } paint(); });
+    paint();
+  }
+  var sh = document.querySelector('[data-share]');
+  if (sh) sh.addEventListener('click', function () {
+    if (navigator.share) { navigator.share({ title: sh.dataset.title, url: sh.dataset.share }).catch(function () {}); return; }
+    var done = function () { sh.classList.add('ok'); setTimeout(function () { sh.classList.remove('ok'); }, 1800); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(sh.dataset.share).then(done); else { var t = document.createElement('textarea'); t.value = sh.dataset.share; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) { /* no */ } t.remove(); }
   });
 
   // ---------- full-screen viewer
@@ -66,13 +90,13 @@
     if (Math.abs(to.s - cur.s) < .001 && Math.abs(to.x - cur.x) < .3 && Math.abs(to.y - cur.y) < .3) { cur = { s: to.s, x: to.x, y: to.y }; paint(); raf = 0; var f = done; done = null; if (f) f(); } else raf = requestAnimationFrame(tick);
   }
   function show(n) {
-    i = (n + pics.length) % pics.length; var src = pics[i].querySelector('img');
+    i = (n + pics.length) % pics.length; var src = pics[i].querySelector('img'); pick(i);
     pic.onload = function () { if (dlg.classList.contains('on')) { measure(); bound(); run(); } };
     pic.src = src.currentSrc || src.src; pic.alt = src.alt; measure();
     var full = src.dataset.full; if (full && full !== pic.src) { var f = new Image(), at = i; f.onload = function () { if (at === i && dlg.open) pic.src = full; }; f.src = full; }
     if (count) count.textContent = fa(i + 1) + ' از ' + fa(pics.length);
   }
-  function fromThumb() { var r = pics[i].getBoundingClientRect(), s = Math.max(r.width / fit.w, r.height / fit.h); return { s: s, x: r.left + (r.width - fit.w * s) / 2, y: r.top + (r.height - fit.h * s) / 2 }; }
+  function fromThumb() { var r = mainBtn.getBoundingClientRect(), s = Math.max(r.width / fit.w, r.height / fit.h); return { s: s, x: r.left + (r.width - fit.w * s) / 2, y: r.top + (r.height - fit.h * s) / 2 }; }
   function open(n) {
     if (!dlg) build();
     show(n); dlg.showModal(); document.documentElement.style.overflow = 'hidden';
@@ -81,7 +105,7 @@
   function close() {
     if (!dlg.classList.contains('on')) return;
     dlg.classList.remove('on'); to = fromThumb(); stage.classList.remove('in');
-    var end = function () { done = null; dlg.close(); document.documentElement.style.overflow = ''; pics[i].focus({ preventScroll: true }); };
+    var end = function () { done = null; dlg.close(); document.documentElement.style.overflow = ''; mainBtn.focus({ preventScroll: true }); };
     run(end); setTimeout(function () { if (dlg.open && !dlg.classList.contains('on')) end(); }, 650);
   }
   function step(d) {

@@ -26,10 +26,31 @@ while ( have_posts() ) : the_post();
 	<section class="pdp-sec"><div class="wrap">
 		<?php gg_crumbs( array_merge( $trail, array( array( get_the_title(), null ) ) ) ); ?>
 		<div class="pdp">
-			<div class="gallery">
-				<button type="button" class="main" data-zoom aria-label="بزرگ‌نمایی تصویر محصول"><img src="<?php echo esc_url( $thumb ); ?>" data-full="<?php echo esc_url( gg_full_image( $thumb ) ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>"><span class="zm" aria-hidden="true"><svg class="a" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3M7 5v4M5 7h4"/></svg></span></button>
-				<?php if ( $ings || isset( $gallery[0] ) ) : ?><button type="button" class="th" data-zoom aria-label="بزرگ‌نمایی تصویر دوم"><img src="<?php echo esc_url( $img2 ); ?>" data-full="<?php echo esc_url( gg_full_image( $img2 ) ); ?>" alt=""></button><?php endif; ?>
-				<?php if ( $ings || isset( $gallery[1] ) ) : ?><button type="button" class="th" data-zoom aria-label="بزرگ‌نمایی تصویر سوم"><img src="<?php echo esc_url( $img3 ); ?>" data-full="<?php echo esc_url( gg_full_image( $img3 ) ); ?>" alt=""></button><?php endif; ?>
+			<?php
+			$gg_imgs = array( array( $thumb, get_the_title() ) );
+			if ( $ings || isset( $gallery[0] ) ) { $gg_imgs[] = array( $img2, '' ); }
+			if ( $ings || isset( $gallery[1] ) ) { $gg_imgs[] = array( $img3, '' ); }
+			foreach ( array_slice( $gallery, 2, 5 ) as $gg_gid ) { $gg_imgs[] = array( wp_get_attachment_image_url( $gg_gid, 'gg-card' ), '' ); }
+			$gg_off = gg_discount( $product );
+			?>
+			<div class="gallery" data-gallery>
+				<div class="g-main">
+					<button type="button" class="g-view" data-main aria-label="بزرگ‌نمایی تصویر محصول"><img src="<?php echo esc_url( $gg_imgs[0][0] ); ?>" data-full="<?php echo esc_url( gg_full_image( $gg_imgs[0][0] ) ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>"></button>
+					<?php if ( $gg_off ) : ?><span class="g-badge"><?php echo esc_html( gg_fa_digits( $gg_off ) ); ?>٪</span><?php endif; ?>
+					<div class="g-acts">
+						<button type="button" data-fav="<?php echo esc_attr( $id ); ?>" aria-pressed="false" aria-label="افزودن به علاقه‌مندی‌ها"><svg class="a" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.600S2.200 10.300 2.200 6.300A3 3 0 0 1 8 5a3 3 0 0 1 5.800 1.300C13.800 10.300 8 13.600 8 13.600z"/></svg></button>
+						<button type="button" data-share="<?php echo esc_url( get_permalink() ); ?>" data-title="<?php echo esc_attr( get_the_title() ); ?>" aria-label="اشتراک‌گذاری محصول"><svg class="a" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="8" r="1.800"/><circle cx="12" cy="4" r="1.800"/><circle cx="12" cy="12" r="1.800"/><path d="m5.600 7.100 4.800-2.300M5.600 8.900l4.800 2.300"/></svg></button>
+						<button type="button" data-open aria-label="بزرگ‌نمایی و زوم تصویر"><svg class="a" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.500"/><path d="m10.500 10.500 3 3M7 5v4M5 7h4"/></svg></button>
+					</div>
+					<div class="g-cap"><span class="g-pill" data-open><svg class="a" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.500"/><path d="m10.500 10.500 3 3M7 5v4M5 7h4"/></svg>بزرگ‌نمایی و زوم تصویر</span><b>نمای محصول و بسته‌بندی</b><p>ارسال به سراسر ایران، با <?php echo esc_html( gg_fa_digits( 30 ) ); ?> روز مهلت بازگشت کالا</p></div>
+				</div>
+				<?php if ( count( $gg_imgs ) > 1 ) : ?>
+				<div class="g-thumbs" role="list">
+					<?php foreach ( $gg_imgs as $gg_k => $gg_im ) : ?>
+					<button type="button" class="g-th" role="listitem" data-zoom aria-label="تصویر <?php echo esc_attr( gg_fa_digits( $gg_k + 1 ) ); ?>"<?php echo 0 === $gg_k ? ' aria-current="true"' : ''; ?>><img src="<?php echo esc_url( $gg_im[0] ); ?>" data-full="<?php echo esc_url( gg_full_image( $gg_im[0] ) ); ?>" alt="" loading="lazy"></button>
+					<?php endforeach; ?>
+				</div>
+				<?php endif; ?>
 			</div>
 			<div class="pdp-info">
 				<p class="mono" style="margin:0;color:var(--ink-3)"><?php echo esc_html( implode( ' · ', array_filter( array( $cat ? $cat->name : '', (string) get_post_meta( $id, '_gg_size', true ) ) ) ) ); ?></p>

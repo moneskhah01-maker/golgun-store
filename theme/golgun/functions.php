@@ -4,7 +4,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'GG_VER', '1.8.0' );
+define( 'GG_VER', '1.8.1' );
 define( 'GG_DIR', get_template_directory() );
 
 require GG_DIR . '/inc/helpers.php';
