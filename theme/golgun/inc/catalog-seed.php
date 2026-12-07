@@ -29,7 +29,7 @@ function gg_catalog_tree() {
 			) ),
 			array( 'lip-makeup', 'آرایش لب', 'cat/lip-makeup.jpg', 'از مات مخملی تا براق شفاف.', array(
 				$leaf( 'lipstick', 'رژ' ),
-				$leaf( 'lip-liner', 'مداد لب' ),
+				$leaf( 'lip-liner', 'مداد و خط لب' ),
 				$leaf( 'lip-gloss', 'لیپ گلاس' ),
 				$leaf( 'lip-tint', 'تینت' ),
 			) ),
@@ -42,15 +42,7 @@ function gg_catalog_tree() {
 			) ),
 		) ),
 		array( 'skincare', 'مراقبتی', 'stack.jpg', 'مراقبت روزانه‌ی صورت و بدن، قدم به قدم.', array(
-			// the six existing skincare categories move under face care
-			array( 'face-care', 'مراقبت صورت', 'arm-dropper.jpg', 'پاک‌سازی، آبرسانی و ترمیم؛ هر گام یک فرمول کوتاه.', array(
-				$leaf( 'cleansers', 'پاک‌کننده‌ها' ),
-				$leaf( 'serums', 'سرم‌ها' ),
-				$leaf( 'moisturisers', 'مرطوب‌کننده‌ها' ),
-				$leaf( 'oils', 'روغن‌های صورت' ),
-				$leaf( 'mists', 'میست‌ها' ),
-				$leaf( 'sets', 'ست‌ها' ),
-			) ),
+			array( 'face-care', 'مراقبت صورت', 'arm-dropper.jpg', 'پاک‌سازی، آبرسانی و ترمیم؛ هر گام یک فرمول کوتاه.', array() ),
 			array( 'body-care', 'مراقبت بدن', 'cat/body-care.jpg', 'نرمی و آبرسانی برای پوست بدن.', array() ),
 		) ),
 		array( 'hygiene', 'محصولات بهداشتی', 'cat/hygiene.jpg', 'پاکیزگی روزانه، ملایم با پوست و آسان برای استفاده.', array() ),
@@ -227,4 +219,52 @@ add_action( 'admin_init', function () {
 	}
 	update_option( 'gg_catalog_ver', 1 ); // first, so a slow image import can never run twice
 	update_option( 'gg_catalog_log', gg_catalog_seed(), false );
+} );
+
+/**
+ * The owner's final list (2026-12-07): face care has no sub-categories, and "lip pencil" is "lip pencil and liner".
+ * The six old skincare categories are not deleted: their products move up to face care and they are hidden.
+ * What moved is kept in the option gg_catalog_moved, so it can be put back.
+ */
+function gg_catalog_owner_list() {
+	$face = get_term_by( 'slug', 'face-care', 'product_cat' );
+	if ( ! $face ) {
+		return false;
+	}
+	$t = get_term_by( 'slug', 'lip-liner', 'product_cat' );
+	if ( $t && 'مداد لب' === $t->name ) {
+		wp_update_term( $t->term_id, 'product_cat', array( 'name' => 'مداد و خط لب' ) );
+	}
+	$moved = (array) get_option( 'gg_catalog_moved', array() );
+	foreach ( array( 'cleansers', 'serums', 'moisturisers', 'oils', 'mists', 'sets' ) as $slug ) {
+		$t = get_term_by( 'slug', $slug, 'product_cat' );
+		if ( ! $t ) {
+			continue;
+		}
+		$ids = get_objects_in_term( $t->term_id, 'product_cat' );
+		foreach ( is_wp_error( $ids ) ? array() : $ids as $id ) {
+			$moved[ $slug ][] = (int) $id;
+			wp_add_object_terms( (int) $id, (int) $face->term_id, 'product_cat' );
+			wp_remove_object_terms( (int) $id, (int) $t->term_id, 'product_cat' );
+			wc_delete_product_transients( (int) $id );
+		}
+		update_term_meta( $t->term_id, '_gg_hide', 1 );
+	}
+	update_option( 'gg_catalog_moved', $moved, false );
+	return true;
+}
+
+add_action( 'admin_init', function () {
+	if ( ! wp_doing_ajax() && 2 > (int) get_option( 'gg_catalog_ver' ) && 1 <= (int) get_option( 'gg_catalog_ver' ) && current_user_can( 'manage_woocommerce' ) && taxonomy_exists( 'product_cat' ) && gg_catalog_owner_list() ) {
+		update_option( 'gg_catalog_ver', 2 );
+	}
+}, 15 );
+
+/** A hidden category with no products leads to its parent, so old links keep working. */
+add_action( 'template_redirect', function () {
+	$t = function_exists( 'is_product_category' ) && is_product_category() ? get_queried_object() : null;
+	if ( $t && $t->parent && ! $GLOBALS['wp_query']->found_posts && get_term_meta( $t->term_id, '_gg_hide', true ) && empty( $_GET ) ) {
+		wp_safe_redirect( get_term_link( (int) $t->parent, 'product_cat' ), 302 );
+		exit;
+	}
 } );
