@@ -39,7 +39,13 @@
       e.preventDefault();
       var fd = new FormData(); fd.append('product_id', add.dataset.add); fd.append('quantity', 1);
       fetch((window.wc_add_to_cart_params ? wc_add_to_cart_params.wc_ajax_url.replace('%%endpoint%%', 'add_to_cart') : '/?wc-ajax=add_to_cart'), { method: 'POST', body: fd, credentials: 'same-origin' })
-        .then(function () { refreshBag(); });
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          var f = j.fragments || {}, html = f['[data-bag-count]'];
+          if (html) document.querySelectorAll('[data-bag-count]').forEach(function (el) { el.outerHTML = html; });
+          toast(j.error ? 'این محصول فعلاً به سبد اضافه نشد.' : 'به سبد اضافه شد.');
+        })
+        .catch(function () { toast('اتصال برقرار نشد، دوباره امتحان کنید.'); });
     }
   });
   document.addEventListener('submit', function (e) {
@@ -48,12 +54,19 @@
       var v = e.target.querySelector('input').value.trim();
       if (v) write(read().concat([v])); paintAvoid(); e.target.reset();
     }
-    if (e.target.matches('[data-sub]')) { e.preventDefault(); alert('ممنون، ماهی یک بار ایمیل می‌فرستیم.'); e.target.reset(); }
+    if (e.target.matches('[data-sub]')) {
+      e.preventDefault(); var form = e.target;
+      fetch(form.getAttribute('action'), { method: 'POST', body: new FormData(form), credentials: 'same-origin' })
+        .then(function (r) { if (!r.ok) throw 0; toast('ممنون؛ ایمیل شما ثبت شد.'); form.reset(); })
+        .catch(function () { toast('ثبت نشد، دوباره امتحان کنید.'); });
+    }
   });
 
-  function refreshBag() {
-    if (!window.wc_cart_fragments_params) return;
-    document.body.dispatchEvent(new Event('wc_fragment_refresh'));
+  var toastEl, toastT;
+  function toast(msg) {
+    if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'toast'; toastEl.setAttribute('role', 'status'); document.body.appendChild(toastEl); }
+    toastEl.textContent = msg; void toastEl.offsetWidth; toastEl.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
   }
 
   // shop filters: concern, category (already server-side), hide, sort
@@ -74,19 +87,18 @@
       high: function (c) { return -(+c.dataset.price || 0); },
       short: function (c) { return +c.dataset.inci || 0; }
     }[state.sort];
-    visible.sort(function (a, b) { return keyFn(a) - keyFn(b); }).forEach(function (c) { grid.appendChild(c); });
+    if (grid.dataset.sort !== 'server') visible.sort(function (a, b) { return keyFn(a) - keyFn(b); }).forEach(function (c) { grid.appendChild(c); });
     var count = document.getElementById('count');
-    if (count) count.textContent = fa(visible.length) + ' فرمول · ' + fa(visible.filter(function (c) { return c.dataset.fits === '1'; }).length) + ' مناسب فهرست شما';
+    if (count) count.textContent = fa(state.hide ? visible.length : (+count.dataset.total || visible.length)) + ' محصول · ' + fa(visible.filter(function (c) { return c.dataset.fits === '1'; }).length) + ' مناسب فهرست شما';
   }
   document.addEventListener('change', function (e) {
     if (e.target.id === 'hide') { state.hide = e.target.checked; filterShop(); }
-    if (e.target.id === 'sort') { state.sort = e.target.value; filterShop(); }
-  });
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-concern]'); if (!b) return;
-    var on = b.getAttribute('aria-pressed') === 'true';
-    document.querySelectorAll('[data-concern]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-    b.setAttribute('aria-pressed', on ? 'false' : 'true');
+    if (e.target.id === 'sort') {
+      var v = e.target.value, base = e.target.dataset.base, grid = document.getElementById('grid');
+      if (v === 'price' || v === 'price-desc' || v === 'date') location.href = base + (base.indexOf('?') < 0 ? '?' : '&') + 'orderby=' + v;
+      else if (grid && grid.dataset.sort === 'server') location.href = base; // back to the default order
+      else { state.sort = v; filterShop(); }
+    }
   });
 
   // product page quantity stepper
@@ -96,12 +108,6 @@
     inp.value = Math.max(1, (+inp.value || 1) + (b.dataset.d === '+' ? 1 : -1));
   });
 
-  // header menu toggle
-  var mb = document.querySelector('.menu-btn');
-  if (mb) mb.addEventListener('click', function () {
-    var h = document.getElementById('site-header'); var open = h.classList.toggle('open');
-    mb.setAttribute('aria-expanded', open);
-  });
 
   // home filter counter
   var fitCount = document.querySelector('[data-fit-count]');

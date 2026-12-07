@@ -19,15 +19,7 @@ defined( 'ABSPATH' ) || exit;
 		</form>
 		<p class="note">ماهی یک ایمیل، فیلترشده با فهرست پرهیز شما.</p>
 		<nav class="fc-links" aria-label="پاورقی">
-			<a href="<?php echo esc_url( gg_url( 'shop' ) ); ?>">همه‌ی فرمول‌ها</a>
-			<a href="<?php echo esc_url( gg_url( 'categories' ) ); ?>">دسته‌ها</a>
-			<a href="<?php echo esc_url( gg_product_url( 'discovery-set' ) ); ?>">ست آشنایی</a>
-			<a href="<?php echo esc_url( gg_url( 'journal' ) ); ?>">مجله</a>
-			<a href="<?php echo esc_url( gg_url( 'about' ) ); ?>">رویکرد ما</a>
-			<a href="<?php echo esc_url( gg_url( 'faq' ) ); ?>">پرسش‌ها</a>
-			<a href="<?php echo esc_url( gg_url( 'faq', array() ) . '#shipping' ); ?>">ارسال و بازگشت کالا</a>
-			<a href="<?php echo esc_url( gg_url( 'contact' ) ); ?>">تماس</a>
-			<a href="<?php echo esc_url( gg_url( 'account' ) ); ?>">حساب کاربری</a>
+			<?php foreach ( gg_menu( 'footer' ) as $gg_m ) : ?><a href="<?php echo esc_url( $gg_m['url'] ); ?>"><?php echo esc_html( $gg_m['title'] ); ?></a><?php endforeach; ?>
 		</nav>
 		<div class="fc-mark" aria-hidden="true">گلگون</div>
 	</div>

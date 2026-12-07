@@ -75,6 +75,8 @@ function gg_icon( $name ) {
 		'menu'   => '<svg class="a" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12"/></svg>',
 		'swap'   => '<svg class="a" viewBox="0 0 16 16" aria-hidden="true"><path d="M12 8H4M7 5 4 8l3 3"/></svg>',
 		'search' => '<svg class="a" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>',
+		'chev'   => '<svg class="a chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>',
+		'down'   => '<svg class="a down" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10l4-3.8"/></svg>',
 		'info'   => '<svg class="a" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5v3.5M8 11v.01"/></svg>',
 	);
 	return isset( $icons[ $name ] ) ? $icons[ $name ] : '';
@@ -90,6 +92,11 @@ function gg_money( $n ) {
 /** Persian digits for numbers printed in plain text. */
 function gg_fa_digits( $s ) {
 	return strtr( (string) $s, array( '0' => '۰', '1' => '۱', '2' => '۲', '3' => '۳', '4' => '۴', '5' => '۵', '6' => '۶', '7' => '۷', '8' => '۸', '9' => '۹' ) );
+}
+
+/** Persian digits in the visible text of an HTML snippet (tags and URLs untouched). */
+function gg_fa_digits_text( $html ) {
+	return preg_replace_callback( '/>[^<]+</', function ( $m ) { return gg_fa_digits( $m[0] ); }, $html );
 }
 
 /** Which nav item is current: shop|categories|journal|about|faq|'' */

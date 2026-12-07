@@ -1,0 +1,204 @@
+<?php
+/**
+ * One-time catalogue set-up: the owner's category tree and the two menus.
+ * Runs once, the first time a shop manager opens the dashboard after this version is deployed.
+ * It only ADDS what is missing (matched by slug), so later edits in the dashboard are never overwritten.
+ */
+defined( 'ABSPATH' ) || exit;
+
+/** [ slug, name, image in assets/img, description, children ] */
+function gg_catalog_tree() {
+	$leaf = function ( $slug, $name ) { return array( $slug, $name, 'cat/' . $slug . '.jpg', '', array() ); };
+	return array(
+		array( 'makeup', 'آرایشی', 'cat/makeup.jpg', 'رنگ و پوشش برای صورت، چشم و لب، کنار ابزارهایی که دست را دقیق‌تر می‌کنند.', array(
+			array( 'face-makeup', 'آرایش صورت', 'cat/face-makeup.jpg', 'از پرایمر تا فیکس؛ لایه به لایه، برای پوستی یکدست.', array(
+				$leaf( 'foundation', 'کرم پودر' ),
+				$leaf( 'primer', 'پرایمر' ),
+				$leaf( 'blush', 'رژگونه' ),
+				$leaf( 'concealer', 'کانسیلر' ),
+				$leaf( 'contour', 'کانتور' ),
+				$leaf( 'highlighter', 'هایلایتر' ),
+				$leaf( 'setting-spray-powder', 'اسپری و پودر فیکس' ),
+			) ),
+			array( 'eye-makeup', 'آرایش چشم', 'cat/eye-makeup.jpg', 'خط، حجم و سایه؛ از ملایمِ روز تا پررنگِ شب.', array(
+				$leaf( 'eye-pencil', 'مداد چشم' ),
+				$leaf( 'eyeliner', 'خط چشم' ),
+				$leaf( 'mascara', 'ریمل' ),
+				$leaf( 'eyeshadow', 'سایه' ),
+				$leaf( 'brow-gel-soap', 'ژل و صابون ابرو' ),
+			) ),
+			array( 'lip-makeup', 'آرایش لب', 'cat/lip-makeup.jpg', 'از مات مخملی تا براق شفاف.', array(
+				$leaf( 'lipstick', 'رژ' ),
+				$leaf( 'lip-liner', 'مداد لب' ),
+				$leaf( 'lip-gloss', 'لیپ گلاس' ),
+				$leaf( 'lip-tint', 'تینت' ),
+			) ),
+			array( 'makeup-tools', 'ابزار آرایشی', 'cat/makeup-tools.jpg', 'چیزهای کوچکی که نتیجه را عوض می‌کنند.', array(
+				$leaf( 'brush-sets', 'ست براش' ),
+				$leaf( 'sponges-blenders', 'اسفنج و بیوتی بلندر' ),
+				$leaf( 'sharpeners', 'تراش' ),
+				$leaf( 'makeup-bags', 'کیف لوازم آرایشی' ),
+				$leaf( 'mirrors', 'آینه' ),
+			) ),
+		) ),
+		array( 'skincare', 'مراقبتی', 'stack.jpg', 'مراقبت روزانه‌ی صورت و بدن، قدم به قدم.', array(
+			// the six existing skincare categories move under face care
+			array( 'face-care', 'مراقبت صورت', 'arm-dropper.jpg', 'پاک‌سازی، آبرسانی و ترمیم؛ هر گام یک فرمول کوتاه.', array(
+				$leaf( 'cleansers', 'پاک‌کننده‌ها' ),
+				$leaf( 'serums', 'سرم‌ها' ),
+				$leaf( 'moisturisers', 'مرطوب‌کننده‌ها' ),
+				$leaf( 'oils', 'روغن‌های صورت' ),
+				$leaf( 'mists', 'میست‌ها' ),
+				$leaf( 'sets', 'ست‌ها' ),
+			) ),
+			array( 'body-care', 'مراقبت بدن', 'cat/body-care.jpg', 'نرمی و آبرسانی برای پوست بدن.', array() ),
+		) ),
+		array( 'hygiene', 'محصولات بهداشتی', 'cat/hygiene.jpg', 'پاکیزگی روزانه، ملایم با پوست و آسان برای استفاده.', array() ),
+		array( 'hair', 'مو', 'cat/hair.jpg', 'شامپو، ماسک و مراقبت مو، برای موهایی که حالت می‌گیرند.', array() ),
+		array( 'fragrance-spray', 'عطر و اسپری', 'cat/fragrance.jpg', 'رایحه‌ای سبک برای هر روز.', array() ),
+		array( 'appliances', 'لوازم برقی', 'cat/appliances.jpg', 'سشوار، اتو و ابزار برقی برای حالت‌دادن به مو.', array() ),
+	);
+}
+
+/** Put a bundled theme image into the media library once and return its id. */
+function gg_catalog_image( $file ) {
+	$src = get_theme_file_path( 'assets/img/' . $file );
+	if ( ! $file || ! is_readable( $src ) ) {
+		return 0;
+	}
+	$have = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'meta_key' => '_gg_seed_file', 'meta_value' => $file, 'numberposts' => 1, 'fields' => 'ids' ) ); // phpcs:ignore
+	if ( $have ) {
+		return (int) $have[0];
+	}
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	$name = 'golgun-' . str_replace( '/', '-', $file );
+	$tmp  = wp_tempnam( $name );
+	copy( $src, $tmp );
+	$id = media_handle_sideload( array( 'name' => $name, 'tmp_name' => $tmp ), 0 );
+	if ( is_wp_error( $id ) ) {
+		wp_delete_file( $tmp );
+		return 0;
+	}
+	update_post_meta( $id, '_gg_seed_file', $file );
+	return (int) $id;
+}
+
+function gg_catalog_seed() {
+	$log  = array();
+	$todo = array();
+	$walk = function ( $nodes, $parent ) use ( &$walk, &$log, &$todo ) {
+		foreach ( $nodes as $i => $n ) {
+			list( $slug, $name, $img, $desc, $kids ) = $n;
+			$t = get_term_by( 'slug', $slug, 'product_cat' );
+			if ( $t ) {
+				$id = (int) $t->term_id;
+				if ( 0 === (int) $t->parent && $parent ) {
+					wp_update_term( $id, 'product_cat', array( 'parent' => $parent ) );
+					update_term_meta( $id, 'order', $i );
+					$log[] = "moved $slug";
+				}
+			} else {
+				$r = wp_insert_term( $name, 'product_cat', array( 'slug' => $slug, 'parent' => $parent, 'description' => $desc ) );
+				if ( is_wp_error( $r ) ) {
+					$log[] = "error $slug: " . $r->get_error_message();
+					continue;
+				}
+				$id = (int) $r['term_id'];
+				update_term_meta( $id, 'order', $i );
+				$log[] = "added $slug";
+			}
+			if ( $img && ! get_term_meta( $id, 'thumbnail_id', true ) ) {
+				$todo[ $id ] = $img;
+			}
+			$walk( $kids, $id );
+		}
+	};
+	$walk( gg_catalog_tree(), 0 );
+	update_option( 'gg_catalog_images', $todo, false );
+
+	// Menus: created from the design's links, then edited freely in Appearance → Menus.
+	$loc   = get_nav_menu_locations();
+	$pages = array(
+		'shop'    => (int) get_option( 'woocommerce_shop_page_id' ),
+		'journal' => (int) get_option( 'page_for_posts' ),
+		'account' => (int) get_option( 'woocommerce_myaccount_page_id' ),
+	);
+	foreach ( array( 'categories', 'about', 'faq', 'contact' ) as $slug ) {
+		$p              = get_page_by_path( $slug );
+		$pages[ $slug ] = $p ? $p->ID : 0;
+	}
+	$make = function ( $location, $menu_name, $links ) use ( &$loc, $pages, &$log ) {
+		if ( ! empty( $loc[ $location ] ) && wp_get_nav_menu_object( $loc[ $location ] ) ) {
+			return;
+		}
+		$m  = wp_get_nav_menu_object( $menu_name );
+		$id = $m ? $m->term_id : wp_create_nav_menu( $menu_name );
+		if ( is_wp_error( $id ) ) {
+			$log[] = "menu error $location";
+			return;
+		}
+		if ( ! wp_get_nav_menu_items( $id ) ) {
+			foreach ( $links as $l ) {
+				$item = array( 'menu-item-title' => $l[0], 'menu-item-status' => 'publish' );
+				if ( isset( $pages[ $l[1] ] ) ) {
+					if ( ! $pages[ $l[1] ] ) {
+						continue;
+					}
+					$item += array( 'menu-item-object' => 'page', 'menu-item-object-id' => $pages[ $l[1] ], 'menu-item-type' => 'post_type' );
+				} else {
+					$item += array( 'menu-item-type' => 'custom', 'menu-item-url' => $l[1] );
+				}
+				wp_update_nav_menu_item( $id, 0, $item );
+			}
+		}
+		$loc[ $location ] = (int) $id;
+		$log[]            = "menu $location";
+	};
+	$make( 'primary', 'منوی اصلی گلگون', array( array( 'فروشگاه', 'shop' ), array( 'دسته‌ها', 'categories' ), array( 'مجله', 'journal' ), array( 'رویکرد ما', 'about' ), array( 'پرسش‌ها', 'faq' ) ) );
+	$make( 'footer', 'منوی پاورقی گلگون', array(
+		array( 'همه‌ی محصولات', 'shop' ),
+		array( 'دسته‌ها', 'categories' ),
+		array( 'ست آشنایی', gg_product_url( 'discovery-set' ) ),
+		array( 'مجله', 'journal' ),
+		array( 'رویکرد ما', 'about' ),
+		array( 'پرسش‌ها', 'faq' ),
+		array( 'ارسال و بازگشت کالا', gg_url( 'faq' ) . '#shipping' ),
+		array( 'تماس', 'contact' ),
+		array( 'حساب کاربری', 'account' ),
+	) );
+	set_theme_mod( 'nav_menu_locations', $loc );
+	clean_taxonomy_cache( 'product_cat' );
+	return $log;
+}
+
+/** Import the next few category pictures (resizing is slow on shared hosting). Returns how many are left. */
+function gg_catalog_images_step( $max = 5 ) {
+	$todo = (array) get_option( 'gg_catalog_images', array() );
+	foreach ( array_slice( $todo, 0, $max, true ) as $id => $img ) {
+		unset( $todo[ $id ] );
+		update_option( 'gg_catalog_images', $todo, false ); // before the work, so one bad file can never block the rest
+		if ( ! get_term_meta( $id, 'thumbnail_id', true ) ) {
+			$att = gg_catalog_image( $img );
+			if ( $att ) {
+				update_term_meta( $id, 'thumbnail_id', $att );
+			}
+		}
+	}
+	return count( $todo );
+}
+
+add_action( 'admin_init', function () {
+	if ( ! wp_doing_ajax() && current_user_can( 'manage_woocommerce' ) && get_option( 'gg_catalog_images' ) ) {
+		gg_catalog_images_step();
+	}
+}, 20 );
+
+add_action( 'admin_init', function () {
+	if ( wp_doing_ajax() || 1 <= (int) get_option( 'gg_catalog_ver' ) || ! current_user_can( 'manage_woocommerce' ) || ! taxonomy_exists( 'product_cat' ) ) {
+		return;
+	}
+	update_option( 'gg_catalog_ver', 1 ); // first, so a slow image import can never run twice
+	update_option( 'gg_catalog_log', gg_catalog_seed(), false );
+} );

@@ -11,7 +11,7 @@ $gg_alt    = $gg_thumb ? get_post_meta( $gg_thumb, '_wp_attachment_image_alt', t
 $gg_alt    = $gg_alt ? $gg_alt : get_the_title();
 $gg_words  = preg_split( '/\s+/u', trim( wp_strip_all_tags( get_post_field( 'post_content', get_the_ID() ) ) ), -1, PREG_SPLIT_NO_EMPTY );
 $gg_min    = strtr( (string) max( 1, (int) ceil( count( $gg_words ) / 200 ) ), $gg_digits );
-$gg_date   = strtr( get_the_date(), $gg_digits );
+$gg_date   = gg_post_date();
 $gg_crumbs = array( array( 'مجله', gg_url( 'journal' ) ) );
 if ( $gg_cat ) {
 	$gg_crumbs[] = array( $gg_cat->name, null );
