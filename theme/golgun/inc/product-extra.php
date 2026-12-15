@@ -209,10 +209,15 @@ function gg_product_specs( $product ) {
 	return $rows;
 }
 
-/** Brand name for search engines: the pa_brand attribute, if any. */
+/** Brand name for search engines: WooCommerce's own brand (Products → Brands). */
 function gg_product_brand( $product ) {
-	$names = taxonomy_exists( 'pa_brand' ) ? wc_get_product_terms( $product->get_id(), 'pa_brand', array( 'fields' => 'names' ) ) : array();
-	return $names ? $names[0] : '';
+	foreach ( array( 'product_brand', 'pa_brand' ) as $tax ) {
+		$names = taxonomy_exists( $tax ) ? wp_get_post_terms( $product->get_id(), $tax, array( 'fields' => 'names' ) ) : array();
+		if ( $names && ! is_wp_error( $names ) ) {
+			return $names[0];
+		}
+	}
+	return '';
 }
 
 /* ------------------------------------------------------------------ assets */
