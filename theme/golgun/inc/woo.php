@@ -36,7 +36,11 @@ function gg_product_card( $product ) {
 			<?php elseif ( $badge && isset( $badges[ $badge ] ) ) : ?>
 				<span class="chip tag"><?php echo esc_html( $badges[ $badge ] ); ?></span>
 			<?php endif; ?>
+			<?php if ( $product->is_type( 'variable' ) ) : ?>
+			<a class="add" href="<?php echo esc_url( $url ); ?>" aria-label="انتخاب رنگ <?php echo esc_attr( $name ); ?>"><?php echo gg_icon( 'plus' ); ?></a>
+			<?php else : ?>
 			<button class="add" type="button" data-add="<?php echo esc_attr( $id ); ?>" aria-label="افزودن <?php echo esc_attr( $name ); ?> به سبد خرید"><?php echo gg_icon( 'plus' ); ?></button>
+			<?php endif; ?>
 		</div>
 		<?php if ( $n || $size ) : ?><div class="meta mono"><?php echo esc_html( implode( ' · ', array_filter( array( $size, $n ? gg_fa_digits( $n ) . ' ترکیب' : '' ) ) ) ); ?></div><?php endif; ?>
 		<?php if ( $n ) : ?><div class="ingbar"><?php for ( $i = 0; $i < 10; $i++ ) : ?><i class="<?php echo $i < $n ? '' : 'n'; ?>"></i><?php endfor; ?></div><?php endif; ?>

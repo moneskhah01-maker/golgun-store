@@ -175,6 +175,7 @@ svg.a{width:16px;height:16px;stroke:currentColor;stroke-width:1.6;fill:none;stro
 .card .im .chip.tag{inset-inline-start:auto;inset-inline-end:12px}
 .card .add{position:absolute;inset-inline-end:12px;bottom:12px;width:36px;height:36px;border-radius:50%;background:var(--white);display:grid;place-items:center;box-shadow:var(--sh);transition:background .2s,color .2s}
 .card .add:hover{background:var(--ink);color:#fff}
+.card .im>a.add{display:grid;height:36px} /* a product with shades: the + opens its page to choose one */
 .card .dim{opacity:.55;filter:saturate(.6)}
 .card .meta{color:var(--ink-3)}
 .card .row{display:flex;justify-content:space-between;gap:10px;font-size:15px;line-height:1.6}

@@ -21,7 +21,7 @@ do_action( 'woocommerce_before_cart' );
 					<div class="line">
 						<a class="th" href="<?php echo esc_url( get_permalink( $pid ) ); ?>"><img src="<?php echo esc_url( get_the_post_thumbnail_url( $pid, 'gg-card' ) ); ?>" alt=""></a>
 						<div class="info"><a href="<?php echo esc_url( get_permalink( $pid ) ); ?>"><b><?php echo esc_html( $p->get_name() ); ?></b></a>
-							<span class="mono"><?php echo esc_html( (string) get_post_meta( $pid, '_gg_size', true ) ); ?></span>
+							<span class="mono"><?php echo esc_html( implode( ' · ', array_filter( array( function_exists( 'gg_variation_label' ) ? gg_variation_label( $p ) : '', (string) get_post_meta( $pid, '_gg_size', true ) ) ) ) ); ?></span>
 							<?php echo ! gg_avoid_list() ? '' : ( gg_fits( $pid ) ? '<span class="ok">' . gg_icon( 'check' ) . ' مناسب پوست شما</span>' : '<span class="no">حاوی ' . esc_html( gg_clashes( $pid )[0] ) . '</span>' ); ?></div>
 						<div class="qty"><button type="button" data-d="-" aria-label="کمتر">−</button><input type="number" min="1" inputmode="numeric" name="cart[<?php echo esc_attr( $key ); ?>][qty]" value="<?php echo esc_attr( $item['quantity'] ); ?>" aria-label="تعداد"><button type="button" data-d="+" aria-label="بیشتر">+</button></div>
 						<b class="lp"><?php echo wp_kses_post( WC()->cart->get_product_subtotal( $p, $item['quantity'] ) ); ?></b>

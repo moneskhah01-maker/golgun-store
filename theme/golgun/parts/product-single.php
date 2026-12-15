@@ -72,6 +72,7 @@ while ( have_posts() ) : the_post();
 						<button class="btn green" type="submit" name="add-to-cart" value="<?php echo esc_attr( $id ); ?>" data-add-main>افزودن به سبد خرید<span class="ic"><?php echo gg_icon( 'plus' ); ?></span></button>
 					</div>
 				</form>
+				<?php elseif ( gg_option_attribute( $product ) ) : gg_options_form( $product ); ?>
 				<?php endif; ?>
 				<p class="trustline mono"><span><?php echo gg_icon( 'truck' ); // phpcs:ignore ?>ارسال رایگان برای خرید از <?php echo gg_amount( 60 ); // phpcs:ignore ?></span><span><?php echo gg_icon( 'back' ); // phpcs:ignore ?>۳۰ روز مهلت بازگشت، حتی باز شده</span></p>
 				<?php if ( $ings ) : ?><div class="glance">
@@ -83,6 +84,7 @@ while ( have_posts() ) : the_post();
 			</div>
 		</div>
 	</div></section>
+	<?php get_template_part( 'parts/product-details' ); ?>
 	<?php if ( $ings ) : ?><section class="sec"><div class="wrap">
 		<div class="ing-table">
 			<div class="ing-top"><b>ترکیبات محصول</b><span class="mono"><?php echo esc_html( gg_fa_digits( count( $ings ) ) ); ?> ترکیب، به ترتیب مقدار</span></div>

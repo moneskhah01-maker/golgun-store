@@ -18,3 +18,5 @@ wp-config.php
 *.sqlite
 *.log
 .DS_Store
+!/content/
+/content/*/source/
