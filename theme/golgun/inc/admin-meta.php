@@ -39,13 +39,18 @@ function gg_formula_box( $post ) {
 }
 
 add_action( 'save_post_product', function ( $post_id ) {
-	if ( ! isset( $_POST['gg_formula_nonce'] ) || ! wp_verify_nonce( $_POST['gg_formula_nonce'], 'gg_formula' ) ) {
+	if ( ! is_string( $_POST['gg_formula_nonce'] ?? null ) || ! wp_verify_nonce( $_POST['gg_formula_nonce'], 'gg_formula' ) ) {
 		return;
 	}
 	if ( ! current_user_can( 'edit_post', $post_id ) ) {
 		return;
 	}
 	$rows = array();
+	foreach ( array( 'gg_ingredients', 'gg_contains', 'gg_badge', 'gg_size' ) as $field ) {
+		if ( isset( $_POST[ $field ] ) && ! is_string( $_POST[ $field ] ) ) {
+			return;
+		}
+	}
 	foreach ( preg_split( '/\R/', wp_unslash( $_POST['gg_ingredients'] ?? '' ) ) as $line ) {
 		$parts = array_map( 'trim', explode( '|', $line ) );
 		if ( count( $parts ) < 4 || '' === $parts[0] ) {

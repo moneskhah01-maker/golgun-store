@@ -6,6 +6,9 @@ defined( 'ABSPATH' ) || exit;
 
 /** One product card as in the design (.card). */
 function gg_product_card( $product ) {
+	if ( ! gg_product_is_public( $product ) ) {
+		return;
+	}
 	$id     = $product->get_id();
 	$name   = $product->get_name();
 	$url    = get_permalink( $id );
@@ -42,6 +45,15 @@ function gg_product_card( $product ) {
 	</article>
 	<?php
 }
+
+/** Require the product password before items can enter or remain in the checkout session. */
+add_filter( 'woocommerce_is_purchasable', function ( $purchasable, $product ) {
+	if ( ! $purchasable || post_password_required( $product->get_id() ) ) {
+		return false;
+	}
+	$parent_id = $product->get_parent_id();
+	return ! $parent_id || ! post_password_required( $parent_id );
+}, 10, 2 );
 
 /** Keep the header bag count in sync (also updated by golgun.js). */
 add_filter( 'woocommerce_add_to_cart_fragments', function ( $fragments ) {

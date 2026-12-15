@@ -28,7 +28,7 @@ function gg_article_body() {
 
 /** Products a text is about: the custom field "gg_products" (slugs), else its product cards and links, else the product names it mentions. */
 function gg_article_products( $max = 2 ) {
-	if ( ! function_exists( 'wc_get_product' ) ) {
+	if ( ! function_exists( 'wc_get_product' ) || post_password_required() ) {
 		return array();
 	}
 	$raw   = (string) get_post_field( 'post_content', get_the_ID() );
@@ -38,15 +38,14 @@ function gg_article_products( $max = 2 ) {
 	}
 	$out = array();
 	foreach ( array_unique( $slugs ) as $s ) {
-		$p       = get_page_by_path( $s, OBJECT, 'product' );
-		$product = $p && 'publish' === $p->post_status ? wc_get_product( $p->ID ) : null;
+		$product = gg_public_product( $s );
 		if ( $product && count( $out ) < $max ) {
 			$out[ $product->get_id() ] = $product;
 		}
 	}
 	if ( ! $out ) {
 		$text = wp_strip_all_tags( $raw );
-		$all  = wc_get_products( array( 'status' => 'publish', 'visibility' => 'catalog', 'limit' => 60, 'orderby' => 'menu_order', 'order' => 'ASC' ) );
+		$all  = array_values( array_filter( wc_get_products( array( 'status' => 'publish', 'visibility' => 'catalog', 'limit' => 60, 'orderby' => 'menu_order', 'order' => 'ASC' ) ), 'gg_product_is_public' ) );
 		foreach ( $all as $product ) {
 			if ( count( $out ) < $max && false !== mb_strpos( $text, $product->get_name() ) ) {
 				$out[ $product->get_id() ] = $product;
@@ -74,14 +73,13 @@ function gg_article_related( $n = 3 ) {
 /** A live product card inside a text: [gg_product slug="still-water-serum"]. Name, picture and price always come from the shop. */
 add_shortcode( 'gg_product', function ( $a ) {
 	$a = shortcode_atts( array( 'slug' => '', 'text' => '' ), $a );
-	$p = $a['slug'] ? get_page_by_path( sanitize_title( $a['slug'] ), OBJECT, 'product' ) : null;
-	$w = $p && 'publish' === $p->post_status && function_exists( 'wc_get_product' ) ? wc_get_product( $p->ID ) : null;
+	$w = $a['slug'] ? gg_public_product( sanitize_title( $a['slug'] ) ) : null;
 	if ( ! $w ) {
 		return '';
 	}
-	$img  = get_the_post_thumbnail_url( $p->ID, 'gg-card' );
+	$img  = get_the_post_thumbnail_url( $w->get_id(), 'gg-card' );
 	$text = $a['text'] ? $a['text'] : wp_trim_words( wp_strip_all_tags( $w->get_short_description() ), 22 );
-	return '<a class="a-prod" href="' . esc_url( get_permalink( $p ) ) . '">' . ( $img ? '<span class="im"><img src="' . esc_url( $img ) . '" alt="" loading="lazy"></span>' : '' )
+	return '<a class="a-prod" href="' . esc_url( $w->get_permalink() ) . '">' . ( $img ? '<span class="im"><img src="' . esc_url( $img ) . '" alt="" loading="lazy"></span>' : '' )
 		. '<span class="tx"><small>محصول مرتبط</small><b>' . esc_html( $w->get_name() ) . '</b><span>' . esc_html( $text ) . '</span></span>'
 		. '<span class="go"><em>' . gg_price( $w ) . '</em><i>' . gg_icon( 'arrow' ) . '</i></span></a>';
 } );

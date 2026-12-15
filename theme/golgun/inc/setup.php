@@ -44,3 +44,25 @@ add_filter( 'woocommerce_enqueue_styles', '__return_empty_array' );
 add_filter( 'woocommerce_currency_symbol', function ( $symbol, $currency ) {
 	return 'EUR' === $currency ? '€' : $symbol;
 }, 10, 2 );
+
+add_filter( 'wp_headers', function ( $headers ) {
+	$headers['X-Content-Type-Options'] = 'nosniff';
+	$headers['Referrer-Policy'] = 'strict-origin-when-cross-origin';
+	$headers['X-Frame-Options'] = 'SAMEORIGIN';
+	if ( is_ssl() ) {
+		$headers['Strict-Transport-Security'] = 'max-age=86400';
+	}
+	return $headers;
+} );
+
+add_action( 'template_redirect', function () {
+	$post = is_singular() ? get_queried_object() : null;
+	if ( $post instanceof WP_Post && '' !== $post->post_password ) {
+		nocache_headers();
+	}
+}, 0 );
+
+// Keep dashboard file editors disabled while Golgun is active; normal upgrades still work.
+add_filter( 'file_mod_allowed', function ( $allowed, $context ) {
+	return 'capability_edit_themes' === $context ? false : $allowed;
+}, 10, 2 );

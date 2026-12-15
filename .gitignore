@@ -5,6 +5,7 @@
 !/theme/
 !/deploy/
 !/docs/
+!/plugins/
 /deploy/*
 !/deploy/installer.tpl.php
 !/deploy/render.js

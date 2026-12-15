@@ -30,6 +30,9 @@ function gg_post_date( $post = null ) {
 
 /** Reading time in minutes, Persian digits. */
 function gg_post_minutes( $post = null ) {
+	if ( post_password_required( $post ) ) {
+		return '';
+	}
 	$words = preg_split( '/\s+/u', trim( wp_strip_all_tags( get_post_field( 'post_content', $post ) ) ), -1, PREG_SPLIT_NO_EMPTY );
 	return gg_fa_digits( max( 1, (int) ceil( count( $words ) / 200 ) ) );
 }
@@ -53,13 +56,16 @@ function gg_topics() {
 /** Post title with the design's accent on the word set in the custom field "gg_accent", if any. */
 function gg_post_title( $post = null ) {
 	$title = esc_html( get_the_title( $post ) );
+	if ( post_password_required( $post ) ) {
+		return $title;
+	}
 	$word  = esc_html( trim( (string) get_post_meta( get_post( $post )->ID, 'gg_accent', true ) ) );
 	return $word ? preg_replace( '/(?<!\pL)' . preg_quote( $word, '/' ) . '(?!\pL)/u', '<span class="it">' . $word . '</span>', $title, 1 ) : $title;
 }
 
 /** The post's picture as a responsive <img>. */
 function gg_post_img( $sizes, $eager = false, $post = null ) {
-	$id  = get_post_thumbnail_id( $post );
+	$id  = post_password_required( $post ) ? 0 : get_post_thumbnail_id( $post );
 	$alt = $id ? (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) : '';
 	$img = $id ? wp_get_attachment_image( $id, 'full', false, array( 'sizes' => $sizes, 'alt' => $alt, 'loading' => $eager ? 'eager' : 'lazy', 'fetchpriority' => $eager ? 'high' : 'auto', 'class' => '' ) ) : '';
 	return $img ? $img : '<img src="' . esc_url( gg_img( 'greenhouse.jpg' ) ) . '" alt="" loading="lazy">';

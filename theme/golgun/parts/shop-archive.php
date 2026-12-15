@@ -21,7 +21,7 @@ $gg_conc  = isset( gg_concern_labels()[ $gg_conc ] ) ? $gg_conc : '';
 $gg_sale  = ! empty( $_GET['sale'] ); // phpcs:ignore
 $gg_keep  = array_filter( array( 'concern' => $gg_conc, 'sale' => $gg_sale ? 1 : '' ) );
 $gg_order = isset( $_GET['orderby'] ) ? sanitize_key( wp_unslash( $_GET['orderby'] ) ) : '';
-$gg_list  = array_filter( array_map( 'wc_get_product', wp_list_pluck( $wp_query->posts, 'ID' ) ) );
+$gg_list  = array_filter( array_map( 'wc_get_product', wp_list_pluck( $wp_query->posts, 'ID' ) ), 'gg_product_is_public' );
 $gg_total = (int) $wp_query->found_posts;
 $gg_fits  = count( array_filter( $gg_list, function ( $p ) { return gg_fits( $p->get_id() ); } ) );
 // the avoid list and skin concerns only make sense where products carry a formula

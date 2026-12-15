@@ -7,9 +7,24 @@
  *  _gg_contains     : array of flagged compounds (e.g. 'lavender', 'linalool', 'essential oils')
  *  _gg_concerns     : array of concern keys (dryness, redness, sensitivity, barrier)
  *  _gg_badge        : '' | 'bestseller' | 'new' | 'start'
- * The avoid list is per visitor (cookie + localStorage in golgun.js) and matched here server-side for first paint.
+ * The avoid list is per visitor and matched server-side for first paint.
  */
 defined( 'ABSPATH' ) || exit;
+
+if ( ! is_admin() && isset( $_COOKIE['golgun_avoid'] ) && ! defined( 'DONOTCACHEPAGE' ) ) {
+	define( 'DONOTCACHEPAGE', true );
+}
+
+add_filter( 'wp_headers', function ( $headers ) {
+	$vary = $headers['Vary'] ?? '';
+	if ( ! preg_match( '/(?:^|,)\s*(Cookie|\*)\s*(?:,|$)/i', $vary ) ) {
+		$headers['Vary'] = '' === $vary ? 'Cookie' : $vary . ', Cookie';
+	}
+	if ( isset( $_COOKIE['golgun_avoid'] ) ) {
+		$headers = array_merge( $headers, wp_get_nocache_headers() );
+	}
+	return $headers;
+} );
 
 function gg_ingredients( $product_id ) {
 	$rows = get_post_meta( $product_id, '_gg_ingredients', true );
@@ -28,14 +43,29 @@ function gg_concerns( $product_id ) {
 
 /** The visitor's avoid list, normalised to lower-case words. */
 function gg_avoid_list() {
-	$raw = isset( $_COOKIE['golgun_avoid'] ) ? wp_unslash( $_COOKIE['golgun_avoid'] ) : '';
-	$list = $raw ? json_decode( $raw, true ) : null;
-	if ( ! is_array( $list ) ) {
-		$list = array();
+	static $normalized;
+	if ( isset( $normalized ) ) {
+		return $normalized;
 	}
-	return array_values( array_filter( array_map( function ( $w ) {
-		return mb_strtolower( trim( (string) $w ) );
-	}, $list ) ) );
+	$normalized = array();
+	$cookie = $_COOKIE['golgun_avoid'] ?? null;
+	if ( ! is_string( $cookie ) || strlen( $cookie ) > 3072 ) {
+		return $normalized;
+	}
+	$list = json_decode( wp_unslash( $cookie ), true, 2 );
+	if ( ! is_array( $list ) || ! array_is_list( $list ) ) {
+		return $normalized;
+	}
+	foreach ( array_slice( $list, 0, 12 ) as $entry ) {
+		if ( ! is_string( $entry ) ) {
+			continue;
+		}
+		$term = mb_strtolower( trim( $entry ) );
+		if ( '' !== $term && strlen( $term ) <= 64 && ! in_array( $term, $normalized, true ) ) {
+			$normalized[] = $term;
+		}
+	}
+	return $normalized;
 }
 
 /** Which avoid-list words this product clashes with. */

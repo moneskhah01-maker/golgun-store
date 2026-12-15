@@ -38,7 +38,7 @@ if ( $gg_cur ) {
 	</div>
 </div></section>
 
-<?php if ( $gg_cover ) : $post = get_post( $gg_cover ); setup_postdata( $post ); $gg_topic = gg_post_topic(); // phpcs:ignore ?>
+<?php if ( $gg_cover ) : $post = get_post( $gg_cover ); setup_postdata( $post ); $gg_topic = gg_post_topic(); $gg_minutes = gg_post_minutes(); // phpcs:ignore ?>
 <section class="jr-cover"><div class="wrap">
 	<article class="cover">
 		<div class="cover-pic"><?php echo gg_post_img( '(max-width:860px) 100vw, 760px', true ); // phpcs:ignore ?></div>
@@ -48,7 +48,7 @@ if ( $gg_cur ) {
 				<h2><a href="<?php the_permalink(); ?>"><?php echo gg_post_title(); // phpcs:ignore ?></a></h2>
 				<?php if ( has_excerpt() ) : ?><p class="lead"><?php echo esc_html( get_the_excerpt() ); ?></p><?php endif; ?>
 			</div>
-			<div class="cover-foot"><span class="btn" aria-hidden="true">ادامه مطلب<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore ?></span></span><span class="cover-meta"><time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( gg_post_date() ); ?></time><span><?php echo esc_html( gg_post_minutes() ); ?> دقیقه مطالعه</span></span></div>
+			<div class="cover-foot"><span class="btn" aria-hidden="true">ادامه مطلب<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore ?></span></span><span class="cover-meta"><time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( gg_post_date() ); ?></time><?php if ( '' !== $gg_minutes ) : ?><span><?php echo esc_html( $gg_minutes ); ?> دقیقه مطالعه</span><?php endif; ?></span></div>
 		</div>
 		<a class="cover-hit" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true"></a>
 	</article>

@@ -50,14 +50,39 @@ function gg_url( $key = 'home', $args = array() ) {
 	return $args ? add_query_arg( $args, $url ) : $url;
 }
 
+/** Whether a product belongs in the publicly promoted catalogue. */
+function gg_product_is_public( $product ) {
+	return $product instanceof WC_Product
+		&& 'publish' === $product->get_status()
+		&& '' === get_post_field( 'post_password', $product->get_id(), 'raw' )
+		&& in_array( $product->get_catalog_visibility(), array( 'visible', 'catalog' ), true )
+		&& $product->is_visible();
+}
+
+/** Look up a product for use outside its own page. */
+function gg_public_product( $slug ) {
+	$post = get_page_by_path( $slug, OBJECT, 'product' );
+	$product = $post && function_exists( 'wc_get_product' ) ? wc_get_product( $post->ID ) : null;
+	return gg_product_is_public( $product ) ? $product : null;
+}
+
 /** Product permalink by its slug (falls back to the shop). */
 function gg_product_url( $slug ) {
 	static $cache = array();
 	if ( ! isset( $cache[ $slug ] ) ) {
-		$post           = get_page_by_path( $slug, OBJECT, 'product' );
-		$cache[ $slug ] = $post ? get_permalink( $post ) : gg_url( 'shop' );
+		$product        = gg_public_product( $slug );
+		$cache[ $slug ] = $product ? $product->get_permalink() : gg_url( 'shop' );
 	}
 	return $cache[ $slug ];
+}
+
+/** Render the standard WordPress form before accessing a protected page's details. */
+function gg_password_form() {
+	?>
+	<section class="sec-tight"><div class="wrap prose">
+		<?php echo get_the_password_form(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WordPress generates the form markup. ?>
+	</div></section>
+	<?php
 }
 
 /** URL of a bundled design image. */

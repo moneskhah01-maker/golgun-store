@@ -3,17 +3,37 @@
   'use strict';
   var KEY = 'golgun_avoid';
   var DEFAULTS = (window.GG && GG.defaults) || [];
+  var encoder = new TextEncoder();
+  function cleanTerms(list) {
+    var terms = [];
+    if (!Array.isArray(list)) return terms;
+    list.slice(0, 12).forEach(function (value) {
+      if (typeof value !== 'string') return;
+      var term = value.trim().toLowerCase();
+      if (term && encoder.encode(term).length <= 64 && terms.indexOf(term) === -1) terms.push(term);
+    });
+    return terms;
+  }
+  function cookieValue() {
+    var match = document.cookie.match(/(?:^|;\s*)golgun_avoid=([^;]*)/);
+    return match ? match[1] : null;
+  }
   function read() {
-    var m = document.cookie.match(new RegExp('(?:^|; )' + KEY + '=([^;]*)'));
-    try { var v = m ? JSON.parse(decodeURIComponent(m[1])) : null; return Array.isArray(v) ? v : DEFAULTS.slice(); }
-    catch (e) { return DEFAULTS.slice(); }
+    var raw = cookieValue();
+    if (raw === null) return cleanTerms(DEFAULTS);
+    if (raw.length > 3072) return [];
+    try { return cleanTerms(JSON.parse(decodeURIComponent(raw))); }
+    catch (e) { return []; }
   }
   function write(list) {
-    var clean = list.map(function (s) { return String(s).trim().toLowerCase(); }).filter(Boolean);
-    clean = clean.filter(function (v, i) { return clean.indexOf(v) === i; });
-    document.cookie = KEY + '=' + encodeURIComponent(JSON.stringify(clean)) + '; path=/; max-age=31536000; SameSite=Lax';
-    return clean;
+    var clean = cleanTerms(list);
+    var secure = location.protocol === 'https:' ? '; Secure' : '';
+    var value = clean.length ? encodeURIComponent(JSON.stringify(clean)) : '';
+    document.cookie = KEY + '=' + value + '; Path=/; Max-Age=' + (clean.length ? 2592000 : 0) + '; SameSite=Lax' + secure;
   }
+  // Reissue old cookies with the shorter lifetime and HTTPS restriction on the first HTTPS visit.
+  if (cookieValue() !== null) write(read());
+
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   var FA = '۰۱۲۳۴۵۶۷۸۹';
   function fa(n) { return String(n).replace(/\d/g, function (d) { return FA[+d]; }); }
@@ -58,8 +78,10 @@
     }
     if (e.target.matches('[data-sub]')) {
       e.preventDefault(); var form = e.target;
-      fetch(form.getAttribute('action'), { method: 'POST', body: new FormData(form), credentials: 'same-origin' })
-        .then(function (r) { if (!r.ok) throw 0; toast('ممنون؛ ایمیل شما ثبت شد.'); form.reset(); })
+      var body = new FormData(form); body.set('gg_ajax', '1');
+      fetch(form.getAttribute('action'), { method: 'POST', body: body, credentials: 'same-origin' })
+        .then(function (r) { if (!r.ok) throw new Error('Subscription failed'); return r.json(); })
+        .then(function (result) { if (!result.success) throw new Error('Subscription failed'); toast('ممنون؛ ایمیل شما ثبت شد.'); form.reset(); })
         .catch(function () { toast('ثبت نشد، دوباره امتحان کنید.'); });
     }
   });
@@ -133,11 +155,8 @@
     fitCount.textContent = fa(fit) + '/' + fa(total);
   }
   paintAvoid();
-})();
 
-/* Home: formula tabs, hide toggle, discovery builder list, Enter-to-add in the finder; reload cards after avoid-list edits. */
-(function () {
-  'use strict';
+  /* Home: formula tabs, hide toggle, discovery builder list, Enter-to-add in the finder; reload cards after avoid-list edits. */
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-formula]'); if (!t) return;
     document.querySelectorAll('[data-formula]').forEach(function (b) { b.setAttribute('aria-selected', b === t ? 'true' : 'false'); });
@@ -158,9 +177,15 @@
   var b = document.querySelector('[data-builder-avoid]');
   function paintBuilder() {
     if (!b) return;
-    var m = document.cookie.match(/(?:^|; )golgun_avoid=([^;]*)/), list;
-    try { list = m ? JSON.parse(decodeURIComponent(m[1])) : (window.GG && GG.defaults) || []; } catch (x) { list = []; }
-    b.innerHTML = list.map(function (a) { return '<span class="chip on" style="height:26px;font-size:12px">' + String(a).replace(/[<>&"]/g, '') + '</span>'; }).join(' ');
+    var chips = read().map(function (term) {
+      var chip = document.createElement('span');
+      chip.className = 'chip on';
+      chip.style.height = '26px';
+      chip.style.fontSize = '12px';
+      chip.textContent = term;
+      return chip;
+    });
+    b.replaceChildren(...chips);
   }
   paintBuilder();
   // cards are rendered on the server from the avoid cookie: refresh them after a change

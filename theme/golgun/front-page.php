@@ -4,7 +4,12 @@
  */
 defined( 'ABSPATH' ) || exit;
 get_header();
-$all   = wc_get_products( array( 'status' => 'publish', 'limit' => 4, 'orderby' => 'menu_order', 'order' => 'ASC' ) );
+if ( is_page() && post_password_required( get_queried_object_id() ) ) {
+	gg_password_form();
+	get_footer();
+	return;
+}
+$all   = wc_get_products( array( 'status' => 'publish', 'visibility' => 'catalog', 'limit' => 4, 'orderby' => 'menu_order', 'order' => 'ASC' ) );
 $avoid = gg_avoid_list();
 ?>
 <!-- hero -->
@@ -35,15 +40,14 @@ $avoid = gg_avoid_list();
 			<div class="hero-pic">
 				<img src="<?php echo esc_url( gg_img( 'hero-woman.jpg' ) ); ?>" alt="زنی با پوست مرطوب که کرم صورت را کنار گونه‌اش گرفته است">
 				<?php
-				$match = get_page_by_path( 'moss-barrier-cream', OBJECT, 'product' );
-				$mp    = $match ? wc_get_product( $match->ID ) : null;
+				$mp = gg_public_product( 'moss-barrier-cream' );
 				if ( $mp ) :
-					$mcat = gg_product_cat( $match->ID );
+					$mcat = gg_product_cat( $mp->get_id() );
 					?>
-				<a class="match" href="<?php echo esc_url( get_permalink( $match ) ); ?>">
+				<a class="match" href="<?php echo esc_url( $mp->get_permalink() ); ?>">
 					<span class="mono">پیشنهاد گلگون</span>
-					<b><?php echo esc_html( get_the_title( $match ) ); ?></b>
-					<span class="row"><span><?php echo esc_html( implode( ' · ', array_filter( array( $mcat ? $mcat->name : '', (string) get_post_meta( $match->ID, '_gg_size', true ) ) ) ) ); ?></span><span class="go"><?php echo gg_icon( 'arrow' ); // phpcs:ignore ?></span></span>
+					<b><?php echo esc_html( $mp->get_name() ); ?></b>
+					<span class="row"><span><?php echo esc_html( implode( ' · ', array_filter( array( $mcat ? $mcat->name : '', (string) get_post_meta( $mp->get_id(), '_gg_size', true ) ) ) ) ); ?></span><span class="go"><?php echo gg_icon( 'arrow' ); // phpcs:ignore ?></span></span>
 				</a>
 				<?php endif; ?>
 			</div>
@@ -139,8 +143,10 @@ $fslugs = array( 'moss-barrier-cream', 'still-water-serum', 'field-calm-oil' );
 $fpics  = array( 'moss-barrier-cream' => 'sphere.jpg', 'still-water-serum' => 'arm-dropper.jpg', 'field-calm-oil' => 'centella.jpg' );
 $fprods = array();
 foreach ( $fslugs as $s ) {
-	$po = get_page_by_path( $s, OBJECT, 'product' );
-	if ( $po ) { $fprods[ $s ] = wc_get_product( $po->ID ); }
+	$product = gg_public_product( $s );
+	if ( $product ) {
+		$fprods[ $s ] = $product;
+	}
 }
 if ( $fprods ) : ?>
 <section class="sec cream" id="formula" aria-labelledby="h-04">
@@ -216,6 +222,7 @@ if ( $fprods ) : ?>
 </section>
 
 <!-- 07 discovery set -->
+<?php $gg_set = gg_public_product( 'discovery-set' ); if ( $gg_set ) : ?>
 <section class="sec warm" aria-labelledby="h-07">
 	<div class="wrap">
 		<div class="set set-panel blush-diag">
@@ -231,8 +238,8 @@ if ( $fprods ) : ?>
 						<li><span class="t"><?php echo gg_icon( 'check' ); ?></span>شیر پاک‌کن شبنم<small>۵ میلی‌لیتر</small></li>
 					</ul>
 					<div class="foot">
-						<div><b><?php $gg_set = get_page_by_path( 'discovery-set', OBJECT, 'product' ); $gg_set = $gg_set ? wc_get_product( $gg_set->ID ) : null; echo $gg_set ? gg_price( $gg_set ) : ''; // phpcs:ignore ?></b><p>ارسال رایگان برای این ست</p></div>
-						<a class="btn green" href="<?php echo esc_url( gg_product_url( 'discovery-set' ) ); ?>">خرید ست<span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a>
+						<div><b><?php echo gg_price( $gg_set ); // phpcs:ignore ?></b><p>ارسال رایگان برای این ست</p></div>
+						<a class="btn green" href="<?php echo esc_url( $gg_set->get_permalink() ); ?>">خرید ست<span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a>
 					</div>
 				</div>
 			</div>
@@ -241,4 +248,5 @@ if ( $fprods ) : ?>
 	</div>
 </section>
 <?php
+endif;
 get_footer();

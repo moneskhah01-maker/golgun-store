@@ -9,6 +9,8 @@ $slug  = get_post_field( 'post_name', get_queried_object_id() );
 $parts = array( 'about', 'faq', 'contact' );
 if ( is_404() ) {
 	get_template_part( 'parts/page-404' );
+} elseif ( post_password_required( get_queried_object_id() ) ) {
+	gg_password_form();
 } elseif ( in_array( $slug, $parts, true ) ) {
 	get_template_part( 'parts/page-' . $slug );
 } elseif ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() || is_account_page() ) ) {

@@ -10,13 +10,13 @@ defined( 'ABSPATH' ) || exit;
 		<p class="label mono"><i></i>خبرنامه<i></i></p>
 		<h2 class="h2">از <span class="it">محصولات جدید</span> باخبر شوید.</h2>
 		<form class="sub" data-sub method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-			<input type="hidden" name="action" value="gg_contact">
-			<input type="hidden" name="topic" value="عضویت در نامه‌ی ماهانه">
-			<?php wp_nonce_field( 'gg_contact', 'gg_nonce' ); ?>
-			<input type="email" name="email" placeholder="ایمیل شما" aria-label="ایمیل" required>
-			<input type="hidden" name="message" value="درخواست عضویت">
+			<input type="hidden" name="action" value="gg_newsletter">
+			<?php wp_nonce_field( 'gg_newsletter', 'gg_nonce' ); ?>
+			<input type="email" name="email" maxlength="254" placeholder="ایمیل شما" aria-label="ایمیل" required>
+			<input type="text" name="gg_website" hidden tabindex="-1" autocomplete="off">
 			<button type="submit">عضویت در خبرنامه</button>
 		</form>
+		<?php if ( '1' === ( $_GET['subscribed'] ?? '' ) ) : ?><p role="status">ممنون؛ ایمیل شما ثبت شد.</p><?php elseif ( 'error' === ( $_GET['subscribed'] ?? '' ) ) : ?><p role="alert">ثبت نشد، دوباره امتحان کنید.</p><?php endif; ?>
 		<p class="note">حداکثر ماهی یک ایمیل می‌فرستیم.</p>
 		<nav class="fc-links" aria-label="پاورقی">
 			<?php foreach ( gg_menu( 'footer' ) as $gg_m ) : ?><a href="<?php echo esc_url( $gg_m['url'] ); ?>"><?php echo esc_html( $gg_m['title'] ); ?></a><?php endforeach; ?>

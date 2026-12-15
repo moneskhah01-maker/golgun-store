@@ -37,7 +37,7 @@ do_action( 'woocommerce_before_customer_login_form' );
 				<?php do_action( 'woocommerce_login_form' ); ?>
 				<div class="row-between">
 					<label class="woocommerce-form__label woocommerce-form__label-for-checkbox woocommerce-form-login__rememberme">
-						<input class="woocommerce-form__input woocommerce-form__input-checkbox" name="rememberme" type="checkbox" id="rememberme" value="forever" checked /> <span>مرا به خاطر بسپار</span>
+						<input class="woocommerce-form__input woocommerce-form__input-checkbox" name="rememberme" type="checkbox" id="rememberme" value="forever" /> <span>مرا به خاطر بسپار</span>
 					</label>
 					<a class="u" href="<?php echo esc_url( wp_lostpassword_url() ); ?>">رمز را فراموش کرده‌اید؟</a>
 				</div>
@@ -52,12 +52,12 @@ do_action( 'woocommerce_before_customer_login_form' );
 				<?php if ( 'no' === get_option( 'woocommerce_registration_generate_username' ) ) : ?>
 					<p class="woocommerce-form-row form-row">
 						<label for="reg_username">نام کاربری&nbsp;<span class="required" aria-hidden="true">*</span></label>
-						<input type="text" class="woocommerce-Input input-text" name="username" id="reg_username" autocomplete="username" value="<?php echo ( ! empty( $_POST['username'] ) ) ? esc_attr( wp_unslash( $_POST['username'] ) ) : ''; ?>" required aria-required="true" />
+						<input type="text" class="woocommerce-Input input-text" name="username" id="reg_username" autocomplete="username" value="<?php echo ( ! empty( $_POST['username'] ) && is_string( $_POST['username'] ) ) ? esc_attr( wp_unslash( $_POST['username'] ) ) : ''; ?>" required aria-required="true" />
 					</p>
 				<?php endif; ?>
 				<p class="woocommerce-form-row form-row">
 					<label for="reg_email">ایمیل&nbsp;<span class="required" aria-hidden="true">*</span></label>
-					<input type="email" class="woocommerce-Input input-text" name="email" id="reg_email" autocomplete="email" value="<?php echo ( ! empty( $_POST['email'] ) ) ? esc_attr( wp_unslash( $_POST['email'] ) ) : ''; ?>" required aria-required="true" />
+					<input type="email" class="woocommerce-Input input-text" name="email" id="reg_email" autocomplete="email" value="<?php echo ( ! empty( $_POST['email'] ) && is_string( $_POST['email'] ) ) ? esc_attr( wp_unslash( $_POST['email'] ) ) : ''; ?>" required aria-required="true" />
 				</p>
 				<?php if ( 'no' === get_option( 'woocommerce_registration_generate_password' ) ) : ?>
 					<p class="woocommerce-form-row form-row">

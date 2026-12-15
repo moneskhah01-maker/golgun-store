@@ -168,6 +168,7 @@ function gg_menu_fallback( $location ) {
 /** The shop and category pages run on the main query: category, price order and skin concern. */
 add_action( 'woocommerce_product_query', function ( $q ) {
 	$q->set( 'posts_per_page', 24 );
+	$q->set( 'has_password', false );
 	$c = isset( $_GET['concern'] ) ? sanitize_key( wp_unslash( $_GET['concern'] ) ) : '';
 	if ( $c && isset( gg_concern_labels()[ $c ] ) ) {
 		$mq   = array_filter( (array) $q->get( 'meta_query' ) );

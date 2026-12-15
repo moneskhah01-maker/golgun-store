@@ -22,17 +22,18 @@ $gg_sent = isset( $_GET['sent'] ) ? sanitize_key( wp_unslash( $_GET['sent'] ) ) 
 				<?php if ( '1' === $gg_sent ) : ?>
 					<div class="info-card blush-diag" role="status" style="margin-bottom:22px"><span class="mono">پیام رسید</span><b>ممنون، پیامتان به دست ما رسید.</b><p>ظرف یک روز کاری پاسخ می‌دهیم.</p></div>
 				<?php elseif ( 'error' === $gg_sent ) : ?>
-					<div class="info-card" role="alert" style="margin-bottom:22px"><span class="mono">ارسال نشد</span><b>ایمیل و متن پیام را وارد کنید.</b><p>بدون این دو نمی‌توانیم پاسخ دهیم.</p></div>
+					<div class="info-card" role="alert" style="margin-bottom:22px"><span class="mono">ارسال نشد</span><b>اطلاعات فرم را بررسی کنید و دوباره تلاش کنید.</b></div>
 				<?php endif; ?>
 				<div class="fgrid">
-					<label class="input"><span>نام</span><input name="name" required autocomplete="name"></label>
-					<label class="input"><span>ایمیل</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
+					<label class="input"><span>نام</span><input name="name" maxlength="100" required autocomplete="name"></label>
+					<label class="input"><span>ایمیل</span><input name="email" type="email" maxlength="254" required autocomplete="email" dir="ltr"></label>
 					<label class="input"><span>موضوع</span>
 						<select name="topic"><option>سؤال درباره‌ی محصول</option><option>پیگیری سفارش</option><option>بازگشت کالا</option><option>حساسیت پوستی</option><option>همکاری و خرید عمده</option></select>
 					</label>
-					<label class="input"><span>شماره سفارش، اگر دارید</span><input name="order" inputmode="numeric" dir="ltr"></label>
-					<label class="input w2"><span>پیام</span><textarea name="message" required></textarea></label>
+					<label class="input"><span>شماره سفارش، اگر دارید</span><input name="order" maxlength="20" inputmode="numeric" dir="ltr"></label>
+					<label class="input w2"><span>پیام</span><textarea name="message" maxlength="4000" required></textarea></label>
 				</div>
+				<input type="text" name="gg_website" hidden tabindex="-1" autocomplete="off">
 				<button class="btn green" type="submit" style="margin-top:22px">ارسال پیام<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span></button>
 			</form>
 

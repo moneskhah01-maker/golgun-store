@@ -4,6 +4,10 @@
  * Everything adapts to the text: no headings → no contents list; no picture → the words take the whole cover.
  */
 defined( 'ABSPATH' ) || exit;
+if ( post_password_required() ) {
+	gg_password_form();
+	return;
+}
 list( $gg_html, $gg_toc ) = gg_article_body();
 $gg_topic   = gg_post_topic();
 $gg_prods   = gg_article_products();

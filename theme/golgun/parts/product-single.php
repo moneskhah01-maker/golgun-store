@@ -2,6 +2,10 @@
 /** Product — design's product.html: gallery, size, qty, fit box, ingredient table. */
 defined( 'ABSPATH' ) || exit;
 while ( have_posts() ) : the_post();
+	if ( post_password_required() ) {
+		gg_password_form();
+		continue;
+	}
 	$product = wc_get_product( get_the_ID() );
 	$id      = get_the_ID();
 	$avoid   = gg_avoid_list();
@@ -97,7 +101,7 @@ while ( have_posts() ) : the_post();
 			<div class="side"><p class="lead">محصولات دیگری که ممکن است بپسندید.</p><a class="link" href="<?php echo esc_url( gg_url( 'shop' ) ); ?>"><span>مشاهده همه محصولات</span><span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a></div></div>
 		<div class="grid4">
 			<?php
-			$rel = wc_get_products( array( 'status' => 'publish', 'limit' => 12, 'exclude' => array( $id ) ) );
+			$rel = array_filter( wc_get_products( array( 'status' => 'publish', 'limit' => 12, 'exclude' => array( $id ) ) ), 'gg_product_is_public' );
 			$rel = array_slice( array_values( array_filter( $rel, function ( $p ) use ( $avoid ) { return gg_fits( $p->get_id(), $avoid ); } ) ), 0, 4 );
 			foreach ( $rel as $p ) { gg_product_card( $p ); } ?>
 		</div>
