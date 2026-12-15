@@ -106,3 +106,18 @@ add_action( 'after_switch_theme', function () { // fires once, right after an ad
 	}
 	flush_rewrite_rules();
 } );
+
+/**
+ * Every theme stylesheet and script carries a short tag that changes with each theme version, so browsers fetch
+ * the new file after an update. Security plugins that remove "ver" (and long browser caching) would otherwise keep
+ * visitors on the old files for days. The tag is a hash: it does not reveal the version number.
+ */
+function gg_asset_tag( $src, $handle ) {
+	if ( is_string( $src ) && 0 === strpos( (string) $handle, 'golgun' ) ) {
+		$src = remove_query_arg( 'ver', $src );
+		$src = add_query_arg( 'gv', substr( md5( GG_VER . '|' . $handle ), 0, 10 ), $src );
+	}
+	return $src;
+}
+add_filter( 'style_loader_src', 'gg_asset_tag', PHP_INT_MAX, 2 );
+add_filter( 'script_loader_src', 'gg_asset_tag', PHP_INT_MAX, 2 );
