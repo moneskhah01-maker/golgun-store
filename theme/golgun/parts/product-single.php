@@ -74,7 +74,7 @@ while ( have_posts() ) : the_post();
 				</form>
 				<?php elseif ( gg_option_attribute( $product ) ) : gg_options_form( $product ); ?>
 				<?php endif; ?>
-				<p class="trustline mono"><span><?php echo gg_icon( 'truck' ); // phpcs:ignore ?>ارسال رایگان برای خرید از <?php echo gg_amount( 60 ); // phpcs:ignore ?></span><span><?php echo gg_icon( 'back' ); // phpcs:ignore ?>۳۰ روز مهلت بازگشت، حتی باز شده</span></p>
+				<p class="trustline mono"><span><?php echo gg_icon( 'truck' ); // phpcs:ignore ?>ارسال رایگان برای خرید از <?php echo gg_shipping_amount( 'free', 60 ); // phpcs:ignore ?></span><span><?php echo gg_icon( 'back' ); // phpcs:ignore ?>۳۰ روز مهلت بازگشت، حتی باز شده</span></p>
 				<?php if ( $ings ) : ?><div class="glance">
 					<div><span>روش مصرف</span>صبح و شب، روی پوست تمیز؛ مقدار کمی را آرام روی صورت پخش کنید.</div>
 					<div><span>نگهداری</span>در جای خنک و دور از نور مستقیم خورشید.</div>

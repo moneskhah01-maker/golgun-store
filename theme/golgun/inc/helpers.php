@@ -125,7 +125,38 @@ function gg_is_toman() {
 	return function_exists( 'get_woocommerce_currency' ) && 'IRT' === get_woocommerce_currency();
 }
 
-/** An amount written in the texts (shipping, free-shipping limit), kept in euro and shown in the store's currency. */
+/**
+ * Shipping amounts written in the texts, read from WooCommerce → Settings → Shipping (the Iran zone),
+ * so the product page, home page and FAQ always say what checkout charges.
+ * $kind: 'free' (free-shipping minimum), 'standard' (the regular flat rate), 'express' (the flat rate titled «سریع»).
+ * Falls back to the design's euro amount only when the store has no such method.
+ */
+function gg_shipping_amount( $kind, $eur_fallback ) {
+	static $rates = null;
+	if ( null === $rates ) {
+		$rates = array();
+		if ( class_exists( 'WC_Shipping_Zones' ) ) {
+			foreach ( WC_Shipping_Zones::get_zones() as $zone ) {
+				foreach ( $zone['shipping_methods'] as $m ) {
+					if ( 'yes' !== $m->enabled ) {
+						continue;
+					}
+					if ( 'free_shipping' === $m->id && is_numeric( $m->get_option( 'min_amount' ) ) && ! isset( $rates['free'] ) ) {
+						$rates['free'] = (float) $m->get_option( 'min_amount' );
+					} elseif ( 'flat_rate' === $m->id && is_numeric( $m->get_option( 'cost' ) ) ) {
+						$k = false !== mb_strpos( (string) $m->get_title(), 'سریع' ) ? 'express' : 'standard';
+						if ( ! isset( $rates[ $k ] ) ) {
+							$rates[ $k ] = (float) $m->get_option( 'cost' );
+						}
+					}
+				}
+			}
+		}
+	}
+	return isset( $rates[ $kind ] ) ? '<bdi>' . esc_html( gg_money( $rates[ $kind ] ) ) . '</bdi>' : gg_amount( $eur_fallback );
+}
+
+/** An amount written in the texts, kept in euro and shown in the store's currency. */
 function gg_amount( $eur ) {
 	$rate = (float) get_option( 'gg_eur_rate', 320000 );
 	return '<bdi>' . esc_html( gg_money( gg_is_toman() ? round( $eur * $rate, -3 ) : $eur ) ) . '</bdi>';

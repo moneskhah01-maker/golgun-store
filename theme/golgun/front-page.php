@@ -53,7 +53,7 @@ $avoid = gg_avoid_list();
 			</div>
 		</div>
 		<ul class="hero-perks">
-			<li><i><?php echo gg_icon( 'truck' ); // phpcs:ignore ?></i><span><b>ارسال رایگان</b><small>برای خرید از <?php echo gg_amount( 60 ); // phpcs:ignore ?> به بالا</small></span></li>
+			<li><i><?php echo gg_icon( 'truck' ); // phpcs:ignore ?></i><span><b>ارسال رایگان</b><small>برای خرید از <?php echo gg_shipping_amount( 'free', 60 ); // phpcs:ignore ?> به بالا</small></span></li>
 			<li><i><?php echo gg_icon( 'back' ); // phpcs:ignore ?></i><span><b>۳۰ روز مهلت بازگشت</b><small>حتی اگر محصول را باز کرده باشید</small></span></li>
 			<li><i><?php echo gg_icon( 'drop' ); // phpcs:ignore ?></i><span><b>اول نمونه، بعد خرید</b><small>سه نمونه‌ی ۵ میلی‌لیتری در یک ست</small></span></li>
 			<li><i><?php echo gg_icon( 'card' ); // phpcs:ignore ?></i><span><b>پرداخت راحت</b><small>کارت‌به‌کارت یا موقع تحویل</small></span></li>
