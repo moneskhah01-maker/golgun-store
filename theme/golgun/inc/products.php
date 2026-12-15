@@ -15,6 +15,22 @@ if ( ! is_admin() && isset( $_COOKIE['golgun_avoid'] ) && ! defined( 'DONOTCACHE
 	define( 'DONOTCACHEPAGE', true );
 }
 
+// Page caches that answer before WordPress loads must also pass visitors with an avoid list to WordPress,
+// or their sensitivity warnings would be missing (WP Rocket, LiteSpeed Cache, WP Super Cache).
+add_filter( 'rocket_cache_reject_cookies', function ( $cookies ) {
+	$cookies[] = 'golgun_avoid';
+	return $cookies;
+} );
+add_filter( 'litespeed_vary_cookies', function ( $cookies ) {
+	$cookies[] = 'golgun_avoid';
+	return $cookies;
+} );
+add_action( 'init', function () {
+	if ( function_exists( 'wpsc_add_cookie' ) ) {
+		wpsc_add_cookie( 'golgun_avoid' );
+	}
+} );
+
 add_filter( 'wp_headers', function ( $headers ) {
 	$vary = $headers['Vary'] ?? '';
 	if ( ! preg_match( '/(?:^|,)\s*(Cookie|\*)\s*(?:,|$)/i', $vary ) ) {

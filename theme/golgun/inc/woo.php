@@ -87,19 +87,44 @@ add_filter( 'woocommerce_checkout_fields', function ( $fields ) {
 /** Amounts in the bag, checkout and e-mails carry Persian digits too. */
 add_filter( 'formatted_woocommerce_price', function ( $price ) { return gg_fa_digits( $price ); } );
 
-/** Whole-number discount of a product on sale, 0 otherwise. */
-function gg_discount( $product ) {
-	$reg = (float) ( $product->is_type( 'variable' ) ? $product->get_variation_regular_price( 'max' ) : $product->get_regular_price() );
-	$now = (float) $product->get_price();
-	return $product->is_on_sale() && $reg > $now ? (int) round( ( 1 - $now / $reg ) * 100 ) : 0;
+/**
+ * The price shown for a product: [ price now, its own regular price, whether options cost differently ].
+ * A product with options shows its cheapest option, compared with that same option's regular price,
+ * so a sale on one shade is never shown as a discount on the whole product. Null when there is no price.
+ */
+function gg_price_parts( $product ) {
+	if ( $product->is_type( 'variable' ) ) {
+		$p = $product->get_variation_prices( true );
+		if ( empty( $p['price'] ) ) {
+			return null;
+		}
+		$vid = array_key_first( $p['price'] );
+		return array( (float) $p['price'][ $vid ], (float) ( $p['regular_price'][ $vid ] ?? $p['price'][ $vid ] ), min( $p['price'] ) !== max( $p['price'] ) );
+	}
+	if ( '' === $product->get_price() ) {
+		return null;
+	}
+	$now = (float) wc_get_price_to_display( $product );
+	$reg = '' !== $product->get_regular_price() ? (float) wc_get_price_to_display( $product, array( 'price' => $product->get_regular_price() ) ) : $now;
+	return array( $now, $reg, false );
 }
 
-/** Price, with the struck-through regular price beside it when the product is on sale. */
+/** Whole-number discount of a product on sale, 0 otherwise. */
+function gg_discount( $product ) {
+	$pp = gg_price_parts( $product );
+	return $pp && $product->is_on_sale() && $pp[1] > $pp[0] ? (int) round( ( 1 - $pp[0] / $pp[1] ) * 100 ) : 0;
+}
+
+/** Price, with the struck-through regular price beside it when the product is on sale; "از" when options cost differently. */
 function gg_price( $product ) {
-	$now = esc_html( gg_money( $product->get_price() ) );
-	if ( ! gg_discount( $product ) ) {
-		return '<bdi>' . $now . '</bdi>';
+	$pp = gg_price_parts( $product );
+	if ( ! $pp ) {
+		return '';
 	}
-	$reg = esc_html( gg_money( $product->is_type( 'variable' ) ? $product->get_variation_regular_price( 'max' ) : $product->get_regular_price() ) );
-	return '<del><bdi>' . $reg . '</bdi></del> <ins><bdi>' . $now . '</bdi></ins>';
+	$from = $pp[2] ? 'از ' : '';
+	$now  = esc_html( gg_money( $pp[0] ) );
+	if ( ! gg_discount( $product ) ) {
+		return $from . '<bdi>' . $now . '</bdi>';
+	}
+	return $from . '<del><bdi>' . esc_html( gg_money( $pp[1] ) ) . '</bdi></del> <ins><bdi>' . $now . '</bdi></ins>';
 }

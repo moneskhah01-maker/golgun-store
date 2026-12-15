@@ -166,6 +166,9 @@ function gg_article_texts_apply() {
 }
 
 add_action( 'admin_init', function () {
+	if ( ! gg_owner_setup() ) {
+		return;
+	}
 	if ( ! wp_doing_ajax() && ! get_option( 'gg_articles_ver' ) && current_user_can( 'manage_options' ) ) {
 		update_option( 'gg_articles_ver', 1 );
 		update_option( 'gg_articles_log', gg_article_texts_apply(), false );

@@ -66,3 +66,43 @@ add_action( 'template_redirect', function () {
 add_filter( 'file_mod_allowed', function ( $allowed, $context ) {
 	return 'capability_edit_themes' === $context ? false : $allowed;
 }, 10, 2 );
+
+/**
+ * On activation the theme's own pages are created when they are missing (never changed when they exist):
+ * categories, journal, about, contact, FAQ. A site still showing its latest posts on the home page gets
+ * a «خانه» front page and the journal as its posts page, which the theme's home and journal need.
+ */
+add_action( 'after_switch_theme', function () { // fires once, right after an administrator switched to this theme
+	$titles = array( 'categories' => 'دسته‌ها', 'journal' => 'مجله', 'about' => 'درباره ما', 'contact' => 'تماس', 'faq' => 'پرسش‌ها' );
+	$ids    = array();
+	foreach ( gg_page_slugs() as $key => $slug ) {
+		$page = get_page_by_path( $slug );
+		$ids[ $key ] = $page ? (int) $page->ID : (int) wp_insert_post( array(
+			'post_type'   => 'page',
+			'post_status' => 'publish',
+			'post_name'   => $slug,
+			'post_title'  => $titles[ $key ] ?? $slug,
+		) );
+	}
+	if ( 'posts' === get_option( 'show_on_front' ) && ! (int) get_option( 'page_on_front' ) && ! (int) get_option( 'page_for_posts' ) ) {
+		$home = get_page_by_path( 'home' );
+		$hid  = $home ? (int) $home->ID : (int) wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'home', 'post_title' => 'خانه' ) );
+		if ( $hid && ! empty( $ids['journal'] ) ) {
+			update_option( 'page_on_front', $hid );
+			update_option( 'page_for_posts', $ids['journal'] );
+			update_option( 'show_on_front', 'page' );
+		}
+	}
+	// The theme's bag and checkout are the classic WooCommerce templates (woocommerce/cart, woocommerce/checkout):
+	// WooCommerce's default block pages become the classic shortcodes; a page someone has edited is left alone.
+	if ( function_exists( 'wc_get_page_id' ) ) {
+		foreach ( array( 'cart' => '[woocommerce_cart]', 'checkout' => '[woocommerce_checkout]' ) as $key => $code ) {
+			$pid  = (int) wc_get_page_id( $key );
+			$body = $pid > 0 ? (string) get_post_field( 'post_content', $pid ) : '';
+			if ( $pid > 0 && preg_match( '#^\s*<!-- wp:woocommerce/' . $key . '[\s{/-]#', $body ) ) {
+				wp_update_post( array( 'ID' => $pid, 'post_content' => $code ) );
+			}
+		}
+	}
+	flush_rewrite_rules();
+} );

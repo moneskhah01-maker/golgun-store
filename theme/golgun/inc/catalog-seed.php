@@ -185,6 +185,9 @@ function gg_topics_rename() {
 	}
 }
 add_action( 'admin_init', function () {
+	if ( ! gg_owner_setup() ) {
+		return;
+	}
 	if ( ! wp_doing_ajax() && 1 > (int) get_option( 'gg_topics_ver' ) && current_user_can( 'manage_categories' ) ) {
 		update_option( 'gg_topics_ver', 1 );
 		gg_topics_rename();
@@ -208,12 +211,18 @@ function gg_catalog_images_step( $max = 5 ) {
 }
 
 add_action( 'admin_init', function () {
+	if ( ! gg_owner_setup() ) {
+		return;
+	}
 	if ( ! wp_doing_ajax() && current_user_can( 'manage_woocommerce' ) && get_option( 'gg_catalog_images' ) ) {
 		gg_catalog_images_step();
 	}
 }, 20 );
 
 add_action( 'admin_init', function () {
+	if ( ! gg_owner_setup() ) {
+		return;
+	}
 	if ( wp_doing_ajax() || 1 <= (int) get_option( 'gg_catalog_ver' ) || ! current_user_can( 'manage_woocommerce' ) || ! taxonomy_exists( 'product_cat' ) ) {
 		return;
 	}
@@ -255,6 +264,9 @@ function gg_catalog_owner_list() {
 }
 
 add_action( 'admin_init', function () {
+	if ( ! gg_owner_setup() ) {
+		return;
+	}
 	if ( ! wp_doing_ajax() && 2 > (int) get_option( 'gg_catalog_ver' ) && 1 <= (int) get_option( 'gg_catalog_ver' ) && current_user_can( 'manage_woocommerce' ) && taxonomy_exists( 'product_cat' ) && gg_catalog_owner_list() ) {
 		update_option( 'gg_catalog_ver', 2 );
 	}
@@ -279,6 +291,9 @@ function gg_catalog_remove_old() {
 	}
 }
 add_action( 'admin_init', function () {
+	if ( ! gg_owner_setup() ) {
+		return;
+	}
 	if ( ! wp_doing_ajax() && 2 <= (int) get_option( 'gg_catalog_ver' ) && 3 > (int) get_option( 'gg_catalog_ver' ) && current_user_can( 'manage_woocommerce' ) ) {
 		gg_catalog_remove_old();
 		update_option( 'gg_catalog_ver', 3 );
@@ -287,6 +302,9 @@ add_action( 'admin_init', function () {
 
 /** Links to the deleted sub-categories land on face care. */
 add_action( 'template_redirect', function () {
+	if ( ! gg_owner_setup() ) {
+		return;
+	}
 	if ( is_404() && preg_match( '#/product-category/skincare/face-care/(cleansers|serums|moisturisers|oils|mists|sets)/?$#', wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ) ?: '' ) ) {
 		wp_safe_redirect( home_url( '/product-category/skincare/face-care/' ), 301 );
 		exit;
@@ -295,6 +313,9 @@ add_action( 'template_redirect', function () {
 
 /** "رویکرد ما" becomes "درباره ما" in the menus and as the page's own title (owner, 2026-12-07). Runs once. */
 add_action( 'admin_init', function () {
+	if ( ! gg_owner_setup() ) {
+		return;
+	}
 	if ( wp_doing_ajax() || get_option( 'gg_about_renamed' ) || ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
@@ -308,6 +329,9 @@ add_action( 'admin_init', function () {
 
 /** Site tagline, two product texts and one category text that still spoke as a maker, not a shop (2026-12-07). Only untouched ones change. */
 add_action( 'admin_init', function () {
+	if ( ! gg_owner_setup() ) {
+		return;
+	}
 	if ( wp_doing_ajax() || get_option( 'gg_shop_words' ) || ! current_user_can( 'manage_options' ) || ! function_exists( 'wc_get_product' ) ) {
 		return;
 	}
@@ -373,10 +397,13 @@ function gg_toman_apply( $rate, $discount = true ) {
 	if ( 'EUR' !== get_option( 'woocommerce_currency' ) ) {
 		return array( 'not euro' );
 	}
+	if ( get_option( 'gg_price_eur' ) || $rate < 1000 || $rate > 10000000 ) {
+		return array( 'refused: already converted once, or the rate is out of range' );
+	}
 	$off  = array( 'still-water-serum', 'centella-water-gel', 'cucumber-cooling-mist' );
 	$keep = array();
 	$log  = array();
-	foreach ( wc_get_products( array( 'limit' => -1, 'type' => 'simple', 'status' => array( 'publish', 'draft', 'private', 'pending' ) ) ) as $p ) {
+	foreach ( wc_get_products( array( 'limit' => -1, 'type' => array( 'simple', 'variation' ), 'status' => array( 'publish', 'draft', 'private', 'pending' ) ) ) as $p ) {
 		$reg = (float) $p->get_regular_price();
 		if ( $reg <= 0 ) {
 			continue;
@@ -404,6 +431,9 @@ function gg_toman_apply( $rate, $discount = true ) {
 }
 /* Never by itself: the owner enters the rate and presses the button in the dashboard. */
 add_action( 'admin_notices', function () {
+	if ( ! gg_owner_setup() ) {
+		return;
+	}
 	if ( ! current_user_can( 'manage_woocommerce' ) || 'EUR' !== get_option( 'woocommerce_currency' ) ) {
 		return;
 	}
@@ -418,6 +448,9 @@ add_action( 'admin_notices', function () {
 	<?php
 } );
 add_action( 'admin_post_gg_toman', function () {
+	if ( ! gg_owner_setup() ) {
+		return;
+	}
 	check_admin_referer( 'gg_toman' );
 	$rate = isset( $_POST['rate'] ) ? (float) $_POST['rate'] : 0;
 	if ( ! current_user_can( 'manage_woocommerce' ) || $rate < 1000 ) {

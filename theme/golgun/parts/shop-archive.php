@@ -34,7 +34,7 @@ $gg_form  = $gg_conc || $gg_sale || array_filter( $gg_list, function ( $p ) { re
 			<h1 class="h1"><?php echo gg_cat_title( $gg_term->name ); // phpcs:ignore ?></h1>
 			<?php if ( $gg_term->description ) : ?><div class="side"><p class="lead"><?php echo esc_html( wp_strip_all_tags( $gg_term->description ) ); ?></p></div><?php endif; ?>
 		<?php else : ?>
-			<h1 class="h1">فروشگاه <span class="it">گلگون</span></h1>
+			<h1 class="h1">فروشگاه <span class="it"><?php echo esc_html( gg_brand() ); ?></span></h1>
 			<div class="side"><p class="lead">همه‌ی محصولات را ببینید و بر اساس دسته، قیمت یا نیاز پوستتان انتخاب کنید.</p></div>
 		<?php endif; ?>
 	</div>
@@ -68,7 +68,7 @@ $gg_form  = $gg_conc || $gg_sale || array_filter( $gg_list, function ( $p ) { re
 			<select id="sort" data-base="<?php echo esc_url( add_query_arg( $gg_keep, $gg_base ) ); ?>">
 				<?php
 				$gg_sorts = array( 'fit' => 'پیشنهادی', 'date' => 'جدیدترین', 'price' => 'ارزان‌ترین', 'price-desc' => 'گران‌ترین' );
-				if ( $gg_form ) { $gg_sorts['short'] = 'کمترین ترکیبات'; } else { $gg_sorts['fit'] = 'پیشنهاد گلگون'; }
+				if ( $gg_form ) { $gg_sorts['short'] = 'کمترین ترکیبات'; } else { $gg_sorts['fit'] = 'پیشنهاد ' . gg_brand(); }
 				foreach ( $gg_sorts as $gg_k => $gg_l ) :
 					?><option value="<?php echo esc_attr( $gg_k ); ?>"<?php selected( $gg_order ? $gg_order : 'fit', $gg_k ); ?>><?php echo esc_html( $gg_l ); ?></option><?php endforeach; ?>
 			</select></label></div>

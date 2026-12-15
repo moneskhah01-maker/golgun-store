@@ -162,6 +162,31 @@ function gg_amount( $eur ) {
 	return '<bdi>' . esc_html( gg_money( gg_is_toman() ? round( $eur * $rate, -3 ) : $eur ) ) . '</bdi>';
 }
 
+/**
+ * The one-time catalogue, text and price migrations written for golgun.com change categories, posts and prices.
+ * They run only on golgun.com, so the theme can be installed on another shop without touching its data.
+ * Another site can opt in on purpose with define( 'GG_STORE_SETUP', true ) in wp-config.php.
+ */
+function gg_owner_setup() {
+	if ( defined( 'GG_STORE_SETUP' ) ) {
+		return (bool) GG_STORE_SETUP;
+	}
+	$host = strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+	return 'golgun.com' === preg_replace( '/^www\./', '', $host );
+}
+
+/** The shop's name as set in Settings → General (golgun.com: «گلگون»), used wherever the templates name the shop. */
+function gg_brand() {
+	$name = trim( wp_strip_all_tags( (string) get_bloginfo( 'name' ) ) );
+	return '' !== $name ? $name : 'گلگون';
+}
+
+/** The support address shown on the contact page: info@ the site's own domain. */
+function gg_support_email() {
+	$host = preg_replace( '/^www\./', '', strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) );
+	return apply_filters( 'gg_support_email', 'info@' . $host );
+}
+
 /** Persian digits for numbers printed in plain text. */
 function gg_fa_digits( $s ) {
 	return strtr( (string) $s, array( '0' => '۰', '1' => '۱', '2' => '۲', '3' => '۳', '4' => '۴', '5' => '۵', '6' => '۶', '7' => '۷', '8' => '۸', '9' => '۹' ) );

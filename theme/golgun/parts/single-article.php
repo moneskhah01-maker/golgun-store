@@ -51,7 +51,7 @@ if ( $gg_topic ) {
 			<div class="art-body"><?php echo $gg_html; // phpcs:ignore ?></div>
 			<?php wp_link_pages( array( 'before' => '<nav class="pager">', 'after' => '</nav>' ) ); ?>
 			<footer class="a-end">
-				<div class="a-by"><i aria-hidden="true">گ</i><span><b>تحریریه‌ی گلگون</b><small>راهنمای مراقبت از پوست و خرید آگاهانه</small></span></div>
+				<div class="a-by"><i aria-hidden="true"><?php echo esc_html( mb_substr( gg_brand(), 0, 1 ) ); ?></i><span><b>تحریریه‌ی <?php echo esc_html( gg_brand() ); ?></b><small>راهنمای مراقبت از پوست و خرید آگاهانه</small></span></div>
 				<?php gg_article_share(); ?>
 			</footer>
 		</div>
@@ -91,8 +91,8 @@ if ( $gg_topic ) {
 
 	<?php if ( $gg_prev || $gg_next ) : ?>
 	<nav class="a-nav" aria-label="مقاله‌ی قبلی و بعدی"><div class="wrap">
-		<?php if ( $gg_prev ) : ?><a class="prev" href="<?php echo esc_url( get_permalink( $gg_prev ) ); ?>" rel="prev"><span class="go"><?php echo gg_icon( 'chev' ); // phpcs:ignore ?></span><span><small>مقاله‌ی قبلی</small><b><?php echo esc_html( get_the_title( $gg_prev ) ); ?></b></span></a><?php else : ?><a class="prev" href="<?php echo esc_url( gg_url( 'journal' ) ); ?>"><span class="go"><?php echo gg_icon( 'chev' ); // phpcs:ignore ?></span><span><small>مجله گلگون</small><b>مشاهده همه مقاله‌ها</b></span></a><?php endif; ?>
-		<?php if ( $gg_next ) : ?><a class="next" href="<?php echo esc_url( get_permalink( $gg_next ) ); ?>" rel="next"><span><small>مقاله‌ی بعدی</small><b><?php echo esc_html( get_the_title( $gg_next ) ); ?></b></span><span class="go"><?php echo gg_icon( 'chev' ); // phpcs:ignore ?></span></a><?php else : ?><a class="next" href="<?php echo esc_url( gg_url( 'journal' ) ); ?>"><span><small>مجله گلگون</small><b>مشاهده همه مقاله‌ها</b></span><span class="go"><?php echo gg_icon( 'chev' ); // phpcs:ignore ?></span></a><?php endif; ?>
+		<?php if ( $gg_prev ) : ?><a class="prev" href="<?php echo esc_url( get_permalink( $gg_prev ) ); ?>" rel="prev"><span class="go"><?php echo gg_icon( 'chev' ); // phpcs:ignore ?></span><span><small>مقاله‌ی قبلی</small><b><?php echo esc_html( get_the_title( $gg_prev ) ); ?></b></span></a><?php else : ?><a class="prev" href="<?php echo esc_url( gg_url( 'journal' ) ); ?>"><span class="go"><?php echo gg_icon( 'chev' ); // phpcs:ignore ?></span><span><small>مجله <?php echo esc_html( gg_brand() ); ?></small><b>مشاهده همه مقاله‌ها</b></span></a><?php endif; ?>
+		<?php if ( $gg_next ) : ?><a class="next" href="<?php echo esc_url( get_permalink( $gg_next ) ); ?>" rel="next"><span><small>مقاله‌ی بعدی</small><b><?php echo esc_html( get_the_title( $gg_next ) ); ?></b></span><span class="go"><?php echo gg_icon( 'chev' ); // phpcs:ignore ?></span></a><?php else : ?><a class="next" href="<?php echo esc_url( gg_url( 'journal' ) ); ?>"><span><small>مجله <?php echo esc_html( gg_brand() ); ?></small><b>مشاهده همه مقاله‌ها</b></span><span class="go"><?php echo gg_icon( 'chev' ); // phpcs:ignore ?></span></a><?php endif; ?>
 	</div></nav>
 	<?php endif; ?>
 </article>
@@ -101,7 +101,7 @@ if ( $gg_topic ) {
 <section class="sec a-more">
 	<div class="wrap">
 		<div class="head">
-			<div><p class="label mono">مجله گلگون <i></i></p><h2 class="h2">مقاله‌های <span class="it">مرتبط</span></h2></div>
+			<div><p class="label mono">مجله <?php echo esc_html( gg_brand() ); ?> <i></i></p><h2 class="h2">مقاله‌های <span class="it">مرتبط</span></h2></div>
 			<div class="side"><a class="link" href="<?php echo esc_url( gg_url( 'journal' ) ); ?>"><span>مشاهده همه مقاله‌ها</span><span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore ?></span></a></div>
 		</div>
 		<div class="mosaic">

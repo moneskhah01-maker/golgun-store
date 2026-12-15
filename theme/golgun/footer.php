@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 			<input type="hidden" name="action" value="gg_newsletter">
 			<?php wp_nonce_field( 'gg_newsletter', 'gg_nonce' ); ?>
 			<input type="email" name="email" maxlength="254" placeholder="ایمیل شما" aria-label="ایمیل" required>
-			<input type="text" name="gg_website" hidden tabindex="-1" autocomplete="off">
+			<input type="text" name="gg_website" hidden tabindex="-1" autocomplete="off"><input type="hidden" name="gg_t" value="<?php echo esc_attr( gg_form_stamp() ); ?>">
 			<button type="submit">عضویت در خبرنامه</button>
 		</form>
 		<?php if ( '1' === ( $_GET['subscribed'] ?? '' ) ) : ?><p role="status">ممنون؛ ایمیل شما ثبت شد.</p><?php elseif ( 'error' === ( $_GET['subscribed'] ?? '' ) ) : ?><p role="alert">ثبت نشد، دوباره امتحان کنید.</p><?php endif; ?>
@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
 	</div>
 	<div class="fc-bar mono">
 		<div class="wrap">
-			<span>© <?php echo esc_html( gg_fa_digits( gg_to_jalali( (int) current_time( 'Y' ), (int) current_time( 'n' ), (int) current_time( 'j' ) )[0] ) ); ?> فروشگاه اینترنتی گلگون. تمامی حقوق محفوظ است.</span>
+			<span>© <?php echo esc_html( gg_fa_digits( gg_to_jalali( (int) current_time( 'Y' ), (int) current_time( 'n' ), (int) current_time( 'j' ) )[0] ) ); ?> فروشگاه اینترنتی <?php echo esc_html( gg_brand() ); ?>. تمامی حقوق محفوظ است.</span>
 			<span><a href="<?php echo esc_url( gg_url( 'faq' ) . '#privacy' ); ?>">حریم خصوصی</a> · <a href="<?php echo esc_url( gg_url( 'faq' ) . '#terms' ); ?>">قوانین</a> · <a href="#top">بازگشت به بالا ↑</a></span>
 		</div>
 	</div>

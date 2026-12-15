@@ -17,7 +17,7 @@ $gg_mega  = false;
 <a class="skip" href="#main">رفتن به محتوا</a>
 <header class="hdr" id="site-header">
 	<div class="wrap">
-		<a class="logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="گلگون — صفحه‌ی اصلی">گلگون</a>
+		<a class="logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( gg_brand() ); ?> — صفحه‌ی اصلی"><?php echo esc_html( gg_brand() ); ?></a>
 		<nav class="nav" aria-label="منوی اصلی">
 			<?php
 			foreach ( gg_menu( 'primary' ) as $gg_m ) :

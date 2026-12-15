@@ -6,7 +6,8 @@
 
   // progress + current heading
   var links = Array.prototype.slice.call(document.querySelectorAll('.a-toc a'));
-  var heads = links.map(function (a) { return document.getElementById(decodeURIComponent(a.hash.slice(1))); });
+  function dec(s) { try { return decodeURIComponent(s); } catch (e) { return s; } } // a stray % in a heading id
+  var heads = links.map(function (a) { return document.getElementById(dec(a.hash.slice(1))); });
   var busy = false;
   function paint() {
     busy = false;

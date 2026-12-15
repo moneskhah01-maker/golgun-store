@@ -10,8 +10,8 @@ $gg_note_url = $gg_note ? get_permalink( $gg_note ) : gg_url( 'journal' );
 			<div class="hero-copy grad">
 				<div>
 					<p class="label mono">درباره ما <i></i></p>
-					<h1 class="h1">گلگون، همراه <span class="it">زیبایی</span> شما.</h1>
-					<p class="lead">گلگون فروشگاه آنلاین لوازم آرایشی، مراقبتی و بهداشتی است. هدف ما ساده است: هر محصول را روشن و کامل معرفی کنیم تا با خیال راحت انتخاب و خرید کنید.</p>
+					<h1 class="h1"><?php echo esc_html( gg_brand() ); ?>، همراه <span class="it">زیبایی</span> شما.</h1>
+					<p class="lead"><?php echo esc_html( gg_brand() ); ?> فروشگاه آنلاین لوازم آرایشی، مراقبتی و بهداشتی است. هدف ما ساده است: هر محصول را روشن و کامل معرفی کنیم تا با خیال راحت انتخاب و خرید کنید.</p>
 					<div class="hero-cta"><a class="btn" href="<?php echo esc_url( gg_url( 'shop' ) ); ?>">مشاهده محصولات<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore ?></span></a><a class="link" href="<?php echo esc_url( gg_url( 'contact' ) ); ?>"><span>تماس با ما</span></a></div>
 				</div>
 				<div class="hero-meta">
@@ -28,7 +28,7 @@ $gg_note_url = $gg_note ? get_permalink( $gg_note ) : gg_url( 'journal' );
 <section class="sec">
 	<div class="wrap">
 		<div class="head">
-			<div><p class="label mono">مزایای خرید <i></i></p><h2 class="h2">چرا از <span class="it">گلگون</span> بخریم؟</h2></div>
+			<div><p class="label mono">مزایای خرید <i></i></p><h2 class="h2">چرا از <span class="it"><?php echo esc_html( gg_brand() ); ?></span> بخریم؟</h2></div>
 			<div class="side"><p class="lead">از انتخاب محصول تا بعد از تحویل، کنار شما هستیم.</p></div>
 		</div>
 		<div class="principles">
@@ -47,7 +47,7 @@ $gg_note_url = $gg_note ? get_permalink( $gg_note ) : gg_url( 'journal' );
 				<div>
 					<p class="label mono">مراقبت طبیعی <i></i></p>
 					<h2 class="h2">زیبایی با الهام از <span class="it">طبیعت</span></h2>
-					<p class="lead">بخشی از محصولات مراقبت پوست گلگون بر پایه‌ی گیاهانی مثل سنتلا، آلوئه‌ورا و جو دوسر است؛ گیاهانی که برای آرامش و رطوبت پوست شناخته می‌شوند.</p>
+					<p class="lead">بخشی از محصولات مراقبت پوست <?php echo esc_html( gg_brand() ); ?> بر پایه‌ی گیاهانی مثل سنتلا، آلوئه‌ورا و جو دوسر است؛ گیاهانی که برای آرامش و رطوبت پوست شناخته می‌شوند.</p>
 				</div>
 				<div class="gh-stats">
 					<div><b>سنتلا</b><span>آرام‌کننده‌ی پوست حساس</span></div>
@@ -67,8 +67,8 @@ $gg_note_url = $gg_note ? get_permalink( $gg_note ) : gg_url( 'journal' );
 			<figure class="ph" style="margin:0"><img src="<?php echo esc_url( gg_img( 'woman-dropper.jpg' ) ); ?>" alt="زنی که قطره‌چکان شیشه‌ای در دست دارد" loading="lazy"></figure>
 			<div>
 				<p class="label mono">راهنمای خرید <i></i></p>
-				<h2 class="h2">خرید از گلگون، <span class="it">قدم به قدم</span></h2>
-				<p class="lead" style="margin-top:24px">خرید از گلگون ساده است. محصول را انتخاب کنید، نشانی را بنویسید و روش پرداخت را مشخص کنید؛ بقیه‌ی کار با ماست.</p>
+				<h2 class="h2">خرید از <?php echo esc_html( gg_brand() ); ?>، <span class="it">قدم به قدم</span></h2>
+				<p class="lead" style="margin-top:24px">خرید از <?php echo esc_html( gg_brand() ); ?> ساده است. محصول را انتخاب کنید، نشانی را بنویسید و روش پرداخت را مشخص کنید؛ بقیه‌ی کار با ماست.</p>
 				<div class="timeline" style="margin-top:40px">
 					<div><small class="mono">قدم ۱</small><h4>انتخاب</h4><p>محصول را پیدا کنید.</p></div>
 					<div><small class="mono">قدم ۲</small><h4>سبد خرید</h4><p>تعداد را مشخص کنید.</p></div>
@@ -86,7 +86,7 @@ $gg_note_url = $gg_note ? get_permalink( $gg_note ) : gg_url( 'journal' );
 		<div class="glossary set-panel blush-diag">
 			<div><p class="label mono">شروع خرید <i></i></p><h2 class="h2">محصول <span class="it">مناسب خودتان</span> را پیدا کنید.</h2></div>
 			<div class="banner-side">
-				<p class="lead">محصولات آرایشی، مراقبتی و بهداشتی گلگون را ببینید و سفارش بدهید.</p>
+				<p class="lead">محصولات آرایشی، مراقبتی و بهداشتی <?php echo esc_html( gg_brand() ); ?> را ببینید و سفارش بدهید.</p>
 				<a class="btn green" href="<?php echo esc_url( gg_url( 'shop' ) ); ?>">مشاهده محصولات<span class="ic"><?php echo gg_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span></a>
 			</div>
 		</div>

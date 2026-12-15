@@ -18,7 +18,7 @@ $avoid = gg_avoid_list();
 		<div class="hero-grid">
 			<div class="hero-copy grad">
 				<div>
-					<p class="label mono">فروشگاه آنلاین گلگون <i></i> آرایشی و بهداشتی</p>
+					<p class="label mono">فروشگاه آنلاین <?php echo esc_html( gg_brand() ); ?> <i></i> آرایشی و بهداشتی</p>
 					<h1 class="h1" id="h-hero">انتخاب درست، <span class="it">زیبایی</span> ماندگار.</h1>
 					<p class="lead">محصولات آرایشی، مراقبتی و بهداشتی را یک‌جا ببینید، ترکیباتشان را بخوانید و آنلاین سفارش بدهید.</p>
 					<div class="hero-cta">
@@ -45,7 +45,7 @@ $avoid = gg_avoid_list();
 					$mcat = gg_product_cat( $mp->get_id() );
 					?>
 				<a class="match" href="<?php echo esc_url( $mp->get_permalink() ); ?>">
-					<span class="mono">پیشنهاد گلگون</span>
+					<span class="mono">پیشنهاد <?php echo esc_html( gg_brand() ); ?></span>
 					<b><?php echo esc_html( $mp->get_name() ); ?></b>
 					<span class="row"><span><?php echo esc_html( implode( ' · ', array_filter( array( $mcat ? $mcat->name : '', (string) get_post_meta( $mp->get_id(), '_gg_size', true ) ) ) ) ); ?></span><span class="go"><?php echo gg_icon( 'arrow' ); // phpcs:ignore ?></span></span>
 				</a>
@@ -68,7 +68,7 @@ $avoid = gg_avoid_list();
 			<div>
 				<p class="label mono"><b>۰۱</b><i></i>درباره ما</p>
 				<h2 class="h2" id="h-01">خرید لوازم آرایشی، با <span class="it">خیال راحت</span></h2>
-				<p class="lead">گلگون فروشگاه آنلاین محصولات آرایشی، مراقبتی و بهداشتی است. هر محصول را با توضیح روشن، ترکیبات و روش مصرف معرفی می‌کنیم تا بدانید چه می‌خرید و برای چه پوستی مناسب است.</p>
+				<p class="lead"><?php echo esc_html( gg_brand() ); ?> فروشگاه آنلاین محصولات آرایشی، مراقبتی و بهداشتی است. هر محصول را با توضیح روشن، ترکیبات و روش مصرف معرفی می‌کنیم تا بدانید چه می‌خرید و برای چه پوستی مناسب است.</p>
 			</div>
 			<a class="link" href="<?php echo esc_url( gg_url( 'about' ) ); ?>"><span>بیشتر درباره ما</span><span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a>
 		</div>
@@ -202,7 +202,7 @@ if ( $fprods ) : ?>
 				<p class="label mono"><b>۰۵</b><i></i>فروشگاه</p>
 				<h2 class="h2" id="h-05">محصولات <span class="it">منتخب</span></h2>
 			</div>
-			<div class="side"><p class="lead">منتخب محصولات مراقبت پوست گلگون؛ برای دیدن ترکیبات و خرید، محصول را انتخاب کنید.</p><a class="link" href="<?php echo esc_url( gg_url( 'shop' ) ); ?>"><span>مشاهده همه محصولات</span><span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a></div>
+			<div class="side"><p class="lead">منتخب محصولات مراقبت پوست <?php echo esc_html( gg_brand() ); ?>؛ برای دیدن ترکیبات و خرید، محصول را انتخاب کنید.</p><a class="link" href="<?php echo esc_url( gg_url( 'shop' ) ); ?>"><span>مشاهده همه محصولات</span><span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a></div>
 		</div>
 		<div class="grid4">
 			<?php foreach ( $all as $p ) { gg_product_card( $p ); } ?>
@@ -243,7 +243,7 @@ if ( $fprods ) : ?>
 					</div>
 				</div>
 			</div>
-			<figure class="ph" style="margin:0"><img src="<?php echo esc_url( gg_img( 'sample-set.jpg' ) ); ?>" alt="ست آشنایی گلگون: سرم آب آرام، کرم سد خزه و شیر پاک‌کن شبنم در حجم ۵ میلی‌لیتری" loading="lazy" width="1500" height="1600"><span class="chip tag">۳ نمونه‌ی ۵ میلی‌لیتری</span></figure>
+			<figure class="ph" style="margin:0"><img src="<?php echo esc_url( gg_img( 'sample-set.jpg' ) ); ?>" alt="ست آشنایی <?php echo esc_attr( gg_brand() ); ?>: سرم آب آرام، کرم سد خزه و شیر پاک‌کن شبنم در حجم ۵ میلی‌لیتری" loading="lazy" width="1500" height="1600"><span class="chip tag">۳ نمونه‌ی ۵ میلی‌لیتری</span></figure>
 		</div>
 	</div>
 </section>

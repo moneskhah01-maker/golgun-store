@@ -67,6 +67,9 @@ function gg_cat_texts_apply() {
 }
 
 add_action( 'admin_init', function () {
+	if ( ! gg_owner_setup() ) {
+		return;
+	}
 	$v = (int) get_option( 'gg_catalog_ver' );
 	if ( ! wp_doing_ajax() && 1 <= $v && 4 > $v && current_user_can( 'manage_woocommerce' ) && taxonomy_exists( 'product_cat' ) ) {
 		gg_cat_texts_apply();

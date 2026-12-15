@@ -7,6 +7,20 @@ function gg_form_field( $key, $max ) {
 	return is_string( $value ) && strlen( $value ) <= $max ? wp_unslash( $value ) : null;
 }
 
+/** "time.signature" printed in the forms; a form sent back in under three seconds, or with a forged time, is a bot. */
+function gg_form_stamp() {
+	$t = (string) time();
+	return $t . '.' . substr( wp_hash( 'gg_form_t|' . $t ), 0, 16 );
+}
+
+function gg_form_stamp_ok( $stamp ) {
+	if ( ! is_string( $stamp ) || ! preg_match( '/^(\d{10})\.([0-9a-f]{16})$/', $stamp, $m ) ) {
+		return false;
+	}
+	$age = time() - (int) $m[1];
+	return hash_equals( substr( wp_hash( 'gg_form_t|' . $m[1] ), 0, 16 ), $m[2] ) && $age >= 3 && $age <= 2 * DAY_IN_SECONDS;
+}
+
 function gg_form_result( $status, $newsletter ) {
 	if ( $newsletter && '1' === gg_form_field( 'gg_ajax', 1 ) ) {
 		if ( 200 === $status ) {
@@ -39,7 +53,7 @@ function gg_handle_contact() {
 	$topic   = gg_form_field( 'topic', 400 );
 	$message = gg_form_field( 'message', 16000 );
 	$order   = gg_form_field( 'order', 80 );
-	if ( in_array( null, array( $name, $email, $topic, $message, $order ), true ) || '' !== gg_form_field( 'gg_website', 400 ) ) {
+	if ( in_array( null, array( $name, $email, $topic, $message, $order ), true ) || '' !== gg_form_field( 'gg_website', 400 ) || ! gg_form_stamp_ok( gg_form_field( 'gg_t', 40 ) ) ) {
 		gg_form_result( 400, $newsletter );
 	}
 	$email   = sanitize_email( $email );
@@ -49,10 +63,18 @@ function gg_handle_contact() {
 	}
 
 	// Do not retain IP addresses, email addresses, or untrusted proxy headers in counters.
-	$limits = array( 'email:' . strtolower( $email ) => 5 );
-	$ip = $_SERVER['REMOTE_ADDR'] ?? '';
-	if ( filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) ) {
-		$limits[ 'ip:' . $ip ] = 30;
+	// Per address, per network (an IPv6 visitor owns a whole /64) and a ceiling for the whole site,
+	// so changing the address or the IPv6 suffix cannot fill the database.
+	$limits = array( 'email:' . strtolower( $email ) => 5, 'site' => 120 );
+	$ip     = (string) ( $_SERVER['REMOTE_ADDR'] ?? '' );
+	if ( filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) ) {
+		$limits[ 'ip6:' . bin2hex( substr( inet_pton( $ip ), 0, 8 ) ) ] = 30;
+	} elseif ( filter_var( $ip, FILTER_VALIDATE_IP ) ) {
+		$limits[ 'ip:' . $ip ] = filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) ? 30 : 120;
+	}
+	// A newsletter address that is already on the list is simply thanked again.
+	if ( $newsletter && get_posts( array( 'post_type' => 'gg_message', 'post_status' => 'private', 'meta_key' => '_gg_email', 'meta_value' => $email, 'title' => 'عضویت در نامه‌ی ماهانه', 'fields' => 'ids', 'numberposts' => 1, 'no_found_rows' => true ) ) ) {
+		gg_form_result( 200, true );
 	}
 	$window = 15 * MINUTE_IN_SECONDS;
 	$bucket = (string) floor( time() / $window );
@@ -102,4 +124,26 @@ add_action( 'init', function () {
 		), 'manage_options' ),
 		'supports'        => array( 'title', 'editor' ),
 	) );
+} );
+
+/** The sender of a message, shown read-only to the administrators who can open it. */
+add_filter( 'manage_gg_message_posts_columns', function ( $cols ) {
+	$out = array();
+	foreach ( $cols as $k => $v ) {
+		$out[ $k ] = $v;
+		if ( 'title' === $k ) {
+			$out['gg_from'] = 'فرستنده';
+		}
+	}
+	return $out;
+} );
+add_action( 'manage_gg_message_posts_custom_column', function ( $col, $id ) {
+	if ( 'gg_from' === $col ) {
+		echo esc_html( trim( get_post_meta( $id, '_gg_name', true ) . ' ' ) ) . '<br><a href="mailto:' . esc_attr( antispambot( (string) get_post_meta( $id, '_gg_email', true ) ) ) . '">' . esc_html( (string) get_post_meta( $id, '_gg_email', true ) ) . '</a>';
+	}
+}, 10, 2 );
+add_action( 'add_meta_boxes_gg_message', function () {
+	add_meta_box( 'gg-from', 'فرستنده', function ( $post ) {
+		echo '<p><b>' . esc_html( (string) get_post_meta( $post->ID, '_gg_name', true ) ) . '</b><br>' . esc_html( (string) get_post_meta( $post->ID, '_gg_email', true ) ) . '</p>';
+	}, 'gg_message', 'side', 'high' );
 } );

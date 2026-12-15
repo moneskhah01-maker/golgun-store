@@ -99,7 +99,7 @@ while ( have_posts() ) : the_post();
 		</div>
 	</div></section><?php endif; ?>
 	<section class="sec white coll"><div class="wrap">
-		<div class="head"><div><p class="label mono">پیشنهاد گلگون <i></i></p><h2 class="h2">محصولات <span class="it">مرتبط</span></h2></div>
+		<div class="head"><div><p class="label mono">پیشنهاد <?php echo esc_html( gg_brand() ); ?> <i></i></p><h2 class="h2">محصولات <span class="it">مرتبط</span></h2></div>
 			<div class="side"><p class="lead">محصولات دیگری که ممکن است بپسندید.</p><a class="link" href="<?php echo esc_url( gg_url( 'shop' ) ); ?>"><span>مشاهده همه محصولات</span><span class="ic"><?php echo gg_icon( 'arrow' ); ?></span></a></div></div>
 		<div class="grid4">
 			<?php

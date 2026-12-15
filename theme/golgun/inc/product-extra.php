@@ -236,7 +236,7 @@ add_filter( 'pre_get_document_title', function ( $title ) {
 	if ( function_exists( 'is_product' ) && is_product() ) {
 		$t = trim( (string) get_post_meta( get_queried_object_id(), '_gg_seo_title', true ) );
 		if ( '' !== $t ) {
-			return $t;
+			return esc_html( $t );
 		}
 	}
 	return $title;
@@ -336,7 +336,7 @@ add_action( 'wp_head', function () {
 		);
 	}
 	$data = array_filter( $data, function ( $v ) { return '' !== $v && array() !== $v; } );
-	echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . "</script>\n";
+	echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP ) . "</script>\n";
 
 	$faq = gg_meta_rows( $id, '_gg_faq' );
 	if ( $faq ) {
@@ -346,7 +346,7 @@ add_action( 'wp_head', function () {
 				$q[] = array( '@type' => 'Question', 'name' => $r[0], 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $r[1] ) );
 			}
 		}
-		echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $q ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . "</script>\n";
+		echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $q ), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP ) . "</script>\n";
 	}
 }, 2 );
 
@@ -379,8 +379,13 @@ function gg_shop_details_box( $post ) {
 }
 
 add_action( 'save_post_product', function ( $post_id ) {
-	if ( ! isset( $_POST['gg_shop_details_nonce'] ) || ! wp_verify_nonce( $_POST['gg_shop_details_nonce'], 'gg_shop_details' ) || ! current_user_can( 'edit_post', $post_id ) ) {
+	if ( ! isset( $_POST['gg_shop_details_nonce'] ) || ! is_string( $_POST['gg_shop_details_nonce'] ) || ! wp_verify_nonce( $_POST['gg_shop_details_nonce'], 'gg_shop_details' ) || ! current_user_can( 'edit_post', $post_id ) ) {
 		return;
+	}
+	foreach ( array( 'gg_shades', 'gg_specs', 'gg_faq', 'gg_shade_tip', 'gg_seo_title', 'gg_seo_desc' ) as $f ) {
+		if ( isset( $_POST[ $f ] ) && ! is_string( $_POST[ $f ] ) ) {
+			return;
+		}
 	}
 	$split = function ( $field, $n ) {
 		$rows = array();
