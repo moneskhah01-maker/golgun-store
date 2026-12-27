@@ -24,6 +24,9 @@ Owner's rule (2026-12-27): market price + 30%. Base = lowest credible in-stock p
 | Sweet Kiss | 763,200 | 990,000 |
 | Glow Kiss | 680,000 | 880,000 |
 
-## Left out on purpose
-- Photos: IMG_8817 (reads "Curvy Contour Stick, SPF 15", not this product), IMG_8796 (palette 01 Warm Nude labelled "02"). IMG_8784: first swatch label corrected from 02 to 01.
-- Claims not on the pack or brand listing: coconut and argan oil in the powder (not in the printed ingredients), 24-hour wear of powder and spray, paraben-free / not tested on animals (spray), vegan (Smart Cheek), hair-loss, lip-crack and period-pain treatment claims, "no burn risk" (belt).
+## Owner's decision (2026-12-27): nothing from the customer's text is filtered
+Added on request: 24-hour wear (powder, spray), paraben-free / not tested on animals / vegan (spray), vegan (Smart Cheek), brow hair-loss, lip-crack and period-pain wording.
+- Not confirmed by the pack or the brand listing; the source is the customer's text only.
+- Coconut and argan oil in the powder are shown as the supplier's information, beside the printed ingredient list, which does not contain them.
+- Belt: "no burn risk" is not used; it is a heating device and keeps its safety notes.
+- Photos: IMG_8817 is cropped above the text (it prints "Curvy", SPF 15); IMG_8796 number corrected from 02 to 01; IMG_8784 first swatch label corrected from 02 to 01.

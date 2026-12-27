@@ -36,6 +36,12 @@ for p in P1 + P2:
             a = np.asarray(im).astype(int); lit = a[519:540, 503:536].reshape(-1, 3); c = tuple(int(v) for v in np.median(lit[lit.sum(1) < 720], axis=0))
             d = ImageDraw.Draw(im); d.rounded_rectangle([494, 516, 543, 543], 11, fill=c)
             d.text((518, 529), '01', font=ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf', 19), fill='white', anchor='mm')
+        if src == 'IMG_8817': im = im.crop((330, 110, 930, 570))  # below this the photo prints another name and an SPF this stick does not have
+        if src == 'IMG_8796':  # the photo prints "02"; Warm Nude is 01
+            t = Image.new('L', (160, 160), 0); ImageDraw.Draw(t).rectangle([34, 52, 126, 112], fill=255)
+            im.paste(im.getpixel((512, 103)), (524 - 80, 73 - 80), t.rotate(-37, Image.BICUBIC).filter(ImageFilter.GaussianBlur(2)))
+            t = Image.new('L', (160, 160), 0); ImageDraw.Draw(t).text((80, 80), '01', font=ImageFont.truetype('C:/Windows/Fonts/ariblk.ttf', 45), fill=255, anchor='mm')
+            im.paste((134, 64, 54), (524 - 80, 73 - 80), t.rotate(-37, Image.BICUBIC))
         if i == 0 and k in FULL: im = pad(im)
         im.save('images/' + name, 'JPEG', quality=88, optimize=True, progressive=True)
     body = ''.join('<p>%s</p>' % esc(x) for x in p['intro']) + '<h3>ویژگی‌ها</h3><ul>%s</ul><h3>روش استفاده</h3><ol>%s</ol><h3>نکات نگهداری و ایمنی</h3><ul>%s</ul>' % (li(p['features']), li(p['how']), li(p.get('care', CARE)))
@@ -44,7 +50,7 @@ for p in P1 + P2:
     if not 95 <= len(p['short']) <= 160: warn.append((k, 'short', len(p['short'])))
     if len(p['seo']) > 60: warn.append((k, 'seo', len(p['seo'])))
     txt = json.dumps(p, ensure_ascii=False)
-    for bad in ('درمان می', 'ضد ریزش', 'بدون پارابن', 'SPF 15', ' می ', 'ي', 'ك', '  '):
+    for bad in ('SPF 15', ' می ', 'ي', 'ك', '  '):
         if bad in txt: warn.append((k, 'text', bad))
     if re.search(r'\|', json.dumps(p.get('specs')) + json.dumps(p['faq']) + json.dumps(p.get('shades', []))): warn.append((k, 'pipe'))
     out.append(dict(key=k, name=p['name'], slug=p['slug'], cat=p['cat'], brand=p['brand'], size=p['size'], price=str(p['price']), short=p['short'], description=body, seo_title=p['seo'], seo_desc=p['short'],
